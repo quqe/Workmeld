@@ -36,7 +36,7 @@ export function InboxView({
       });
       setTitle("");
       setTranscript("");
-      setInfo(result.duplicate ? "Already in inbox." : "Added to inbox.");
+      setInfo(result.duplicate ? t("inbox.alreadyIn") : t("inbox.added"));
       await onChanged();
     } catch (err) {
       setError((err as Error).message);
@@ -65,9 +65,7 @@ export function InboxView({
       <div className="mx-auto max-w-4xl space-y-5">
         <div>
           <h1 className="text-base font-semibold text-zinc-900">{t("inbox.title")}</h1>
-          <p className="text-xs text-zinc-500">
-            Unassigned transcripts and sources wait here until you link them to a project.
-          </p>
+          <p className="text-xs text-zinc-500">{t("inbox.subtitle")}</p>
         </div>
 
         {error ? <ErrorBanner message={error} onRetry={() => setError(null)} /> : null}
@@ -109,7 +107,7 @@ export function InboxView({
             {t("inbox.title")} · {inbox.meetings.length}
           </div>
           {inbox.meetings.length === 0 && inbox.sources.length === 0 ? (
-            <EmptyState title={t("inbox.empty")} body="Paste a transcript above or import from meet-scribe in a project." />
+            <EmptyState title={t("inbox.empty")} body={t("inbox.emptyBody")} />
           ) : (
             <div className="space-y-2">
               {inbox.meetings.map((m) => (
@@ -120,7 +118,7 @@ export function InboxView({
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium text-zinc-800">{m.title}</div>
                     <div className="mt-1 flex items-center gap-1.5">
-                      <Badge>{m.status.replaceAll("_", " ")}</Badge>
+                      <Badge>{t(`meetingStatus.${m.status}`, m.status.replaceAll("_", " "))}</Badge>
                       <span className="text-[11px] text-zinc-400">{formatDateTime(m.created_at)}</span>
                     </div>
                   </div>

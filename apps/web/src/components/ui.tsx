@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { Loader2, X } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes, InputHTMLAttributes } from "react";
+import { useI18n } from "../lib/i18n";
 
 export function cn(...inputs: ClassValue[]): string {
   return clsx(inputs);
@@ -175,6 +176,7 @@ export function Modal({
   children: ReactNode;
   wide?: boolean;
 }) {
+  const { t } = useI18n();
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/30 p-4 backdrop-blur-[2px]">
       <div
@@ -185,7 +187,7 @@ export function Modal({
       >
         <div className="flex items-center justify-between border-b border-zinc-100 px-5 py-3.5">
           <h3 className="text-sm font-semibold text-zinc-900">{title}</h3>
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label={t("action.close")}>
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -196,12 +198,13 @@ export function Modal({
 }
 
 export function ErrorBanner({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  const { t } = useI18n();
   return (
     <div className="flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
       <span>{message}</span>
       {onRetry ? (
         <button className="font-medium underline underline-offset-2" onClick={onRetry}>
-          Retry
+          {t("action.retry")}
         </button>
       ) : null}
     </div>

@@ -40,7 +40,11 @@ const EMPTY_PROJECT_DATA: ProjectData = {
 export function App() {
   const [lang, setLangState] = useState<Lang>(() => {
     const saved = localStorage.getItem("projagent.lang");
-    return saved === "ru" ? "ru" : "en";
+    if (saved === "ru" || saved === "en") return saved;
+    if (typeof navigator !== "undefined" && navigator.language.toLowerCase().startsWith("ru")) {
+      return "ru";
+    }
+    return "en";
   });
   const setLang = (next: Lang) => {
     setLangState(next);
@@ -350,7 +354,7 @@ export function App() {
               <div className="flex items-center gap-3 rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs text-rose-700 shadow-lg">
                 <span>{globalError}</span>
                 <button className="font-medium underline" onClick={() => setGlobalError(null)}>
-                  close
+                  {i18n.t("action.close")}
                 </button>
               </div>
             </div>
@@ -394,8 +398,8 @@ export function App() {
             ) : (
               <div className="flex flex-1 items-center justify-center p-8">
                 <EmptyState
-                  title="Select a project first"
-                  body="Meetings are ingested into a project so their memory stays scoped."
+                  title={i18n.t("meetings.selectProjectTitle")}
+                  body={i18n.t("meetings.selectProjectBody")}
                 />
               </div>
             )
@@ -431,7 +435,7 @@ export function App() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter") void createProject();
                 }}
-                placeholder="e.g. Alpha launch"
+                placeholder={i18n.t("project.namePlaceholder")}
               />
             </div>
             <div>
@@ -442,7 +446,7 @@ export function App() {
                 rows={3}
                 value={newProjectDescription}
                 onChange={(e) => setNewProjectDescription(e.target.value)}
-                placeholder="Goal and context of the project…"
+                placeholder={i18n.t("project.descriptionPlaceholder")}
               />
             </div>
             <div className="flex justify-end gap-2 pt-1">

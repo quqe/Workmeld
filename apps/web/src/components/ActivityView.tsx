@@ -102,7 +102,10 @@ export function ActivityView() {
           </div>
         ) : tab === "approvals" ? (
           approvals.length === 0 ? (
-            <EmptyState title={t("activity.emptyApprovals")} body="External actions proposed by skills will wait here for your confirmation." />
+            <EmptyState
+              title={t("activity.emptyApprovals")}
+              body={t("activity.emptyApprovalsBody")}
+            />
           ) : (
             <div className="space-y-2">
               {approvals.map((a) => (
@@ -119,7 +122,7 @@ export function ActivityView() {
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
                       <Badge tone={a.status === "pending" ? "amber" : a.status === "approved" ? "emerald" : "rose"}>
-                        {a.status}
+                        {t(`approvalStatus.${a.status}`, a.status)}
                       </Badge>
                       {a.status === "pending" ? (
                         <>
@@ -150,7 +153,7 @@ export function ActivityView() {
                     <div className="flex items-center gap-1.5">
                       <Badge>{n.channel}</Badge>
                       <Badge tone={n.status === "sent" ? "emerald" : n.status === "failed" ? "rose" : "amber"}>
-                        {n.status}
+                        {t(`notificationStatus.${n.status}`, n.status)}
                       </Badge>
                     </div>
                   </div>
@@ -171,14 +174,17 @@ export function ActivityView() {
               {jobs.map((j) => (
                 <div key={j.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-zinc-200/80 bg-white p-3">
                   <div>
-                    <div className="text-sm font-medium text-zinc-800">{j.type}</div>
+                    <div className="text-sm font-medium text-zinc-800">
+                      {t(`jobType.${j.type}`, j.type)}
+                    </div>
                     <div className="mt-0.5 text-[11px] text-zinc-500">
-                      run_at {formatDateTime(j.run_at)} · project {j.project_id?.slice(0, 8) ?? "—"}
+                      {t("activity.runAt")} {formatDateTime(j.run_at)} · {t("activity.project")}{" "}
+                      {j.project_id?.slice(0, 8) ?? "—"}
                     </div>
                     {j.error ? <div className="mt-1 text-[11px] text-rose-600">{j.error}</div> : null}
                   </div>
                   <Badge tone={j.status === "done" ? "emerald" : j.status === "failed" ? "rose" : j.status === "running" ? "indigo" : "amber"}>
-                    {j.status}
+                    {t(`jobStatus.${j.status}`, j.status)}
                   </Badge>
                 </div>
               ))}
@@ -191,10 +197,10 @@ export function ActivityView() {
             <table className="w-full text-left text-xs">
               <thead className="border-b border-zinc-100 text-[10.5px] uppercase tracking-wide text-zinc-400">
                 <tr>
-                  <th className="px-3 py-2 font-medium">Time</th>
-                  <th className="px-3 py-2 font-medium">Actor</th>
-                  <th className="px-3 py-2 font-medium">Action</th>
-                  <th className="px-3 py-2 font-medium">Summary</th>
+                  <th className="px-3 py-2 font-medium">{t("activity.time")}</th>
+                  <th className="px-3 py-2 font-medium">{t("activity.actor")}</th>
+                  <th className="px-3 py-2 font-medium">{t("activity.action")}</th>
+                  <th className="px-3 py-2 font-medium">{t("activity.summary")}</th>
                 </tr>
               </thead>
               <tbody>

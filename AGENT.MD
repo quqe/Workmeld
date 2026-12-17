@@ -54,6 +54,7 @@
 | 2026-12-18 | CONCEPT.MD chapter 10 added: future team collaboration and on-prem container deployment accessed through the standard ProjAgent app (post-MVP) | accepted |
 | 2026-12-18 | Walking Skeleton v1 implemented per `docs/SCAFFOLD_PLAN.md`: core services, SQLite schema/migrations, meet-scribe import adapter, mock provider, chat SSE, skills `meeting-minutes`/`project-vector`, scheduler + notifications, React UI shell, seed, tests, Docker, CI | accepted |
 | 2026-12-18 | Meet-scribe alpha (`/code/meet-scribe-mcp`) is the first external transcription backend via configurable adapter (`MEETSCRIBE_URL`/`MEETSCRIBE_TOKEN`); local ASR worker remains a stub | accepted |
+| 2026-12-18 | Web UI is fully bilingual (EN/RU) with a sidebar/settings language switcher and persisted preference; browser language auto-detected on first visit | accepted |
 | — | Transcription in MVP: local-first or cloud by default | open |
 
 ---

@@ -42,6 +42,7 @@ function VectorSection({
   emptyLabel: string;
   onConfirmEvent?: (eventId: string) => void;
 }) {
+  const { t } = useI18n();
   return (
     <section className="rounded-xl border border-zinc-200/80 bg-white p-3">
       <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-zinc-700">
@@ -63,14 +64,20 @@ function VectorSection({
                   <span>{item.text}</span>
                   <div className="mt-0.5 flex flex-wrap items-center gap-1">
                     {item.owner ? <Badge tone="neutral">{item.owner}</Badge> : null}
-                    {item.due_date ? <Badge tone="sky">due {item.due_date}</Badge> : null}
-                    {item.needs_confirmation ? <Badge tone="amber">(to confirm)</Badge> : null}
+                    {item.due_date ? (
+                      <Badge tone="sky">
+                        {t("vector.due")} {item.due_date}
+                      </Badge>
+                    ) : null}
+                    {item.needs_confirmation ? (
+                      <Badge tone="amber">{t("vector.toConfirm")}</Badge>
+                    ) : null}
                     {item.needs_confirmation && item.event_id && onConfirmEvent ? (
                       <button
                         onClick={() => onConfirmEvent(item.event_id!)}
                         className="inline-flex items-center gap-0.5 rounded-md px-1 py-0.5 text-[10px] font-medium text-indigo-600 hover:bg-indigo-50"
                       >
-                        <Check className="h-2.5 w-2.5" /> confirm
+                        <Check className="h-2.5 w-2.5" /> {t("vector.itemConfirm")}
                       </button>
                     ) : null}
                   </div>
@@ -128,7 +135,7 @@ function VectorView({
   const { t } = useI18n();
   if (!vector) {
     return (
-      <EmptyState title={t("loading")} body="Project Vector will appear after the first rebuild." />
+      <EmptyState title={t("loading")} body={t("vector.loadingBody")} />
     );
   }
   const data: ProjectVectorData = vector.structured;
@@ -141,13 +148,13 @@ function VectorView({
         </div>
         <Button variant="ghost" size="sm" onClick={onRebuild} disabled={rebuilding}>
           {rebuilding ? <Spinner className="h-3 w-3" /> : <RefreshCw className="h-3 w-3" />}
-          Rebuild
+          {t("vector.rebuild")}
         </Button>
       </div>
 
       <section className="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3">
         <div className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-indigo-500">
-          Goal
+          {t("vector.goal")}
         </div>
         <div className="text-[12.5px] font-medium leading-snug text-zinc-800">{data.goal}</div>
         {data.success_criteria.length ? (
@@ -246,7 +253,7 @@ function VectorView({
                     onClick={() => onConfirmEvent(item.event_id!)}
                     className="shrink-0 rounded-md border border-amber-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-amber-800 hover:bg-amber-100"
                   >
-                    confirm
+                    {t("vector.itemConfirm")}
                   </button>
                 ) : null}
               </li>
@@ -267,7 +274,7 @@ function CommitmentsView({
 }) {
   const { t } = useI18n();
   if (!commitments.length) {
-    return <EmptyState title={t("commitments.empty")} body="Commitments captured from meetings appear here." />;
+    return <EmptyState title={t("commitments.empty")} body={t("commitments.emptyBody")} />;
   }
   return (
     <div className="space-y-2">
@@ -279,8 +286,12 @@ function CommitmentsView({
               <div className="min-w-0">
                 <p className="text-[13px] font-medium leading-snug text-zinc-800">{c.text}</p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                  <Badge tone={commitmentTone[c.status]}>{c.status}</Badge>
-                  {overdue && c.status !== "overdue" ? <Badge tone="rose">overdue</Badge> : null}
+                  <Badge tone={commitmentTone[c.status]}>
+                    {t(`commitmentStatus.${c.status}`, c.status)}
+                  </Badge>
+                  {overdue && c.status !== "overdue" ? (
+                    <Badge tone="rose">{t("commitments.overdue")}</Badge>
+                  ) : null}
                   {c.due_date ? (
                     <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500">
                       <CalendarClock className="h-3 w-3" /> {c.due_date}
@@ -288,7 +299,7 @@ function CommitmentsView({
                   ) : c.due_date_text ? (
                     <span className="text-[11px] text-zinc-500">{c.due_date_text}</span>
                   ) : (
-                    <span className="text-[11px] text-amber-700">due (to confirm)</span>
+                    <span className="text-[11px] text-amber-700">{t("commitments.dueToConfirm")}</span>
                   )}
                 </div>
                 <div className="mt-1 text-[11px] text-zinc-500">
@@ -333,7 +344,7 @@ function ArtifactsView({
       <EmptyState
         icon={<FileText className="h-5 w-5" />}
         title={t("artifacts.empty")}
-        body="Meeting minutes, briefs and reports generated by skills are saved here."
+        body={t("artifacts.emptyBody")}
       />
     );
   }
@@ -356,7 +367,7 @@ function ArtifactsView({
                 <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-300" />
               </div>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <Badge tone="neutral">{a.type.replaceAll("_", " ")}</Badge>
+                <Badge tone="neutral">{t(`artifactType.${a.type}`, a.type.replaceAll("_", " "))}</Badge>
                 <Badge tone={statusTone[a.status]}>{t(`artifact.${a.status}`)}</Badge>
                 <span className="text-[10.5px] text-zinc-400">{formatDate(a.created_at)}</span>
               </div>
@@ -367,7 +378,7 @@ function ArtifactsView({
       {selected ? (
         <Modal title={selected.title} onClose={() => setSelected(null)} wide>
           <div className="mb-3 flex flex-wrap items-center gap-2">
-            <Badge tone={statusTone[selected.status]}>{selected.status}</Badge>
+            <Badge tone={statusTone[selected.status]}>{t(`artifact.${selected.status}`)}</Badge>
             <span className="text-[11px] text-zinc-500">{formatDateTime(selected.created_at)}</span>
             <div className="ml-auto flex gap-1.5">
               {(["draft", "approved", "final"] as const).map((st) => (
@@ -380,7 +391,7 @@ function ArtifactsView({
                     setSelected({ ...selected, status: st });
                   }}
                 >
-                  {st}
+                  {t(`artifact.${st}`)}
                 </Button>
               ))}
             </div>

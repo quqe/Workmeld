@@ -3,7 +3,7 @@ import { CheckCircle2, Globe, KeyRound, Send, Settings, ShieldCheck, Sparkles, X
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import { formatDateTime } from "../lib/format";
-import { useI18n, type Lang } from "../lib/i18n";
+import { fmt, useI18n, type Lang } from "../lib/i18n";
 import { Badge, Button, ErrorBanner, Input, Select, Spinner } from "./ui";
 
 type Presets = Record<string, { label: string; base_url: string; default_model: string; api_key_env: string }>;
@@ -73,7 +73,7 @@ export function SettingsView({
         chat_model: chatModel.trim() || info?.default_model || undefined,
         extraction_model: extractionModel.trim() || chatModel.trim() || info?.default_model || undefined,
       });
-      setInfo("Provider saved.");
+      setInfo(t("settings.providerSaved"));
       await loadProviders();
       await onChanged();
     } catch (err) {
@@ -105,8 +105,10 @@ export function SettingsView({
       const notification = await api.testNotification(channel);
       setInfo(
         notification.status === "sent"
-          ? `Test notification sent via ${channel}.`
-          : `Notification failed: ${notification.error ?? "unknown error"}`,
+          ? fmt(t("settings.notificationSent"), { channel })
+          : fmt(t("settings.notificationFailed"), {
+              error: notification.error ?? "unknown error",
+            }),
       );
     } catch (err) {
       setError((err as Error).message);
@@ -117,6 +119,11 @@ export function SettingsView({
 
   const roleLabel = (role: string) => roles.find((r) => r.role === role);
   const providerName = (id: string) => providers.find((p) => p.id === id)?.name ?? id;
+  const roleKey: Record<string, string> = {
+    chat: "settings.rolesChat",
+    extraction: "settings.rolesExtraction",
+    embedding: "settings.rolesEmbedding",
+  };
 
   return (
     <div className="thin-scroll h-full flex-1 overflow-y-auto bg-zinc-50/40 p-6">
@@ -147,7 +154,9 @@ export function SettingsView({
             <div>
               <dt className="text-zinc-400">Telegram</dt>
               <dd className="mt-0.5 text-zinc-700">
-                {workspace?.telegram_configured ? "configured" : "not configured"}
+                {workspace?.telegram_configured
+                  ? t("settings.configured")
+                  : t("settings.notConfigured")}
               </dd>
             </div>
           </dl>
@@ -187,7 +196,7 @@ export function SettingsView({
               const assigned = roleLabel(role);
               return (
                 <div key={role} className="flex justify-between py-0.5">
-                  <span className="text-zinc-500">{role}</span>
+                  <span className="text-zinc-500">{t(roleKey[role] ?? role, role)}</span>
                   <span className="font-mono text-[11px] text-zinc-700">
                     {assigned ? `${providerName(assigned.provider_id)} / ${assigned.model}` : "—"}
                   </span>
@@ -199,7 +208,7 @@ export function SettingsView({
           <div className="space-y-2">
             {providers.length === 0 ? (
               <div className="rounded-xl border border-dashed border-zinc-300 p-4 text-center text-xs text-zinc-500">
-                No model provider yet. Add OpenAI, DeepSeek, Ollama or the Mock provider below.
+                {t("settings.noProviders")}
               </div>
             ) : (
               providers.map((p) => {
@@ -210,7 +219,7 @@ export function SettingsView({
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-medium text-zinc-800">{p.name}</span>
                         <Badge tone="indigo">{p.preset}</Badge>
-                        {p.is_default ? <Badge tone="emerald">default</Badge> : null}
+                        {p.is_default ? <Badge tone="emerald">{t("settings.default")}</Badge> : null}
                       </div>
                       <div className="mt-1 space-y-0.5 font-mono text-[10.5px] text-zinc-500">
                         {p.base_url ? <div>{p.base_url}</div> : null}
@@ -251,7 +260,7 @@ export function SettingsView({
                 <Select value={preset} onChange={(e) => applyPreset(e.target.value)}>
                   {Object.entries(presets).map(([key, info]) => (
                     <option key={key} value={key}>
-                      {info.label}
+                      {t(`preset.${key}`, info.label)}
                     </option>
                   ))}
                 </Select>
@@ -298,9 +307,7 @@ export function SettingsView({
                 {busy === "save" ? <Spinner className="h-3 w-3" /> : null}
                 {t("settings.addProvider")}
               </Button>
-              <span className="text-[11px] text-zinc-400">
-                API keys are read from environment variables — never stored in the database.
-              </span>
+              <span className="text-[11px] text-zinc-400">{t("settings.keysHint")}</span>
             </div>
           </div>
         </section>
@@ -337,7 +344,10 @@ export function SettingsView({
             </Button>
           </div>
           <p className="mt-3 text-[10.5px] text-zinc-400">
-            Workspace database: {workspace?.database_path} · updated {formatDateTime(new Date().toISOString())}
+            {fmt(t("settings.workspaceDb"), {
+              path: workspace?.database_path ?? "—",
+              time: formatDateTime(new Date().toISOString()),
+            })}
           </p>
         </section>
       </div>

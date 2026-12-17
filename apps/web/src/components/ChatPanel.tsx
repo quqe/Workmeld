@@ -135,8 +135,8 @@ export function ChatPanel({
       <div className="flex h-full items-center justify-center p-8">
         <EmptyState
           icon={<Sparkles className="h-6 w-6" />}
-          title="Create or select a project"
-          body="ProjAgent keeps a separate memory, Project Vector and chats for every project."
+          title={t("chat.selectProjectTitle")}
+          body={t("chat.selectProjectBody")}
         />
       </div>
     );
@@ -158,13 +158,13 @@ export function ChatPanel({
             {project.status === "archived" ? <Badge>archived</Badge> : null}
           </div>
           <p className="truncate text-xs text-zinc-500">
-            {project.description || "Project chat with grounded memory and citations"}
+            {project.description || t("chat.subtitle")}
           </p>
         </div>
         <div className="flex items-center gap-2 text-[11px] text-zinc-400">
           {selectedSessionId ? (
             <span className="hidden items-center gap-1 sm:inline-flex">
-              <MessageSquare className="h-3 w-3" /> session
+              <MessageSquare className="h-3 w-3" /> {t("chat.session")}
             </span>
           ) : null}
         </div>
@@ -173,7 +173,7 @@ export function ChatPanel({
       <div ref={scrollRef} className="thin-scroll flex-1 overflow-y-auto px-5 py-5">
         {error ? (
           <div className="mb-4">
-            <ErrorBanner message={error} onRetry={onDismissError} />
+            <ErrorBanner message={error} />
           </div>
         ) : null}
         {messages.length === 0 && streamingText === null ? (
@@ -270,18 +270,20 @@ export function ChatPanel({
                 <div className="mt-1 italic text-zinc-600">“{activeCitation.quote}”</div>
               ) : null}
               <div className="mt-1 text-[10.5px] text-zinc-500">
-                {activeCitation.meeting_id ? `meeting ${activeCitation.meeting_id}` : ""}
+                {activeCitation.meeting_id
+                  ? `${t("chat.citationMeeting")} ${activeCitation.meeting_id}`
+                  : ""}
                 {activeCitation.start_ms !== null && activeCitation.start_ms !== undefined
                   ? ` · ${formatTimeMs(activeCitation.start_ms)}`
                   : ""}
-                {` · event ${activeCitation.event_id ?? activeCitation.id}`}
+                {` · ${t("chat.citationEvent")} ${activeCitation.event_id ?? activeCitation.id}`}
               </div>
             </div>
             <button
               className="text-[11px] font-medium text-indigo-700 hover:underline"
               onClick={() => setActiveCitation(null)}
             >
-              close
+              {t("chat.citationClose")}
             </button>
           </div>
         </div>
@@ -314,7 +316,7 @@ export function ChatPanel({
           </Button>
         </div>
         <div className="mx-auto mt-1.5 max-w-3xl px-1 text-[10.5px] text-zinc-400">
-          ProjAgent answers from project memory with citations. Verify important details before acting.
+          {t("chat.disclaimer")}
         </div>
       </div>
     </div>

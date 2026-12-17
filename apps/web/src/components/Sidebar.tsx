@@ -3,6 +3,7 @@ import {
   Activity,
   Bot,
   FolderKanban,
+  Globe,
   Inbox,
   MessageSquare,
   Plus,
@@ -47,7 +48,7 @@ export function Sidebar({
   onNewChat: () => void;
   inboxCount: number;
 }) {
-  const { t } = useI18n();
+  const { t, lang, setLang } = useI18n();
 
   const navItems: Array<{ view: AppView; label: string; icon: typeof Inbox; badge?: number }> = [
     { view: "inbox", label: t("nav.inbox"), icon: Inbox, badge: inboxCount || undefined },
@@ -188,9 +189,28 @@ export function Sidebar({
             </button>
           );
         })}
-        <div className="flex items-center gap-2 px-2 pt-1.5 text-[10.5px] text-zinc-400">
-          <FolderKanban className="h-3 w-3" />
-          <span className="truncate">{workspace ? `v${workspace.version}` : "…"}</span>
+        <div className="flex items-center justify-between px-2 pb-1 pt-1.5">
+          <div className="flex items-center gap-2 text-[10.5px] text-zinc-400">
+            <FolderKanban className="h-3 w-3" />
+            <span className="truncate">{workspace ? `v${workspace.version}` : "…"}</span>
+          </div>
+          <div className="flex items-center gap-1 rounded-lg bg-zinc-200/60 p-0.5">
+            <Globe className="ml-1 h-3 w-3 text-zinc-400" />
+            {(["en", "ru"] as const).map((code) => (
+              <button
+                key={code}
+                onClick={() => setLang(code)}
+                title={t("settings.language")}
+                className={
+                  lang === code
+                    ? "rounded-md bg-white px-1.5 py-0.5 text-[10px] font-semibold text-zinc-800 shadow-sm"
+                    : "rounded-md px-1.5 py-0.5 text-[10px] text-zinc-500 hover:text-zinc-800"
+                }
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </aside>

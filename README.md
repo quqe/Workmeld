@@ -82,7 +82,9 @@ Open http://localhost:5173 after seeding to explore the walking skeleton:
   `meeting-minutes` skill, review proposed events;
 - Inbox: paste an unassigned transcript and assign it to a project;
 - Settings: model providers (OpenAI, DeepSeek, Ollama, custom OpenAI-compatible,
-  mock), connection test, language EN/RU, notification test;
+  mock), connection test, notification test;
+- full bilingual UI (English / Russian) with an EN/RU switcher in the sidebar and
+  Settings; the chosen language is persisted in the browser;
 - Activity: approvals queue, notifications, jobs, audit log.
 
 ### Environment variables

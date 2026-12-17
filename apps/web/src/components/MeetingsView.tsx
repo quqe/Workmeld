@@ -13,7 +13,7 @@ import {
 import { useEffect, useState } from "react";
 import { api, ApiRequestError } from "../lib/api";
 import { formatDateTime, formatTimeMs } from "../lib/format";
-import { useI18n } from "../lib/i18n";
+import { fmt, useI18n } from "../lib/i18n";
 import { Badge, Button, EmptyState, ErrorBanner, Input, Spinner, Textarea, cn } from "./ui";
 
 const statusTone: Record<
@@ -130,8 +130,8 @@ export function MeetingsView({
       setTranscript("");
       setInfo(
         result.duplicate
-          ? "This transcript was already ingested."
-          : "Transcript added. You can generate minutes now.",
+          ? t("meeting.duplicateTranscript")
+          : t("meeting.transcriptAdded"),
       );
       await onChanged();
       setSelectedId(result.meeting.id);
@@ -157,8 +157,11 @@ export function MeetingsView({
       setMsTitle("");
       setInfo(
         result.duplicate
-          ? "This meet-scribe meeting is already imported."
-          : `Imported: ${result.events_created} candidate events, vector v${result.snapshot_version ?? "?"}.`,
+          ? t("meeting.meetscribeDuplicate")
+          : fmt(t("meeting.meetscribeImported"), {
+              events: result.events_created,
+              version: result.snapshot_version ?? "?",
+            }),
       );
       await onChanged();
       setSelectedId(result.meeting.id);
@@ -180,7 +183,7 @@ export function MeetingsView({
       });
       const artifactId = result.outputs.artifact_id as string | undefined;
       setInfo(
-        `Minutes generated${artifactId ? ` (artifact ${artifactId.slice(0, 8)}…)` : ""}. Proposed items await confirmation.`,
+        `${t("meeting.minutesGenerated")}${artifactId ? ` (artifact ${artifactId.slice(0, 8)}…)` : ""}`,
       );
       await onChanged();
       await loadDetail(detail.id);
@@ -272,7 +275,7 @@ export function MeetingsView({
             className="mb-2"
           />
           <Input
-            placeholder="Title (optional)"
+            placeholder={t("meeting.importTitleOptional")}
             value={msTitle}
             onChange={(e) => setMsTitle(e.target.value)}
             className="mb-2"
@@ -314,7 +317,9 @@ export function MeetingsView({
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-[12.5px] font-medium text-zinc-800">{m.title}</div>
                       <div className="mt-1 flex items-center gap-1.5">
-                        <Badge tone={statusTone[m.status] ?? "neutral"}>{m.status.replaceAll("_", " ")}</Badge>
+                        <Badge tone={statusTone[m.status] ?? "neutral"}>
+                          {t(`meetingStatus.${m.status}`, m.status.replaceAll("_", " "))}
+                        </Badge>
                         <span className="text-[10.5px] text-zinc-400">{formatDateTime(m.started_at ?? m.created_at)}</span>
                       </div>
                     </div>
@@ -334,8 +339,8 @@ export function MeetingsView({
         ) : !detail ? (
           <EmptyState
             icon={<Video className="h-6 w-6" />}
-            title="Select a meeting"
-            body="Paste a transcript or import a meet-scribe recording to get started."
+            title={t("meeting.selectTitle")}
+            body={t("meeting.selectBody")}
           />
         ) : (
           <div className="mx-auto max-w-3xl space-y-5">
@@ -343,11 +348,15 @@ export function MeetingsView({
               <div>
                 <h2 className="text-base font-semibold text-zinc-900">{detail.title}</h2>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
-                  <Badge tone={statusTone[detail.status] ?? "neutral"}>{detail.status.replaceAll("_", " ")}</Badge>
+                  <Badge tone={statusTone[detail.status] ?? "neutral"}>
+                    {t(`meetingStatus.${detail.status}`, detail.status.replaceAll("_", " "))}
+                  </Badge>
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3 w-3" /> {formatDateTime(detail.started_at ?? detail.created_at)}
                   </span>
-                  <span>{detail.segments.length} segments</span>
+                  <span>
+                    {t("meeting.segmentsLabel")}: {detail.segments.length}
+                  </span>
                 </div>
               </div>
               <Button onClick={runMinutes} disabled={busy !== null}>
@@ -369,7 +378,7 @@ export function MeetingsView({
               <h3 className="mb-2 text-xs font-semibold text-zinc-700">{t("meeting.proposed")}</h3>
               {events.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-zinc-300 px-4 py-5 text-center text-xs text-zinc-500">
-                  No extracted memory items yet — run “{t("meeting.generateMinutes")}”.
+                  {t("meeting.noProposed")}
                 </div>
               ) : (
                 <div className="space-y-1.5">
@@ -378,7 +387,9 @@ export function MeetingsView({
                       key={ev.id}
                       className="flex items-start gap-2.5 rounded-xl border border-zinc-200/80 bg-zinc-50/40 px-3 py-2"
                     >
-                      <Badge tone={eventTypeTone[ev.type] ?? "neutral"}>{ev.type.replaceAll("_", " ")}</Badge>
+                      <Badge tone={eventTypeTone[ev.type] ?? "neutral"}>
+                        {t(`eventType.${ev.type}`, ev.type.replaceAll("_", " "))}
+                      </Badge>
                       <div className="min-w-0 flex-1">
                         <div className="text-[12.5px] leading-snug text-zinc-800">{eventText(ev)}</div>
                         {ev.source_refs[0]?.quote ? (
@@ -393,7 +404,7 @@ export function MeetingsView({
                       <div className="flex shrink-0 items-center gap-1">
                         {ev.status === "proposed" ? (
                           <>
-                            <Badge tone="amber">proposed</Badge>
+                            <Badge tone="amber">{t("eventStatus.proposed")}</Badge>
                             <button
                               onClick={() => confirmEvent(ev.id)}
                               disabled={busy !== null}
@@ -412,7 +423,9 @@ export function MeetingsView({
                             </button>
                           </>
                         ) : (
-                          <Badge tone={ev.status === "confirmed" ? "emerald" : "neutral"}>{ev.status}</Badge>
+                          <Badge tone={ev.status === "confirmed" ? "emerald" : "neutral"}>
+                            {t(`eventStatus.${ev.status}`, ev.status)}
+                          </Badge>
                         )}
                       </div>
                     </div>
