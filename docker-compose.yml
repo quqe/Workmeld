@@ -5,8 +5,12 @@ services:
       dockerfile: apps/server/Dockerfile
     ports:
       - "8787:8787"
+    env_file:
+      - path: .env
+        required: false
     environment:
       PORT: "8787"
+      PROJAGENT_DATA_DIR: "/data"
     volumes:
       - ./data:/data
 

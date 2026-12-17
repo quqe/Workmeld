@@ -7,3 +7,5 @@ apps/web/dist
 workers/asr/.venv
 **/__pycache__
 *.pyc
+.env
+.env.*

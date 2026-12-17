@@ -87,6 +87,17 @@ Open http://localhost:5173 after seeding to explore the walking skeleton:
 
 ### Environment variables
 
+Copy the template and fill in only the values you need:
+
+```bash
+cp .env.example .env
+```
+
+`.env` is gitignored and never committed; `.env.example` documents every
+variable. The server and seed script load `.env` from the repository root (or
+the current working directory); variables already set in the shell take
+precedence. Docker Compose also reads `.env` when present.
+
 | Variable | Default | Purpose |
 |---|---|---|
 | `PROJAGENT_DATA_DIR` | `./data` | Workspace directory (SQLite DB, raw files, views, artifacts, logs). |

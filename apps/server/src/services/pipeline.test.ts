@@ -180,9 +180,13 @@ describe("ingestion and inbox", () => {
     expect(types.has("person_role")).toBe(true);
     expect(types.has("meeting_summary")).toBe(true);
 
-    const commitment = events.find((e) => e.type === "commitment")!;
-    expect(commitment.source_refs[0]?.quote).toContain("onboarding guide");
-    expect(commitment.source_refs[0]?.segment_id).toBeTruthy();
+    const commitmentEvents = events.filter((e) => e.type === "commitment");
+    expect(commitmentEvents.length).toBe(2);
+    const onboarding = commitmentEvents.find((e) =>
+      e.source_refs[0]?.quote?.includes("onboarding guide"),
+    );
+    expect(onboarding).toBeDefined();
+    expect(onboarding!.source_refs[0]?.segment_id).toBeTruthy();
 
     const vector = getCurrentVector(ctx, project.id);
     expect(vector.structured.decisions.length).toBe(1);
