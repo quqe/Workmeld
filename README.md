@@ -63,14 +63,54 @@ Prerequisites: [Bun](https://bun.sh) 1.x, Python 3.12 + [uv](https://docs.astral
 
 ```bash
 bun install
+bun run seed           # creates a demo workspace in ./data (project "Alpha launch", mock provider)
 bun run dev:server     # API on http://localhost:8787
 bun run dev:web        # UI on http://localhost:5173
 bun run typecheck
-bun test apps/server
+bun test apps/server   # server unit + API tests
 bun run build:web
 ```
 
-ASR worker:
+Open http://localhost:5173 after seeding to explore the walking skeleton:
+
+- chat with the demo project (mock provider answers with grounded `[ev:…]`
+  citations; add a real OpenAI/DeepSeek/Ollama provider in Settings for real
+  answers);
+- Project Vector, commitments and artifacts in the right panel (confirm proposed
+  items, mark commitments done, open artifacts);
+- Meetings: paste a transcript, import a meet-scribe meeting by id, run the
+  `meeting-minutes` skill, review proposed events;
+- Inbox: paste an unassigned transcript and assign it to a project;
+- Settings: model providers (OpenAI, DeepSeek, Ollama, custom OpenAI-compatible,
+  mock), connection test, language EN/RU, notification test;
+- Activity: approvals queue, notifications, jobs, audit log.
+
+### Environment variables
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PROJAGENT_DATA_DIR` | `./data` | Workspace directory (SQLite DB, raw files, views, artifacts, logs). |
+| `PORT` | `8787` | Server port. |
+| `PROJAGENT_LOG_LEVEL` | `info` | `debug` / `info` / `warn` / `error` (structured JSON logs). |
+| `OPENAI_API_KEY` | — | Key read by the OpenAI provider preset (`api_key_ref`). |
+| `DEEPSEEK_API_KEY` | — | Key read by the DeepSeek provider preset. |
+| `PROJAGENT_LLM_API_KEY` | — | Key read by the custom OpenAI-compatible preset. |
+| `MEETSCRIBE_URL` | — | Base URL of a meet-scribe alpha server (optional transcription/import backend). |
+| `MEETSCRIBE_TOKEN` | — | Bearer token for meet-scribe, if configured there. |
+| `TELEGRAM_BOT_TOKEN` | — | Telegram bot token (outbound notifications). |
+| `TELEGRAM_CHAT_ID` | — | Target chat id for Telegram notifications. |
+| `PROJAGENT_WEB_DIST` | `apps/web/dist` | Optional path to built web UI served by the daemon. |
+| `PROJAGENT_DISABLE_SCHEDULER` | — | Set to `1` to disable the in-process job ticker. |
+
+API keys are never stored in SQLite: provider settings store the name of the
+environment variable (`api_key_ref`) and the server reads the key at call time.
+
+### ASR worker
+
+The local Python ASR worker is still a stub; the first transcription backend is
+the existing meet-scribe alpha service (configure `MEETSCRIBE_URL` /
+`MEETSCRIBE_TOKEN` and import a meeting by id in the Meetings view). The local
+worker contract is kept stable for the real pipeline.
 
 ```bash
 cd workers/asr
@@ -79,19 +119,33 @@ uv run pytest
 uv run uvicorn app.main:app --reload --port 8000
 ```
 
-Docker (dev / self-host):
+### Docker (dev / self-host)
 
 ```bash
 docker compose up --build
 ```
 
-Repository layout:
+The server image builds the web UI and serves it on http://localhost:8787
+(API under `/api/v1`, health at `/health`).
 
-- `apps/server` — Bun + Hono daemon: API, chat, skills, scheduler, Telegram, MCP
-- `apps/web` — React + Vite UI
+### Repository layout
+
+- `apps/server` — Bun + Hono daemon: API, chat, skills, scheduler, Telegram, MCP (later)
+- `apps/web` — React + Vite UI (Tailwind, shadcn-style primitives)
+- `packages/shared` — zod schemas, DTOs, provider presets
+- `skills/` — built-in skill documentation (`meeting-minutes`, `project-vector`)
+- `evals/` — fixtures and the future PM-Bench suite
 - `workers/asr` — Python ASR worker (FastAPI; faster-whisper/GigaAM + diarization)
 - `apps/desktop` (planned) — Tauri 2 wrapper, see [`docs/STACK.md`](./docs/STACK.md)
-- `docs` — concept, stack ADR, backlog, specifications
+- `docs` — concept, stack ADR, scaffold plan, backlog, specifications
+
+Key server modules:
+
+- `apps/server/src/db/` — SQLite schema (Drizzle), SQL migrations, mappers
+- `apps/server/src/services/` — projects, memory events, vector, ingestion,
+  meet-scribe adapter, providers, chat, skills, scheduler, notifications
+- `apps/server/src/routes/` — `/api/v1` HTTP routes and SSE chat streaming
+- `apps/server/src/seed.ts` — demo workspace seed
 
 ## License
 

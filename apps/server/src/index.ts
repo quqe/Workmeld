@@ -1,10 +1,23 @@
-import { app } from "./app";
+import { createApp } from "./app";
+import { loadConfig } from "./config";
+import { createContext } from "./context";
+import { startScheduler } from "./services/scheduler";
 
-const port = Number(process.env.PORT ?? 8787);
+const config = loadConfig();
+const ctx = createContext({ config });
+const app = createApp(ctx);
+
+if (process.env.PROJAGENT_DISABLE_SCHEDULER !== "1") {
+  startScheduler(ctx);
+}
 
 Bun.serve({
-  port,
+  port: config.port,
   fetch: app.fetch,
 });
 
-console.log(`ProjAgent server listening on http://localhost:${port}`);
+ctx.logger.info("ProjAgent server started", {
+  port: config.port,
+  data_dir: config.dataDir,
+  version: config.version,
+});

@@ -17,11 +17,12 @@
     - [ ] Reserve the name: domain (`projagent.dev/.ai/.pm/.io/.app/.org`), npm/PyPI, social handles
     - [ ] Verify repository description and topics
     - [ ] Announcement plan (HN, Product Hunt, LinkedIn, PMI communities, Habr)
-- [x] Monorepo scaffold: `apps/server` (health check, provider config), `apps/web` (chat stub), `workers/asr` (audio → transcript stub), `docker-compose.yml`, CI.
-- [ ] Storage specification: `raw/`, `events/`, `views/`, event schema, indexes.
-- [ ] Skill specification (`SKILL.md` + schema + scripts + `evals/`) and the MVP skill list.
-- [ ] MVP vertical slice: meeting upload → minutes + commitments + Project Vector → chat with citations → Telegram reminder.
-- [ ] Demo scenario and demo data (a fictional project).
+- [x] Monorepo scaffold: `apps/server` (API, services, SQLite/Drizzle, migrations), `apps/web` (React/Tailwind UI shell), `packages/shared` (zod contracts), `workers/asr` (stub), `docker-compose.yml`, CI.
+- [x] Storage schema and workspace layout implemented (`apps/server/migrations/0001_init.sql`, workspace dirs, views/artifacts mirrored to files).
+- [x] Skill framework (`SKILL.md` docs, skill runner, `skill_runs`, audit) and two built-in skills: `meeting-minutes`, `project-vector`.
+- [x] Walking-skeleton vertical slice: transcript ingestion → `meeting-minutes` → commitments + Project Vector → chat with citations → scheduler reminder/brief job → notifications (mock provider + meet-scribe fixture; real-provider verification and Telegram delivery still to test live).
+- [x] Demo scenario and demo data (`bun run seed` — project "Alpha launch", mock provider).
+- [ ] End-to-end validation with a real provider (OpenAI/DeepSeek/Ollama) and live Telegram bot; demo video/GIF for README.
 - [ ] Decide the data source for PM-Bench (synthetic / anonymized real transcripts).
 
 ## P1 — alpha / launch
@@ -49,4 +50,5 @@
 - [x] 2026-12-18 — Name ProjAgent, document structure, git repository `quqe/projagent` (private), description and topics.
 - [x] 2026-12-18 — Stack fixed in `docs/STACK.md`; Macs — Apple Silicon only; Docker — dev/CI/self-host; target package — Tauri; Telegram — first reminder channel.
 - [x] 2026-12-18 — Apache-2.0 license (`LICENSE`, `NOTICE`); all repository docs and commits switched to English.
-- [x] 2026-12-18 — CONCEPT.MD expanded into a full product/system concept (v0.2) with the four-question overview; awaiting author review.
+- [x] 2026-12-18 — CONCEPT.MD expanded into a full product/system concept (v0.2) with the four-question overview; reviewed and accepted by author; chapter 10 added for future team/on-prem mode.
+- [x] 2026-12-18 — Walking Skeleton v1 implemented: shared zod contracts, SQLite/Drizzle schema + migrations, services (projects, events, vector, ingestion, meet-scribe adapter, providers, chat, skills, scheduler, notifications), `/api/v1` routes + SSE, React UI shell, seed + tests + Docker + CI.

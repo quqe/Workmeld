@@ -1,0 +1,140 @@
+import { createContext, useContext } from "react";
+
+export type Lang = "en" | "ru";
+
+const ru: Record<string, string> = {
+  "app.tagline": "ИИ-ассистент для управления проектами",
+  "nav.projects": "Проекты",
+  "nav.newProject": "Новый проект",
+  "project.name": "Название проекта",
+  "project.description": "Описание",
+  "nav.inbox": "Входящие",
+  "nav.activity": "Активность и аудит",
+  "nav.settings": "Настройки",
+  "nav.newChat": "Новый чат",
+  "nav.chats": "Чаты",
+  "nav.meetings": "Встречи",
+  "nav.project": "Проект",
+  "action.create": "Создать",
+  "action.cancel": "Отмена",
+  "action.save": "Сохранить",
+  "action.close": "Закрыть",
+  "action.send": "Отправить",
+  "action.refresh": "Обновить",
+  "action.confirm": "Подтвердить",
+  "action.supersede": "Отклонить",
+  "action.run": "Запустить",
+  "action.test": "Проверить",
+  "action.assign": "Назначить",
+  "action.import": "Импортировать",
+  "action.archive": "Архивировать",
+  "action.markDone": "Выполнено",
+  "action.reopen": "Вернуть в работу",
+  "chat.placeholder": "Спросите о проекте…",
+  "chat.emptyTitle": "Спросите ProjAgent о проекте",
+  "chat.emptyBody": "Ответы строятся по Project Vector и памяти проекта, со ссылками на источники.",
+  "chat.suggest1": "Что сейчас важно?",
+  "chat.suggest2": "Кто за что отвечает?",
+  "chat.suggest3": "Что мы решили по запуску?",
+  "chat.thinking": "Думает…",
+  "tabs.vector": "Project Vector",
+  "tabs.commitments": "Обещания",
+  "tabs.artifacts": "Артефакты",
+  "vector.goal": "Цель и критерии успеха",
+  "vector.focus": "Фокус",
+  "vector.now": "Сейчас",
+  "vector.next": "Дальше",
+  "vector.later": "Позже",
+  "vector.not_now": "Не сейчас",
+  "vector.decisions": "Решения",
+  "vector.commitments": "Обещания и открытые действия",
+  "vector.people": "Люди и ответственность",
+  "vector.risks": "Риски, проблемы, зависимости",
+  "vector.questions": "Открытые вопросы",
+  "vector.changes": "Что изменилось с прошлой встречи",
+  "vector.needsConfirmation": "Требует подтверждения",
+  "vector.milestones": "Вехи",
+  "vector.empty": "Пока пусто",
+  "commitments.empty": "Обещаний пока нет",
+  "commitments.owner": "Владелец",
+  "commitments.due": "Срок",
+  "commitments.unassigned": "не назначен",
+  "commitments.noDue": "срок не указан",
+  "commitments.toConfirm": "уточнить",
+  "artifacts.empty": "Артефактов пока нет",
+  "artifacts.open": "Открыть",
+  "artifact.status": "Статус",
+  "artifact.draft": "черновик",
+  "artifact.approved": "согласован",
+  "artifact.final": "финальный",
+  "meeting.title": "Встречи",
+  "meeting.capture": "Захватить встречу",
+  "meeting.ingestTitle": "Вставить транскрипт или заметки",
+  "meeting.ingestName": "Название встречи",
+  "meeting.ingestText": "Транскрипт: [00:00:10] Спикер: текст…",
+  "meeting.ingestSubmit": "Добавить транскрипт",
+  "meeting.generateMinutes": "Сформировать минутки",
+  "meeting.noMeetings": "Встреч пока нет",
+  "meeting.participants": "Участники",
+  "meeting.transcript": "Транскрипт",
+  "meeting.proposed": "Предложенные элементы памяти",
+  "meeting.importMeetScribe": "Импорт из meet-scribe",
+  "meeting.importId": "ID встречи в meet-scribe",
+  "inbox.title": "Входящие",
+  "inbox.empty": "Входящие пусты",
+  "inbox.assignTo": "Назначить проекту",
+  "inbox.pasteTitle": "Добавить транскрипт во входящие",
+  "settings.title": "Настройки",
+  "settings.workspace": "Рабочая область",
+  "settings.dataDir": "Каталог данных",
+  "settings.version": "Версия",
+  "settings.providers": "Провайдеры моделей",
+  "settings.providerName": "Название",
+  "settings.providerPreset": "Пресет",
+  "settings.providerBaseUrl": "Base URL (необязательно)",
+  "settings.providerKeyRef": "Переменная окружения с ключом",
+  "settings.chatModel": "Модель для чата",
+  "settings.extractionModel": "Модель для извлечения",
+  "settings.addProvider": "Добавить провайдера",
+  "settings.testProvider": "Проверить соединение",
+  "settings.roles": "Роли моделей",
+  "settings.telegram": "Telegram",
+  "settings.telegramConfigured": "Telegram настроен через переменные окружения (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID).",
+  "settings.telegramNotConfigured": "Telegram не настроен: задайте TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID в окружении.",
+  "settings.testInApp": "Тестовое уведомление в приложении",
+  "settings.testTelegram": "Тестовое уведомление в Telegram",
+  "settings.language": "Язык интерфейса",
+  "activity.title": "Активность и аудит",
+  "activity.approvals": "Очередь подтверждений",
+  "activity.notifications": "Уведомления",
+  "activity.jobs": "Задачи",
+  "activity.audit": "Аудит",
+  "activity.emptyApprovals": "Нет действий, ожидающих подтверждения",
+  "activity.empty": "Пока пусто",
+  "error.generic": "Что-то пошло не так",
+  "loading": "Загрузка…",
+};
+
+const en: Record<string, string> = {};
+
+export function translate(lang: Lang, key: string, fallback?: string): string {
+  if (lang === "ru" && ru[key]) return ru[key];
+  if (lang === "en" && en[key]) return en[key];
+  return fallback ?? key;
+}
+
+export interface I18nValue {
+  lang: Lang;
+  setLang: (lang: Lang) => void;
+  t: (key: string, fallback?: string) => string;
+}
+
+export const I18nContext = createContext<I18nValue>({
+  lang: "en",
+  setLang: () => undefined,
+  t: (key, fallback) => fallback ?? key,
+});
+
+export function useI18n(): I18nValue {
+  return useContext(I18nContext);
+}

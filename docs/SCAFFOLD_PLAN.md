@@ -1,6 +1,6 @@
 # ProjAgent — Scaffold Plan (Walking Skeleton v1)
 
-**Status:** draft for author review — 2026-12-18
+**Status:** implemented — Walking Skeleton v1 (2026-12-18)
 **Goal:** turn the hello-world monorepo into a working application skeleton that
 matches `CONCEPT.MD` and is ready for iterative feature work.
 

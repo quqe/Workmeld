@@ -6,11 +6,17 @@
   "scripts": {
     "dev": "bun --watch src/index.ts",
     "start": "bun src/index.ts",
+    "seed": "bun src/seed.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^2.0.0",
+    "@projagent/shared": "workspace:*",
+    "ai": "^5.0.0",
+    "drizzle-orm": "^0.44.0",
     "hono": "^4.6.0",
+    "uuid": "^11.0.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {

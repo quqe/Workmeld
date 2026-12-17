@@ -52,6 +52,8 @@
 | 2026-12-18 | License — Apache-2.0 (`LICENSE`, `NOTICE`) | accepted |
 | 2026-12-18 | CONCEPT.MD expanded into a full product/system concept (v0.2) with a four-question overview (what / why / how to use / how it works); code will be aligned with the concept iteratively | accepted |
 | 2026-12-18 | CONCEPT.MD chapter 10 added: future team collaboration and on-prem container deployment accessed through the standard ProjAgent app (post-MVP) | accepted |
+| 2026-12-18 | Walking Skeleton v1 implemented per `docs/SCAFFOLD_PLAN.md`: core services, SQLite schema/migrations, meet-scribe import adapter, mock provider, chat SSE, skills `meeting-minutes`/`project-vector`, scheduler + notifications, React UI shell, seed, tests, Docker, CI | accepted |
+| 2026-12-18 | Meet-scribe alpha (`/code/meet-scribe-mcp`) is the first external transcription backend via configurable adapter (`MEETSCRIBE_URL`/`MEETSCRIBE_TOKEN`); local ASR worker remains a stub | accepted |
 | — | Transcription in MVP: local-first or cloud by default | open |
 
 ---
@@ -62,8 +64,8 @@
 
 - [x] UI v1: local web app (React + Vite); later — Tauri 2 desktop for macOS/Windows.
 - [x] MVP stack and repository structure fixed in `docs/STACK.md`.
-- [ ] Write the storage specification: `raw/`, `events/`, `views/`, event schema, indexes.
-- [ ] Write the skill specification (`SKILL.md` + schema + scripts + eval) and the MVP skill list.
+- [x] Storage schema and workspace layout implemented (`apps/server/migrations/0001_init.sql`; raw/events/views/artifacts conventions in code and concept ch. 3).
+- [x] Skill framework + docs (`skills/*/SKILL.md`), runner, and two built-in skills: `meeting-minutes`, `project-vector`.
 - [ ] Decide the data source for PM-Bench (synthetic / anonymized real transcripts).
 - [ ] Reserve the name: domain (`projagent.dev/.ai/.pm/.io/.app/.org` free; `.com` taken), GitHub org; npm/PyPI free.
 - [ ] Spike: portable ASR sidecar for macOS/Windows (self-contained Python vs ONNX/sherpa-onnx/whisper.cpp).

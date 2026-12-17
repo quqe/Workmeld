@@ -1,0 +1,66 @@
+{
+  "id": "ms-demo-001",
+  "title": "Weekly sync — Alpha launch",
+  "status": "done",
+  "language": "en",
+  "created_at": "2026-12-16T09:00:00.000Z",
+  "started_at": "2026-12-16T09:00:00.000Z",
+  "summary_md": "# Summary\n\nThe team confirmed the pilot launch for Monday and discussed budget and vendor risks.\n",
+  "transcript_md": "# Transcript — Weekly sync — Alpha launch\n\n- **Duration:** 05:00\n- **Language:** en\n\n## Transcript\n\n[00:00:10] Speaker 1: Good morning everyone. Let's review where we stand with the alpha launch.\n[00:00:35] Speaker 2: Engineering is almost ready. The remaining blocker is the vendor contract.\n[00:01:10] Speaker 1: We will launch the pilot with the first cohort on Monday.\n[00:01:40] Speaker 2: Agreed. I will prepare the onboarding guide by Thursday.\n[00:02:20] Speaker 1: I'll send the updated budget to Ivan by Friday.\n[00:03:00] Speaker 2: We should watch the vendor delay risk; it could block the launch.\n[00:03:40] Speaker 1: Open question: do we need legal review before the pilot?\n",
+  "analysis": {
+    "meeting_type_guess": "Weekly sync",
+    "topics": ["Alpha launch readiness", "Budget", "Vendor risk"],
+    "participants": [
+      { "name": "Anna", "role": "Project Manager" },
+      { "name": "Ivan", "role": "Engineer" }
+    ],
+    "decisions": [
+      {
+        "text": "Launch the pilot with the first cohort on Monday",
+        "quote": "We will launch the pilot with the first cohort on Monday.",
+        "timestamp": "00:01:10",
+        "speaker": "Speaker 1",
+        "quote_verified": true
+      }
+    ],
+    "action_items": [
+      {
+        "task": "Prepare the onboarding guide",
+        "owner": "Ivan",
+        "deadline": "Thursday",
+        "quote": "I will prepare the onboarding guide by Thursday.",
+        "timestamp": "00:01:40",
+        "speaker": "Speaker 2",
+        "quote_verified": true
+      },
+      {
+        "task": "Send the updated budget to Ivan",
+        "owner": "Anna",
+        "deadline": "Friday",
+        "quote": "I'll send the updated budget to Ivan by Friday.",
+        "timestamp": "00:02:20",
+        "speaker": "Speaker 1",
+        "quote_verified": true
+      }
+    ],
+    "risks": [
+      {
+        "text": "Vendor delay could block the launch",
+        "severity": "high",
+        "quote": "We should watch the vendor delay risk; it could block the launch.",
+        "timestamp": "00:03:00",
+        "speaker": "Speaker 2",
+        "quote_verified": true
+      }
+    ],
+    "open_questions": [
+      {
+        "text": "Do we need legal review before the pilot?",
+        "quote": "Open question: do we need legal review before the pilot?",
+        "timestamp": "00:03:40",
+        "speaker": "Speaker 1",
+        "quote_verified": true
+      }
+    ]
+  }
+}
