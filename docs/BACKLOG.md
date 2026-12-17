@@ -37,6 +37,7 @@
 ## P2 — later
 
 - [ ] Optional always-on mode (mini-server/VPS) for 24/7 reminders.
+- [ ] Team collaboration and on-prem container server accessed through the standard ProjAgent app (see `CONCEPT.MD` chapter 10): SSO/OIDC, roles, shared project memory, shared artifacts/reviews, portfolio chat, admin/audit/compliance.
 - [ ] Tracker connectors: Jira / Kaiten / Yandex Tracker / Bitrix24 / Plane / OpenProject.
 - [ ] Skill SDK and community skills.
 - [ ] Global chat across the project portfolio.

@@ -97,7 +97,8 @@ project memory and evidence.
 
 The detailed answers are in the chapters below: product and principles
 (chapters 1 and 5), memory (chapter 3), skills (chapter 4), system mechanisms
-(chapter 6), interface (chapter 7), NFR (chapter 8), architecture (chapter 9).
+(chapter 6), interface (chapter 7), NFR (chapter 8), architecture (chapter 9),
+future team and on-prem mode (chapter 10).
 
 ---
 
@@ -115,11 +116,12 @@ The detailed answers are in the chapters below: product and principles
 | 7 | Interfaces and UX vision |
 | 8 | Non-functional requirements (MVP vs target) |
 | 9 | Architecture and stack mapping |
-| 10 | Market and competitive context |
-| 11 | Open-source strategy and licensing |
-| 12 | Risks and open questions |
-| 13 | Roadmap and MVP scope |
-| 14 | Sources |
+| 10 | Future: team collaboration and on-prem deployment (container server + standard ProjAgent app client) |
+| 11 | Market and competitive context |
+| 12 | Open-source strategy and licensing |
+| 13 | Risks and open questions |
+| 14 | Roadmap and MVP scope |
+| 15 | Sources |
 
 ---
 
@@ -178,7 +180,8 @@ talk to ProjAgent about a project, and the harness:
   and other languages are supported.
 - **Adoption model:** **individual-first.** A single PM can start using ProjAgent
   without a company-wide rollout: personal memory, minutes, promises and reminders
-  are immediately useful. Team sharing comes later.
+  are immediately useful. Team collaboration and on-prem deployment are future
+  features described in chapter 10.
 
 ### 1.4. Core loop and design principles
 
@@ -1208,7 +1211,8 @@ docs/             # CONCEPT, STACK, BACKLOG, specifications
   Windows 11 (per-user install or portable zip, no admin rights), with embedded
   core and portable ASR sidecar.
 - **Optional remote/self-host for teams:** later; local-first remains the
-  default.
+  default. The target model is an on-prem container server accessed through the
+  standard ProjAgent app — see chapter 10.
 
 ### 9.4. Extensibility
 
@@ -1221,9 +1225,129 @@ docs/             # CONCEPT, STACK, BACKLOG, specifications
 
 ---
 
-## 10. Market and competitive context
+## 10. Future: team collaboration and on-prem deployment
 
-### 10.1. Who is already in the market (as of December 2026)
+> This chapter describes the target evolution beyond the single-user MVP. It is
+> **not part of the MVP scope** (chapter 14), but the MVP data model and
+> mechanisms are designed so that the transition is additive rather than a
+> rewrite.
+
+### 10.1. Vision
+
+Single-user local-first remains the default mode: one PM, one local workspace,
+data on their machine. In the future ProjAgent can also run as a **shared team
+and PMO product inside a company's own infrastructure**: the server runs on-prem
+in a container, and people access it through the **standard ProjAgent app**
+(desktop client) or a browser. The same app, skills and UX serve both modes —
+the connection setting chooses between "Local workspace" and a team server URL.
+
+### 10.2. Deployment model
+
+- **Server in a container:** Docker image(s) / `docker compose` (API server, ASR
+  worker, database, optional reverse proxy with TLS); persistent volumes for
+  database, raw files and backups; an optional Kubernetes/Helm chart later.
+- **On-prem / self-hosted / air-gapped:** runs in the company network or private
+  cloud; no mandatory vendor cloud; local LLM gateway (Ollama/vLLM or a corporate
+  OpenAI-compatible endpoint) and local ASR can be used; outbound internet is not
+  required when local models are used.
+- **Standard ProjAgent app as the client:** the same desktop app (Tauri) gets a
+  **"Connect to server"** mode in addition to "Local workspace": enter the server
+  URL, sign in via SSO/OIDC or an API token, and work with team projects through
+  the same interface. The server also serves the web UI for browser access.
+- **Migration path:** export a local workspace and import it into a team server;
+  projects can be personal or team-owned; users may keep local workspaces and
+  connect to one or more servers.
+- **Operations:** admin-managed upgrades, backups and health checks; no telemetry
+  to the project maintainers; audit export.
+
+### 10.3. Team features
+
+#### Organization, users and access
+
+- Organization/workspace, user accounts, teams and groups.
+- Authentication via SSO/OIDC (Microsoft Entra ID, Google Workspace, Keycloak)
+  and optional local accounts; directory sync (SCIM/LDAP) later.
+- Roles: Organization Admin, Project Manager (project owner), Contributor/Member,
+  Viewer/Guest; project-level membership and role assignment; permissions on
+  sources, events, views, artifacts, approvals and settings.
+- Private scopes remain per-user; admin policies cover retention, recording
+  consent, allowed model providers and integrations.
+- Service accounts and API tokens for integrations and automation; every action
+  has an audit actor.
+
+#### Shared project memory
+
+- Multiple members ingest meetings and sources into the same project; people are
+  linked to user accounts; duplicates and aliases are resolved; the event log
+  records the actor and timestamp.
+- Shared Project Vector plus optional personal focus/notes per user; conflicts
+  are resolved by append-only events and explicit corrections/supersede rules;
+  "what changed" tracks who changed what.
+- Shared commitments: the owner can be a user or an external person; each owner
+  receives personal reminders (Telegram/email/Slack/Teams) and can mark a
+  commitment done or reschedule; the PM sees the team ledger and overdue
+  escalations.
+- Shared artifacts: organization and project template libraries; minutes and
+  reports move through `draft → review → approved/final`; comments, mentions,
+  review/approval workflow, version history, publishing/export.
+- Discussions: comments on decisions, commitments, risks, artifacts and sources;
+  activity feed; per-user notification preferences.
+
+#### Portfolio, PMO and integrations
+
+- Global cross-project chat and portfolio briefs: overdue commitments, risks,
+  status rollups, cross-project dependencies; read-only portfolio roles for
+  PMO and leadership.
+- Integrations: calendar (Outlook/Google), email, transcript import
+  (Teams/Zoom/Meet), trackers (Jira/Kaiten/Yandex Tracker/Bitrix24/Plane/
+  OpenProject), Slack/Teams notifications, MCP.
+- Role-based approvals: external actions may require approval by a project
+  manager or admin according to policy; the audit log records the approver.
+- Agent behavior in team mode: skills run on behalf of a user or the system;
+  retrieval respects the caller's permissions; private data never leaks into
+  shared views or retrieval; a shared model gateway can be configured.
+
+#### Administration, security and compliance
+
+- Central audit log, retention policies, backup/restore, encryption at rest,
+  secrets in a secret manager/vault, TLS/reverse proxy, SSO/SCIM, quotas and rate
+  limits.
+- Compliance readiness: GDPR/152-FZ, DPA, data residency on-prem, data subject
+  export/delete, recording consent policies.
+- Admin observability: health, job queue, metrics, audit export; no telemetry to
+  the project maintainers.
+
+### 10.4. Architecture implications (concept level)
+
+- Concurrent multi-user access needs a server-grade database (for example,
+  PostgreSQL) and a background job queue/worker; SQLite remains for local mode
+  and possibly very small teams (to be decided).
+- Shared raw storage (volume or object storage), per-project ACL checks in every
+  API and retrieval path, a session/auth service, and a central audit ledger.
+- The desktop app becomes a client that can talk either to a local daemon or to a
+  remote server; local cache/offline sync in team mode can be considered later.
+- Container packaging: server, ASR worker, database, reverse proxy; configuration
+  via env/secret manager; persistent volumes; backup jobs.
+- MVP groundwork already compatible with this future: project-scoped entities,
+  event actors, private scopes, approval queue, audit log, import/export.
+
+### 10.5. Open questions (team mode)
+
+1. Small-team storage: is a single-container SQLite deployment enough, or is
+   PostgreSQL required from the first team release?
+2. Authentication for the first team release: OIDC (Entra ID/Google/Keycloak)
+   only, or local accounts too?
+3. Role granularity: fixed roles or custom permission sets?
+4. Should the desktop client cache project memory offline in team mode?
+5. Minimum team-size target and deployment format: `docker compose`
+   (recommended) and/or Helm chart?
+6. Should overdue commitments escalate to the PM after N days — configurable?
+
+---
+
+## 11. Market and competitive context
+
+### 11.1. Who is already in the market (as of December 2026)
 
 | Segment | Players | What they do | Weak spot |
 |---|---|---|---|
@@ -1233,7 +1357,7 @@ docs/             # CONCEPT, STACK, BACKLOG, specifications
 | AI-PM startups | Machinity, BotPM, Vertically, Numal, Cosmic AI PMO / Tura, Conductor | Autonomously chase updates, turn meetings into tasks, write reports, work through the PMBOK lifecycle | Young, closed SaaS, little ROI evidence, tied to a model/vendor |
 | Open source | Plane (~64k★), Huly (~28k★), OpenProject, Leantime, Taiga; Meetily, NexQ, HuiYi, Parrot, Meet2Notes, MeetingAgent; Numal skills (17 MIT skills for Claude/Codex, November 2026) | Trackers, meetings, prompt templates | No complete PM harness: a tracker without cross-tool memory, a note-taker, or just Markdown skills without a daemon, connectors, triggers, or permissions |
 
-### 10.2. What is solved and what is left out
+### 11.2. What is solved and what is left out
 
 **Solved:** transcription/diarization/summaries; meeting → tracker tasks; boards,
 Gantt, resources; status reports from a tracker's own data; template-based
@@ -1250,7 +1374,7 @@ governance (on-prem, agent RBAC, audit trail, approval queue, recording consent,
 GDPR/152-FZ); Russian stack support (Kaiten/Yandex Tracker/Bitrix24 + local
 models); affordable portfolio/PMO cross-project visibility.
 
-### 10.3. Numbers and dynamics
+### 11.3. Numbers and dynamics
 
 - **PMI:** 62% of project professionals used AI on their most recently completed
   project; 96% of them reported faster and/or better decisions.
@@ -1263,7 +1387,7 @@ models); affordable portfolio/PMO cross-project visibility.
   AI credits. This creates an opening for BYO key / local model / no per-seat
   credits.
 
-### 10.4. Niche and novelty
+### 11.4. Niche and novelty
 
 The open quadrant: **cross-tool × open/self-hosted**. Closest analogues:
 Numal (open prompt skills + closed SaaS), Granola/Fireflies/Otter (meeting
@@ -1278,7 +1402,7 @@ wedge 4/10; implementation complexity 7/10.
 
 ---
 
-## 11. Open-source strategy and licensing
+## 12. Open-source strategy and licensing
 
 - **Goal:** a useful open tool and professional recognition as a maintainer — not
   monetization.
@@ -1307,9 +1431,9 @@ wedge 4/10; implementation complexity 7/10.
 
 ---
 
-## 12. Risks and open questions
+## 13. Risks and open questions
 
-### 12.1. Risks
+### 13.1. Risks
 
 | Risk | Mitigation |
 |---|---|
@@ -1324,7 +1448,7 @@ wedge 4/10; implementation complexity 7/10.
 | Gartner 40% agentic AI cancellations | Measurable value, reliability, human-in-the-loop, no over-automation |
 | Reminders not delivered when the laptop is off | Autostart/tray, catch-up on next launch marked overdue; optional always-on mode later |
 
-### 12.2. Open questions for review
+### 13.2. Open questions for review
 
 1. **Transcription default in MVP:** local-first when available (Ollama/local
    engine) with cloud opt-in, or cloud-first for speed? Proposal: local-first if
@@ -1350,12 +1474,12 @@ wedge 4/10; implementation complexity 7/10.
 10. **Templates format:** Markdown + placeholders first; docx/PDF export later —
     confirm.
 
-### 12.3. Resolved decisions
+### 13.3. Resolved decisions
 
 - Name: **ProjAgent**; license: **Apache-2.0**; repo `quqe/projagent`.
 - Positioning: open-source chat-first agent harness for PMs; not a tracker or
   note-taker; "OpenCode for PM".
-- Core loop and MVP vertical slice as defined in chapter 13.
+- Core loop and MVP vertical slice as defined in chapter 14.
 - Stack: TypeScript + Bun + Hono + zod + Drizzle/SQLite; React + Vite + Tailwind
   + shadcn/ui; Python ASR worker; Vercel AI SDK; OpenAI/DeepSeek/Ollama presets;
   Telegram bot first reminder channel; Tauri 2 later (see `docs/STACK.md`).
@@ -1367,9 +1491,9 @@ wedge 4/10; implementation complexity 7/10.
 
 ---
 
-## 13. Roadmap and MVP scope
+## 14. Roadmap and MVP scope
 
-### 13.1. MVP scope (in / out)
+### 14.1. MVP scope (in / out)
 
 **In scope:**
 
@@ -1394,9 +1518,10 @@ wedge 4/10; implementation complexity 7/10.
 - own tracker/boards/Gantt; meeting bot joining calls; mobile app; multi-user
   collaboration/accounts; calendar/email/tracker connectors; automatic pre-meeting
   triggers; global portfolio chat; docx/PDF export; third-party skill
-  marketplace; remote/team server; monetization/cloud hosting.
+  marketplace; remote/team server; monetization/cloud hosting. Team collaboration
+  and the on-prem container server are future features described in chapter 10.
 
-### 13.2. Roadmap
+### 14.2. Roadmap
 
 - **Phase 0 (now):** concept, docs, stack decisions, backlog, naming, PM
   interviews, draft storage/skill specs, PM-Bench seed.
@@ -1411,11 +1536,13 @@ wedge 4/10; implementation complexity 7/10.
   docx export, Telegram inline actions.
 - **Phase 3:** skill SDK and community skills, public PM-Bench with results,
   tracker connectors (Kaiten/Yandex Tracker/Bitrix24/Jira/Plane/OpenProject),
-  global portfolio chat, localization, optional always-on/team mode.
+  global portfolio chat, localization, optional always-on reminders, and the
+  team/on-prem server mode accessed through the standard ProjAgent app
+  (chapter 10).
 
 ---
 
-## 14. Sources
+## 15. Sources
 
 - Plane: comparison of platforms with native AI agents (November 2026) — https://plane.so/blog/6-project-management-platforms-with-native-ai-agents-in-2026
 - Coworked Harmony: $1.8M round and AI-PM for enterprise PMO (May 2026) — https://coworked.ai/blog/coworked-raises-18m-to-bring-agentic-ai-to-enterprise-project-management

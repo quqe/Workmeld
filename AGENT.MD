@@ -51,6 +51,7 @@
 | 2026-12-18 | Macs: Apple Silicon (M-series) only; no Intel support | accepted |
 | 2026-12-18 | License — Apache-2.0 (`LICENSE`, `NOTICE`) | accepted |
 | 2026-12-18 | CONCEPT.MD expanded into a full product/system concept (v0.2) with a four-question overview (what / why / how to use / how it works); code will be aligned with the concept iteratively | accepted |
+| 2026-12-18 | CONCEPT.MD chapter 10 added: future team collaboration and on-prem container deployment accessed through the standard ProjAgent app (post-MVP) | accepted |
 | — | Transcription in MVP: local-first or cloud by default | open |
 
 ---
