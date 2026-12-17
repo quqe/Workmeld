@@ -1,65 +1,66 @@
-# ProjAgent — технический стек и архитектурные решения
+# ProjAgent — Technical Stack and Architecture Decisions
 
-**Статус:** принято (ADR-0001), 2026-12-18
-**Автор:** техлид (AI-агент) при участии автора проекта
-
----
-
-## 1. Контекст и ограничения
-
-- **Пользователь:** менеджер проектов в крупной компании (не обязательно IT), worldwide, English-first.
-- **Обе ОС равнозначны:** macOS и Windows 11 используются автором в равном объёме.
-- **Mac:** только Apple Silicon (M-серия); Intel-маки не поддерживаем.
-- **Windows без прав администратора:** установка и запуск не должны требовать admin-прав (per-user installer или portable zip).
-- **Docker:** стартуем с Docker для разработки и ранних тестов, но целевая пользовательская упаковка — **переносимое приложение** (не Docker). На Windows без прав администратора Docker не является целевым путём.
-- **Языки:** TypeScript — основной (автор знает его лучше); Python допустим для ASR/ML-воркера.
-- **LLM-провайдеры:** у автора есть и используются **Ollama, DeepSeek, OpenAI**; все они доступны через OpenAI-совместимый интерфейс.
-- **Первый канал напоминаний:** Telegram-бот.
-- **Принципы продукта:** local-first, self-hosted, BYO model, открытый код; публикация на GitHub — после рабочего вертикального среза, не после полного MVP.
+**Status:** accepted (ADR-0001), 2026-12-18
+**Author:** tech lead (AI agent) with the project author
 
 ---
 
-## 2. Решения
+## 1. Context and constraints
 
-| Слой | Выбор | Обоснование | Альтернативы (почему нет) |
+- **User:** a project manager at a large company (not necessarily IT), worldwide, English-first.
+- **Both OSes are equally important:** macOS and Windows 11 are used by the author equally.
+- **Macs:** Apple Silicon only (M-series); Intel Macs are not supported.
+- **Windows without administrator rights:** installation and launch must not require admin rights (per-user installer or portable zip).
+- **Docker:** we start with Docker for development and early testing, but the target user package is a **portable app** (not Docker). On Windows without admin rights, Docker is not a target path.
+- **Languages:** TypeScript is primary (the author knows it better); Python is allowed for the ASR/ML worker.
+- **Language rule:** all repository documentation, code comments, commit messages, PRs and issues are in **English**; chat communication with the author is in **Russian**.
+- **LLM providers:** the author has and uses **Ollama, DeepSeek, OpenAI**; all are available through the OpenAI-compatible interface.
+- **First reminder channel:** Telegram bot.
+- **Product principles:** local-first, self-hosted, BYO model, open source; GitHub publication happens after a working vertical slice, not after the full MVP.
+
+---
+
+## 2. Decisions
+
+| Layer | Choice | Rationale | Alternatives (why not) |
 |---|---|---|---|
-| **Ядро / демон** | **TypeScript + Bun** (LTS-ветка 1.x), HTTP — **Hono**, схемы — **zod**, стриминг — SSE | Как у OpenCode: быстрый старт, встроенный `bun:sqlite`, компиляция в один бинарник под macOS/Windows/Linux, хорошие TS-типы | Node LTS (медленнее, сложнее собирать single-binary); Python-монолит (тяжелее с UI и desktop-упаковкой); Go/Rust (медленнее разработка, беднее агентская экосистема) |
-| **Хранилище** | **SQLite (WAL)** + **FTS5** + `sqlite-vec` (позже) + файлы в workspace + git для артефактов | Один пользователь, локально, без внешних сервисов; raw-файлы и Markdown-артефакты остаются у пользователя | Отдельная векторная БД (Chroma/Qdrant) — оверинжиниринг для одного пользователя; PostgreSQL — лишний сервис для десктопа |
-| **Доступ к данным** | `bun:sqlite` + **Drizzle ORM** и SQL-миграции | Типизированные схемы и миграции, простая эволюция памяти проекта | «Чистый SQL везде» — быстрее на старте, но больше ручной работы с типами |
-| **LLM-слой** | **Vercel AI SDK**; пресеты OpenAI-совместимых провайдеров: **OpenAI, DeepSeek, Ollama** | Единый интерфейс стриминга, tool calling, structured output (zod); смена модели одной настройкой | Свой слой провайдеров с нуля — дольше; LangChain/LangGraph — лишняя магия и зависимость от чужой архитектуры |
-| **Агент / скиллы** | Свой тонкий **skill runner**: `SKILL.md` + JSON Schema/zod + детерминированные скрипты + `evals/` | Контроль над каждым шагом, цитатами, подтверждениями и аудитом; «железобетонные» скиллы | Готовые agent-фреймворки — не дают нужных гарантий и прозрачности |
-| **MCP** | Официальный TS SDK: MCP-сервер наружу (память проекта) + MCP-клиент для коннекторов | Совместимость с другими агентами и интеграциями | — |
-| **UI** | **React + Vite + TypeScript + Tailwind + shadcn/ui**; локальное веб-приложение, открывается из демона | Быстрый чат с проектами, артефактами и цитатами; не требует установки для ранних тестов | TUI/CLI как основной вход — не подходит не-IT менеджеру; Next.js — неудобен как локальный демон с фоновыми задачами |
-| **Desktop (позже)** | **Tauri 2**: per-user установщик (NSIS `currentUser`) и portable zip для Windows, `.dmg`/`.app` для macOS; sidecar-ядро — скомпилированный Bun-бинарник | Лёгкий рантайм, нет admin-прав, нативно работает с файлами, треем, уведомлениями, автозапуском; WebView2 уже есть на Windows 11 | Electron — тяжелее и прожорливее; сразу desktop — дольше до первого теста |
-| **ASR-воркер** | **Python 3.12 + `uv` + FastAPI**: `faster-whisper`, `GigaAM`, диаризация (pyannote/Nemotron), FFmpeg; контракт — HTTP-задачи | Python — безальтернативная экосистема для ASR/диаризации; изоляция за стабильным контрактом | ASR на TS — слабые локальные движки; облачный ASR по умолчанию — не local-first |
-| **ASR в переносимой версии** | Spike перед desktop-фазой: self-contained Python sidecar **или** native/ONNX-движок (`sherpa-onnx` / `whisper.cpp`); контракт воркера не меняется | На Windows/macOS нельзя требовать установку Python/Docker; нужен встроенный sidecar | Тащить Python-окружение как есть — тяжело и хрупко; решим spike-ом |
-| **Напоминания** | Планировщик в ядре (таблица задач в SQLite) + **Telegram-бот** (grammY, long polling) | Быстрый, бесплатный, кросс-платформенный канал; не требует почтового сервера | Email/SMTP — позже; desktop-уведомления — после Tauri; Slack/Teams — позже |
-| **Сборка и dev** | `docker compose` (server + ASR) для dev/self-host; `bun dev` локально; CI — GitHub Actions (matrix linux/mac/win для ядра, сборка Docker, pytest для ASR) | Docker удобен для воспроизводимости и self-host; целевой пользовательский путь — portable app | Только Docker — не подходит для Windows без admin; только локальная сборка — хуже воспроизводимость |
-| **Тесты и eval** | `bun test` / Vitest для TS, `pytest` для воркера; отдельный runner для **PM-Bench**; golden-транскрипты и фикстуры | «Железобетонность» скиллов подтверждается автоматически | Ручная проверка — не масштабируется |
+| **Core / daemon** | **TypeScript + Bun** (1.x), HTTP — **Hono**, schemas — **zod**, streaming — SSE | Like OpenCode: fast startup, built-in `bun:sqlite`, single-binary compilation for macOS/Windows/Linux, good TS types | Node LTS (slower, harder single-binary builds); Python monolith (harder UI and desktop packaging); Go/Rust (slower development, poorer agent ecosystem) |
+| **Storage** | **SQLite (WAL)** + **FTS5** + `sqlite-vec` (later) + files in a workspace + git for artifacts | Single user, local, no external services; raw files and Markdown artifacts stay with the user | Separate vector DB (Chroma/Qdrant) — overengineering for a single user; PostgreSQL — extra service for desktop |
+| **Data access** | `bun:sqlite` + **Drizzle ORM** and SQL migrations | Typed schemas and migrations; simple evolution of project memory | "Raw SQL everywhere" — faster to start, more manual type work |
+| **LLM layer** | **Vercel AI SDK**; OpenAI-compatible provider presets: **OpenAI, DeepSeek, Ollama** | Unified streaming, tool calling, structured output (zod); switch models with one setting | Hand-rolled provider layer — slower; LangChain/LangGraph — extra magic and dependency on someone else's architecture |
+| **Agent / skills** | Thin custom **skill runner**: `SKILL.md` + JSON Schema/zod + deterministic scripts + `evals/` | Control over every step, citations, approvals, and audit; "ironclad" skills | Ready-made agent frameworks — do not provide the required guarantees and transparency |
+| **MCP** | Official TS SDK: MCP server (project memory exposed) + MCP client for connectors | Compatibility with other agents and integrations | — |
+| **UI** | **React + Vite + TypeScript + Tailwind + shadcn/ui**; local web app served by the daemon | Fast chat with projects, artifacts, and citations; no installation needed for early tests | TUI/CLI as the primary entry — unsuitable for non-IT managers; Next.js — awkward as a local daemon with background jobs |
+| **Desktop (later)** | **Tauri 2**: per-user installer (NSIS `currentUser`) and portable zip for Windows, `.dmg`/`.app` for macOS; sidecar core — compiled Bun binary | Lightweight runtime, no admin rights, native access to files, tray, notifications, autostart; WebView2 is already present on Windows 11 | Electron — heavier and more resource-hungry; desktop-first — longer time to first test |
+| **ASR worker** | **Python 3.12 + `uv` + FastAPI**: `faster-whisper`, `GigaAM`, diarization (pyannote/Nemotron), FFmpeg; contract — HTTP jobs | Python has the unrivalled ASR/diarization ecosystem; isolated behind a stable contract | ASR in TS — weak local engines; cloud ASR by default — not local-first |
+| **ASR in the portable build** | Spike before the desktop phase: self-contained Python sidecar **or** a native/ONNX engine (`sherpa-onnx` / `whisper.cpp`); the worker contract stays unchanged | On Windows/macOS we cannot require users to install Python/Docker; an embedded sidecar is needed | Shipping the Python environment as-is — heavy and fragile; resolve with a spike |
+| **Reminders** | Scheduler in the core (SQLite jobs table) + **Telegram bot** (grammY, long polling) | Fast, free, cross-platform channel; no mail server required | Email/SMTP — later; desktop notifications — after Tauri; Slack/Teams — later |
+| **Build & dev** | `docker compose` (server + ASR) for dev/self-host; `bun dev` locally; CI — GitHub Actions (linux/mac/win matrix for the core, Docker build, pytest for ASR) | Docker gives reproducibility and self-host convenience; the target user path is the portable app | Docker only — unsuitable for Windows without admin; local build only — worse reproducibility |
+| **Tests & eval** | `bun test` / Vitest for TS, `pytest` for the worker; a separate **PM-Bench** runner; golden transcripts and fixtures | "Ironclad" skills are verified automatically | Manual verification — does not scale |
 
 ---
 
-## 3. Структура репозитория (план)
+## 3. Repository structure (plan)
 
 ```
 apps/
   web/           # React UI (Vite)
-  server/        # демон: API, чат, скиллы, планировщик, Telegram, MCP
-  desktop/       # Tauri 2 (позже)
+  server/        # daemon: API, chat, skills, scheduler, Telegram, MCP
+  desktop/       # Tauri 2 (later)
 workers/
-  asr/           # Python ASR-воркер (FastAPI, faster-whisper/GigaAM + диаризация)
+  asr/           # Python ASR worker (FastAPI, faster-whisper/GigaAM + diarization)
 packages/
-  shared/        # zod-схемы, типы, контракты
-skills/          # встроенные скиллы: minutes, commitments, project-vector, ...
-evals/           # PM-Bench, эталонные транскрипты, метрики
-docs/            # CONCEPT, STACK, ADR, спецификации
+  shared/        # zod schemas, types, contracts
+skills/          # built-in skills: minutes, commitments, project-vector, ...
+evals/           # PM-Bench, reference transcripts, metrics
+docs/            # CONCEPT, STACK, ADR, specifications
 docker-compose.yml
 ```
 
-**Поток данных (концептуально):**
+**Data flow (conceptual):**
 
 ```
-UI (React / позже Tauri) ──HTTP+SSE──▶ apps/server (Hono, Bun)
+UI (React / later Tauri) ──HTTP+SSE──▶ apps/server (Hono, Bun)
                                           │
               ┌───────────────────────────┼──────────────────────────┐
               ▼                           ▼                          ▼
@@ -72,46 +73,46 @@ UI (React / позже Tauri) ──HTTP+SSE──▶ apps/server (Hono, Bun)
 
 ---
 
-## 4. Роль Docker и удалённого сервера
+## 4. The role of Docker and remote servers
 
-- **Docker — это инструмент разработки, CI и опционального self-host, а не целевая упаковка для PM.**
-- На старте: контейнеры локально на Mac (OrbStack) или в CI/на сервере разработки. Данные — в volume/bind-каталоге пользователя.
-- На Windows 11 без прав администратора Docker не используем; путь автора для боевых тестов — **портативное Tauri-приложение** (per-user install / zip).
-- Сценарий «всё на удалённом сервере» — опциональный self-host позже (для команд/компаний). Для local-first по умолчанию данные остаются на машине пользователя.
-- **Нюанс напоминаний:** если машина выключена/спит, локальный демон не отправит напоминание в срок. В MVP: Tauri-приложение автозапускается, живёт в трее; пропущенные напоминания доставляются при следующем запуске с пометкой «просрочено». Позже — опциональный always-on режим (мини-сервер/VPS) для тех, кому нужны напоминания 24/7.
-
----
-
-## 5. Безопасность и приватность (технические требования)
-
-- Никакой телеметрии по умолчанию; сетевые вызовы — только к выбранному LLM-провайдеру, Telegram (если включён) и явно подключённым коннекторам.
-- Ключи API — в переменных окружения или OS keychain (macOS Keychain / Windows Credential Manager); не в git и не в открытом виде в workspace.
-- Данные пользователя — в локальном workspace-каталоге; raw-аудио и транскрипты не покидают машину, если не выбран облачный ASR/LLM.
-- Consent на запись встречи; приватные заметки (1:1) изолированы от общей памяти; audit log действий; внешние действия — только через approval queue.
-- В репозиторий не попадают секреты, реальные транскрипты и персональные данные.
+- **Docker is a development, CI, and optional self-host tool — not the target package for a PM.**
+- At the start: containers run locally on the Mac (OrbStack) or in CI/on the dev server. Data lives in a user volume/bind directory.
+- On Windows 11 without admin rights, we do not use Docker; the author's battle-testing path is the **portable Tauri app** (per-user install / zip).
+- "Everything on a remote server" is an optional self-host scenario for later (teams/companies). In local-first mode by default, data stays on the user's machine.
+- **Reminder nuance:** if the machine is off/asleep, the local daemon will not send a reminder on time. In the MVP: the Tauri app autostarts and lives in the tray; missed reminders are delivered on the next launch marked as "overdue". Later — an optional always-on mode (mini-server/VPS) for those who need 24/7 reminders.
 
 ---
 
-## 6. Лицензия и публикация
+## 5. Security and privacy (technical requirements)
 
-- **Лицензия:** предварительно **Apache-2.0** (патентная оговорка, enterprise-friendly); финально подтвердить до публикации. Альтернатива — MIT.
-- **Публикация:** репозиторий остаётся private до первого рабочего вертикального среза (alpha) с демо; не ждём полного MVP и не открываем пустой репозиторий.
-- **Чек-лист перед public:** LICENSE, README с демо/скриншотами, CONTRIBUTING, SECURITY, проверка git-истории на секреты/PII, занятые домен/пакеты/соцхэндлы, описание и topics, понятный roadmap.
-
----
-
-## 7. Открытые вопросы
-
-- [x] Mac: только Apple Silicon (M-серия); Intel не поддерживаем. RAM — уточнить при подборе локальной ASR-модели.
-- [ ] Лицензия: Apache-2.0 (рекомендация) или MIT?
-- [ ] Spike переносимого ASR: self-contained Python vs ONNX/sherpa-onnx/whisper.cpp.
-- [ ] Нужен ли опциональный always-on режим (удалённый сервер) для напоминаний в v1 или позже?
+- No telemetry by default; network calls go only to the chosen LLM provider, Telegram (if enabled), and explicitly connected connectors.
+- API keys live in environment variables or the OS keychain (macOS Keychain / Windows Credential Manager); never in git or in plaintext in the workspace.
+- User data lives in a local workspace directory; raw audio and transcripts never leave the machine unless cloud ASR/LLM is explicitly chosen.
+- Recording consent; private notes (1:1) isolated from shared memory; audit log of actions; external actions only through the approval queue.
+- Secrets, real transcripts, and personal data never enter the repository.
 
 ---
 
-## 8. Следующие шаги
+## 6. License and publication
 
-1. Каркас монорепо: `apps/server` (healthcheck, конфиг провайдеров), `apps/web` (заглушка чата), `workers/asr` (приём аудио → транскрипт), `docker-compose.yml`, CI.
-2. Схема БД и контракт скиллов (спецификация в `docs/`).
-3. Вертикальный срез MVP: загрузка встречи → минутки + обещания + Project Vector → чат с цитатами → напоминание в Telegram.
-4. Tauri-обёртка и переносимый ASR для macOS/Windows.
+- **License:** **Apache-2.0** (adopted 2026-12-18; `LICENSE` and `NOTICE` files). Patent grant, explicit contribution terms, enterprise-friendly.
+- **Publication:** the repository stays private until the first working vertical slice (alpha with a demo); we do not wait for the full MVP and we do not open an empty repository.
+- **Pre-public checklist:** LICENSE, README with demo/screenshots, CONTRIBUTING, SECURITY, git history scanned for secrets/PII, domain/packages/social handles reserved, description and topics set, clear roadmap.
+
+---
+
+## 7. Open questions
+
+- [x] Mac: Apple Silicon (M-series) only; Intel not supported. RAM — to be clarified when choosing a local ASR model.
+- [x] License: Apache-2.0 (adopted 2026-12-18).
+- [ ] Portable ASR spike: self-contained Python vs ONNX/sherpa-onnx/whisper.cpp.
+- [ ] Is an optional always-on mode (remote server) needed for reminders in v1, or later?
+
+---
+
+## 8. Next steps
+
+1. Monorepo scaffold: `apps/server` (health check, provider config), `apps/web` (chat stub), `workers/asr` (audio → transcript stub), `docker-compose.yml`, CI.
+2. Database schema and skill contract specifications (`docs/`).
+3. MVP vertical slice: meeting upload → minutes + commitments + Project Vector → chat with citations → Telegram reminder.
+4. Tauri wrapper and portable ASR for macOS/Windows.

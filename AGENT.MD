@@ -1,134 +1,133 @@
-# AGENT.MD — инструкция и рабочая память для AI-агента
+# AGENT.MD — Instructions and working memory for AI agents
 
-> Файл для будущего наполнения. Здесь накапливаются знания, инварианты и договорённости, необходимые агенту (и контрибьюторам), который помогает развивать ProjAgent.
+> A file to be filled in over time. It accumulates the knowledge, invariants and agreements needed by an AI agent (and contributors) helping to develop ProjAgent.
 
-**Последнее обновление:** 2026-12-18
-
----
-
-## 1. Что за проект
-
-- **ProjAgent** (project + agent; читается также как «pro agent») — открытый chat-first agent harness для менеджеров проектов, «OpenCode для PM».
-- Суть: ассистент, с которым обсуждаешь проекты и принимаешь решения; он слушает встречи, помнит проект, ведёт его вектор и превращает разговоры в артефакты и действия.
-- **Статус:** концепт, кода ещё нет.
-- **Документы:** `README.md` (EN, обзор), `CONCEPT.MD` (RU, полный концепт: рынок, продукт, архитектура, MVP, roadmap), `docs/STACK.md` (RU, ADR-0001: стек и архитектурные решения), `docs/BACKLOG.md` (RU, бэклог задач).
-- **Цели автора:** полезный открытый инструмент + профессиональная известность; не монетизация.
-- **Аудитория:** менеджеры проектов крупных компаний (не обязательно IT); география — весь мир, English-first.
-- **Модель внедрения:** individual-first (PM может начать один, без внедрения в компании).
+**Last updated:** 2026-12-18
 
 ---
 
-## 2. Инварианты (не менять без явного решения автора)
+## 1. Project overview
 
-- **Chat-first.** Основной вход — чат с выбором проекта (сессия привязана к проекту, `@project`, глобальный режим). Не «список проектов и задач» и не доски.
-- **Не трекер.** Никаких встроенных канбан/Гантт/бэклогов; интеграции с трекерами — только опциональные коннекторы.
-- **Единая память проекта без навязанных форматов.** Внутри — как удобно harness (raw → events → views); пользователь не обязан соблюдать формат; выдача — в удобном ему виде и шаблоне.
-- **Железобетонные скиллы.** Каждый скилл — версионируемый пакет: контракт, схема входа/выхода, детерминированные шаги, тесты/eval.
-- **Источники и честность.** Каждый факт — со ссылкой на источник (таймкод/файл/цитата). Пробелы — `(уточнить)`, не выдумывать.
-- **Человек в контуре.** Внешние действия (отправка, создание задач, изменение планов) — только после подтверждения; read-only по умолчанию; approval queue; audit log.
-- **Local-first, self-hosted, BYO model.** Локальные/облачные/российские модели; без обязательного облака и аккаунтов.
-- **Project Vector** — живая картина вектора проекта: Сейчас / Дальше / Можно позднее / Не сейчас, решения, люди, риски, изменения с прошлой встречи.
-- **Commitments (обещания)** — первичный объект наряду с решениями.
-- **Проактивность.** Напоминания, брифы и подготовка по расписанию/событиям, а не только ответы в чате.
-- **Приватные заметки (1:1)** изолированы от общей памяти.
-- **Open source:** публичные документы English-first; лицензия MIT/Apache-2.0 (TBD).
+- **ProjAgent** (project + agent; also reads as "pro agent") — an open-source, chat-first agent harness for project managers, "OpenCode for PM".
+- Essence: an assistant you discuss projects with and make decisions with; it listens to meetings, remembers the project, keeps its vector, and turns conversations into artifacts and actions.
+- **Status:** concept; no code yet.
+- **Documents:** `README.md` (overview), `CONCEPT.MD` (full concept: market, product, architecture, MVP, roadmap), `docs/STACK.md` (ADR-0001: technical stack and architecture decisions), `docs/BACKLOG.md` (task backlog).
+- **Author's goals:** a useful open tool + professional recognition; not monetization.
+- **Audience:** project managers at large companies (not necessarily IT); geography — worldwide, English-first.
+- **Adoption model:** individual-first (a PM can start alone, without a company-wide rollout).
 
 ---
 
-## 3. Журнал решений
+## 2. Invariants (do not change without an explicit author decision)
 
-| Дата | Решение | Статус |
+- **Chat-first.** The main entry point is a chat with project selection (a session is bound to a project, `@project`, global mode). Not a "list of projects and tasks" and not boards.
+- **Not a tracker.** No built-in kanban/Gantt/backlogs; tracker integrations are optional connectors only.
+- **Unified project memory without imposed formats.** Internally — whatever is convenient for the harness (raw → events → views); the user is not required to follow a format; output in the form and template convenient for them.
+- **Ironclad skills.** Every skill is a versioned package: contract, input/output schema, deterministic steps, tests/evals.
+- **Sources and honesty.** Every fact links to a source (timestamp/file/quote). Gaps are marked `(to confirm)`, never invented.
+- **Human in the loop.** External actions (sending, creating tasks, changing plans) only after confirmation; read-only by default; approval queue; audit log.
+- **Local-first, self-hosted, BYO model.** Local/cloud/Russian models; no mandatory cloud or accounts.
+- **Project Vector** — a living picture of the project's vector: Now / Next / Later / Not now, decisions, people, risks, changes since the last meeting.
+- **Commitments** are a first-class object alongside decisions.
+- **Proactivity.** Reminders, briefs, and prep run on schedule/events, not only in response to chat.
+- **Private notes (1:1)** are isolated from shared memory.
+- **Open source:** license **Apache-2.0** (adopted 2026-12-18); public docs are English-first.
+- **Language rule:** all repository artifacts — documentation, code comments, commit messages, PR titles/descriptions, issues — are written in **English**. Communication with the author in chat is in **Russian**.
+
+---
+
+## 3. Decision log
+
+| Date | Decision | Status |
 |---|---|---|
-| 2026-12-18 | Название проекта — ProjAgent (project + agent; ранее рабочий вариант Memvect); папка `/code/projagent` | принято |
-| 2026-12-18 | Структура документов: `README.md` (EN, обзор), `CONCEPT.MD` (RU, концепт), `AGENT.MD` (RU, рабочая память агента) | принято |
-| 2026-12-18 | Позиционирование: open-source agent harness для PM, «OpenCode для PM»; не трекер и не нотегейкер | принято |
-| 2026-12-18 | MVP = один замкнутый цикл: capture → minutes/commitments/decisions → memory + Project Vector → Q&A → reminders/briefs | принято |
-| 2026-12-18 | Язык публичных документов — English-first; рабочие документы концепта — русский | принято |
-| 2026-12-18 | Стек: TypeScript + Bun (Hono, zod, Drizzle/SQLite), React + Vite UI, Python ASR-воркер, Vercel AI SDK (OpenAI/DeepSeek/Ollama), Telegram-бот; детали — `docs/STACK.md` | принято |
-| 2026-12-18 | Docker — dev/CI/self-host; целевая упаковка — портативное Tauri-приложение (per-user install/zip, без admin) для macOS и Windows 11 | принято |
-| 2026-12-18 | Публикация репозитория: private до первого рабочего вертикального среза (alpha с демо), не до полного MVP; задача в `docs/BACKLOG.md` | принято |
-| 2026-12-18 | Mac: только Apple Silicon (M-серия); Intel не поддерживаем | принято |
-| — | UI v1: локальное веб-приложение или сразу desktop | открыто |
-| — | Транскрибация в MVP: local-first или облако по умолчанию | открыто |
-| — | Стек MVP: Python или TS-ядро + Python ASR sidecar | открыто |
-| — | Лицензия: MIT / Apache-2.0 / AGPL | открыто |
+| 2026-12-18 | Project name — ProjAgent (project + agent; earlier working name Memvect); folder `/code/projagent` | accepted |
+| 2026-12-18 | Document structure: `README.md`, `CONCEPT.MD`, `AGENT.MD` | accepted |
+| 2026-12-18 | Positioning: open-source agent harness for PM, "OpenCode for PM"; not a tracker or note-taker | accepted |
+| 2026-12-18 | MVP = one closed loop: capture → minutes/commitments/decisions → memory + Project Vector → Q&A → reminders/briefs | accepted |
+| 2026-12-18 | All repository docs and commits in English; chat with the author in Russian | accepted |
+| 2026-12-18 | Stack: TypeScript + Bun (Hono, zod, Drizzle/SQLite), React + Vite UI, Python ASR worker, Vercel AI SDK (OpenAI/DeepSeek/Ollama), Telegram bot; details in `docs/STACK.md` | accepted |
+| 2026-12-18 | Docker is for dev/CI/self-host; the target package is a portable Tauri app (per-user install/zip, no admin) for macOS and Windows 11 | accepted |
+| 2026-12-18 | Repository publication: private until the first working vertical slice (alpha with demo), not until the full MVP; task in `docs/BACKLOG.md` | accepted |
+| 2026-12-18 | Macs: Apple Silicon (M-series) only; no Intel support | accepted |
+| 2026-12-18 | License — Apache-2.0 (`LICENSE`, `NOTICE`) | accepted |
+| — | Transcription in MVP: local-first or cloud by default | open |
 
 ---
 
-## 4. Открытые вопросы и следующие шаги
+## 4. Open questions and next steps
 
-> Актуальный бэклог задач — в `docs/BACKLOG.md` (он главный источник по задачам).
+> The actual task backlog lives in `docs/BACKLOG.md` (the main source of truth for tasks).
 
-- [x] UI v1: локальное веб-приложение (React + Vite); позже — Tauri 2 desktop для macOS/Windows.
-- [x] Стек MVP и структура репозитория зафиксированы в `docs/STACK.md`.
-- [ ] Написать спецификацию хранилища: `raw/`, `events/`, `views/`, схема событий, индексы.
-- [ ] Написать спецификацию скилла (SKILL.md + schema + scripts + eval) и список скиллов MVP.
-- [ ] Определить источник данных для PM-Bench (вымышленные / обезличенные реальные транскрипты).
-- [ ] Занять имя: домен (`projagent.dev/.ai/.pm/.io/.app/.org` свободны; `.com` занят), GitHub-организация; npm/PyPI свободны.
-- [ ] Spike: переносимый ASR sidecar для macOS/Windows (self-contained Python vs ONNX/sherpa-onnx/whisper.cpp).
-- [x] Mac: только Apple Silicon (M-серия); Intel не поддерживаем.
-- [ ] Лицензия: Apache-2.0 (рекомендация) vs MIT — обсудить и зафиксировать.
-- [ ] Провести 15–20 интервью с PM (concierge-тест на реальной неделе проекта).
-- [ ] Подготовить демо-сценарий и демо-данные.
+- [x] UI v1: local web app (React + Vite); later — Tauri 2 desktop for macOS/Windows.
+- [x] MVP stack and repository structure fixed in `docs/STACK.md`.
+- [ ] Write the storage specification: `raw/`, `events/`, `views/`, event schema, indexes.
+- [ ] Write the skill specification (`SKILL.md` + schema + scripts + eval) and the MVP skill list.
+- [ ] Decide the data source for PM-Bench (synthetic / anonymized real transcripts).
+- [ ] Reserve the name: domain (`projagent.dev/.ai/.pm/.io/.app/.org` free; `.com` taken), GitHub org; npm/PyPI free.
+- [ ] Spike: portable ASR sidecar for macOS/Windows (self-contained Python vs ONNX/sherpa-onnx/whisper.cpp).
+- [x] Mac: Apple Silicon (M-series) only; no Intel support.
+- [x] License: Apache-2.0 (adopted 2026-12-18).
+- [ ] Run 15–20 PM interviews (concierge test on a real project week).
+- [ ] Prepare the demo scenario and demo data.
 
 ---
 
-## 5. Архитектурные заметки (заполнять по мере проектирования)
+## 5. Architecture notes (fill in as design progresses)
 
-**Стек (подробно — `docs/STACK.md`):**
-- Ядро: TypeScript + Bun + Hono + zod + Drizzle/SQLite (WAL, FTS5); SSE.
-- UI: React + Vite + Tailwind + shadcn/ui; позже Tauri 2 (sidecar-ядро, per-user install/zip для Windows, .dmg для macOS).
-- LLM: Vercel AI SDK; OpenAI-совместимые пресеты OpenAI / DeepSeek / Ollama.
-- ASR: Python 3.12 + uv + FastAPI (faster-whisper, GigaAM, диаризация, FFmpeg); Docker-сервис; для desktop — отдельный spike переносимого sidecar.
-- Напоминания: планировщик в ядре + Telegram-бот (grammY, long polling); позже desktop/email.
-- Скиллы: свой тонкий runner (SKILL.md + schema + scripts + evals); MCP TS SDK.
+**Stack (details in `docs/STACK.md`):**
+- Core: TypeScript + Bun + Hono + zod + Drizzle/SQLite (WAL, FTS5); SSE.
+- UI: React + Vite + Tailwind + shadcn/ui; later Tauri 2 (sidecar core, per-user install/zip for Windows, .dmg for macOS).
+- LLM: Vercel AI SDK; OpenAI-compatible presets for OpenAI / DeepSeek / Ollama.
+- ASR: Python 3.12 + uv + FastAPI (faster-whisper, GigaAM, diarization, FFmpeg); Docker service; for desktop — a separate spike for a portable sidecar.
+- Reminders: scheduler in the core + Telegram bot (grammY, long polling); later desktop/email.
+- Skills: thin custom runner (`SKILL.md` + schema + scripts + evals); MCP TS SDK.
 
-**Компоненты (черновик):**
-- UI (web/desktop) / CLI / Telegram / MCP-клиенты
+**Components (draft):**
+- UI (web/desktop) / CLI / Telegram / MCP clients
 - Daemon / API
 - Chat loop (LLM, provider abstraction)
 - Skills runner
-- Scheduler & triggers (после встречи, cron, перед встречей, вручную)
-- ASR worker (faster-whisper / GigaAM + диаризация; облако опционально)
-- Connectors (календарь, транскрипты, email, Telegram/Slack, трекеры — опционально)
+- Scheduler & triggers (after a meeting, cron, before a meeting, manual)
+- ASR worker (faster-whisper / GigaAM + diarization; cloud optional)
+- Connectors (calendar, transcripts, email, Telegram/Slack, trackers — optional)
 - Approval queue + Audit log
-- MCP server (память проекта наружу)
+- MCP server (project memory exposed to the outside)
 
-**Хранилище (черновик):**
-- `raw/` — аудио, транскрипты, документы, письма
-- `events/` — append-only журнал: решения, обещания, риски, обновления
-- `views/` — `project-vector.md`, `actions.md`, отчёты
-- `index` — SQLite FTS5 + векторный индекс
-- `artifacts/` — md/docx/email + git-история
+**Storage (draft):**
+- `raw/` — audio, transcripts, documents, emails
+- `events/` — append-only log: decisions, commitments, risks, updates
+- `views/` — `project-vector.md`, `actions.md`, reports
+- `index` — SQLite FTS5 + vector index
+- `artifacts/` — md/docx/email + git history
 
-**Проверенные технические ориентиры:**
-- Локальная транскрибация на RTX 4060 Laptop 8GB: GigaAM-v4 / faster-whisper large-v3-turbo + диаризация (Nemotron-3-Diarization или pyannote community-1) в Docker реально; ориентир 1 час видео ≈ 3–8 минут; модели запускать последовательно, 1 GPU-worker.
-- Формат скиллов — совместим по духу с Agent Skills; наружу — MCP.
+**Verified technical references:**
+- Local transcription on RTX 4060 Laptop 8GB: GigaAM-v4 / faster-whisper large-v3-turbo + diarization (Nemotron-3-Diarization or pyannote community-1) in Docker is feasible; benchmark: 1 hour of video ≈ 3–8 minutes; run models sequentially, 1 GPU worker.
+- Skill format is conceptually compatible with Agent Skills; externally exposed via MCP.
 
-*(Разделы «Схема событий» и «Команды запуска» — заполнить при старте разработки; план структуры репозитория — в `docs/STACK.md`.)*
-
----
-
-## 6. Конвенции для агента
-
-- Перед изменениями читать `README.md` и `CONCEPT.MD`, сверяться с инвариантами из раздела 2.
-- Не добавлять фичи вне MVP без явного согласования; сначала глубина одного цикла, потом ширина.
-- Любой новый скилл — с контрактом, тестами/eval и ссылками на источники.
-- Любой факт в артефактах — с источником; пробелы помечать `(уточнить)`, не выдумывать.
-- Внешние действия — только через approval queue; read-only по умолчанию.
-- Обновлять этот файл при принятии решений (с датой) и при заполнении разделов.
-- Не коммитить секреты, ключи, персональные данные и реальные транскрипты без согласия.
-- Публичные тексты (README, docs, релизы) — на английском; рабочие обсуждения — на русском.
-- Не менять название и лицензию без явного решения автора.
-- Технические решения сверять с `docs/STACK.md`; менять стек — только через новый ADR и явное согласование.
+*(The "Event schema" and "Run commands" sections are to be filled in when development starts; the repository structure plan is in `docs/STACK.md`.)*
 
 ---
 
-## 7. Полезные ссылки
+## 6. Agent conventions
 
-- OpenCode — пример agent harness для разработчиков.
-- Agent Skills / MCP — стандарты для скиллов и коннекторов.
-- Numal project-manager-skills — ближайший открытый аналог (промпты без harness): https://github.com/numal-ai/project-manager-skills
-- Plane (self-hosted агенты): https://github.com/makeplane/plane
+- Before making changes, read `README.md`, `CONCEPT.MD`, `docs/STACK.md`, and `docs/BACKLOG.md`; check the invariants in section 2.
+- Do not add features outside the MVP without explicit agreement; depth of one loop first, breadth later.
+- Every new skill comes with a contract, tests/evals, and source references.
+- Every fact in artifacts carries a source; mark gaps as `(to confirm)` and never invent them.
+- External actions only through the approval queue; read-only by default.
+- Update this file (and `docs/BACKLOG.md`) whenever decisions are made or sections are filled in.
+- Never commit secrets, keys, personal data, or real transcripts without consent.
+- All repository artifacts (docs, code comments, commit messages, PR titles/descriptions, issues) are written in English; chat communication with the author is in Russian.
+- Do not change the name or license without an explicit author decision.
+- Check technical decisions against `docs/STACK.md`; changing the stack requires a new ADR and explicit agreement.
+
+---
+
+## 7. Useful links
+
+- OpenCode — an example agent harness for developers.
+- Agent Skills / MCP — standards for skills and connectors.
+- Numal project-manager-skills — the closest open analogue (prompts without a harness): https://github.com/numal-ai/project-manager-skills
+- Plane (self-hosted agents): https://github.com/makeplane/plane
 - OpenProject (MCP + AI): https://openproject.org/ai
-- Полный список источников — в `CONCEPT.MD`, раздел 15.
+- Full list of sources — in `CONCEPT.MD`, section 15.

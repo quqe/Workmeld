@@ -1,50 +1,50 @@
-# ProjAgent — бэклог задач
+# ProjAgent — Task Backlog
 
-**Обновлено:** 2026-12-18
-**Источник истины по задачам.** Приоритеты: P0 — до публичного alpha, P1 — alpha/запуск, P2 — позже.
+**Updated:** 2026-12-18
+**Source of truth for tasks.** Priorities: P0 — before public alpha, P1 — alpha/launch, P2 — later.
 
 ---
 
-## P0 — до публичного alpha
+## P0 — before public alpha
 
-- [ ] **PUBLIC ALPHA LAUNCH — открыть репозиторий в public на первом рабочем вертикальном срезе** (не ждать полного MVP!).
-  - Триггер: работает сквозной сценарий — загрузка/запись встречи → минутки + обещания + Project Vector → чат с цитатами → напоминание в Telegram.
-  - Чек-лист перед public:
-    - [ ] LICENSE (Apache-2.0 или MIT — решить)
-    - [ ] README с демо-гифкой/видео и понятным описанием
-    - [ ] CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md (по желанию)
-    - [ ] Проверка git-истории на секреты/PII/реальные транскрипты
-    - [ ] Занять имя: домен (`projagent.dev/.ai/.pm/.io/.app/.org`), npm/PyPI, соцхэндлы
-    - [ ] Проверить описание и topics репозитория
-    - [ ] План анонса (HN, Product Hunt, LinkedIn, PMI-сообщества, Habr)
-- [ ] Каркас монорепо: `apps/server` (healthcheck, конфиг провайдеров), `apps/web` (заглушка чата), `workers/asr` (аудио → транскрипт), `docker-compose.yml`, CI.
-- [ ] Спецификация хранилища: `raw/`, `events/`, `views/`, схема событий, индексы.
-- [ ] Спецификация скилла (`SKILL.md` + schema + scripts + `evals/`) и список скиллов MVP.
-- [ ] Вертикальный срез MVP: загрузка встречи → минутки + обещания + Project Vector → чат с цитатами → Telegram-напоминание.
-- [ ] Демо-сценарий и демо-данные (вымышленный проект).
-- [ ] Определить источник данных для PM-Bench (вымышленные / обезличенные реальные транскрипты).
-- [ ] Лицензия: Apache-2.0 (рекомендация) vs MIT — зафиксировать.
+- [ ] **PUBLIC ALPHA LAUNCH — make the repository public at the first working vertical slice** (do not wait for the full MVP!).
+  - Trigger: the end-to-end scenario works — meeting upload/recording → minutes + commitments + Project Vector → chat with citations → Telegram reminder.
+  - Pre-public checklist:
+    - [x] LICENSE (Apache-2.0) + NOTICE
+    - [ ] README with a demo GIF/video and a clear description
+    - [ ] CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md (optional)
+    - [ ] Git history scan for secrets/PII/real transcripts
+    - [ ] Reserve the name: domain (`projagent.dev/.ai/.pm/.io/.app/.org`), npm/PyPI, social handles
+    - [ ] Verify repository description and topics
+    - [ ] Announcement plan (HN, Product Hunt, LinkedIn, PMI communities, Habr)
+- [ ] Monorepo scaffold: `apps/server` (health check, provider config), `apps/web` (chat stub), `workers/asr` (audio → transcript), `docker-compose.yml`, CI.
+- [ ] Storage specification: `raw/`, `events/`, `views/`, event schema, indexes.
+- [ ] Skill specification (`SKILL.md` + schema + scripts + `evals/`) and the MVP skill list.
+- [ ] MVP vertical slice: meeting upload → minutes + commitments + Project Vector → chat with citations → Telegram reminder.
+- [ ] Demo scenario and demo data (a fictional project).
+- [ ] Decide the data source for PM-Bench (synthetic / anonymized real transcripts).
 
-## P1 — alpha / запуск
+## P1 — alpha / launch
 
-- [ ] Tauri 2 desktop: per-user установщик Windows (без admin) + portable zip, macOS `.dmg` (Apple Silicon).
-- [ ] Spike переносимого ASR sidecar для macOS/Windows (self-contained Python vs ONNX/sherpa-onnx/whisper.cpp).
-- [ ] Планировщик напоминаний: автозапуск/трей, доставка пропущенных при следующем запуске.
-- [ ] MCP-сервер наружу (память проекта) и базовые MCP-коннекторы.
-- [ ] PM-Bench: первые эталонные транскрипты, метрики, отчёт.
-- [ ] Коннекторы: календарь, импорт транскриптов Teams/Zoom/Meet, email.
-- [ ] Анонс alpha: демо-видео, статьи, посты в сообществах.
+- [ ] Tauri 2 desktop: per-user installer for Windows (no admin) + portable zip, macOS `.dmg` (Apple Silicon).
+- [ ] Portable ASR sidecar spike for macOS/Windows (self-contained Python vs ONNX/sherpa-onnx/whisper.cpp).
+- [ ] Reminder scheduler: autostart/tray, deliver missed reminders on the next launch.
+- [ ] MCP server (project memory exposed) and basic MCP connectors.
+- [ ] PM-Bench: first reference transcripts, metrics, report.
+- [ ] Connectors: calendar, import of Teams/Zoom/Meet transcripts, email.
+- [ ] Alpha announcement: demo video, articles, community posts.
 
-## P2 — позже
+## P2 — later
 
-- [ ] Опциональный always-on режим (мини-сервер/VPS) для напоминаний 24/7.
-- [ ] Коннекторы трекеров: Jira / Kaiten / Яндекс Трекер / Битрикс24 / Plane / OpenProject.
-- [ ] SDK скиллов и community skills.
-- [ ] Глобальный чат по портфелю проектов.
-- [ ] Локализация (RU/EN и др.), шаблоны отчётов docx/email.
-- [ ] Интервью с PM (15–20) и concierge-тест на реальной неделе проекта.
+- [ ] Optional always-on mode (mini-server/VPS) for 24/7 reminders.
+- [ ] Tracker connectors: Jira / Kaiten / Yandex Tracker / Bitrix24 / Plane / OpenProject.
+- [ ] Skill SDK and community skills.
+- [ ] Global chat across the project portfolio.
+- [ ] Localization (RU/EN and others), docx/email report templates.
+- [ ] PM interviews (15–20) and a concierge test on a real project week.
 
 ## Done
 
-- [x] 2026-12-18 — Название ProjAgent, структура документов, git-репозиторий `quqe/projagent` (private), описание и topics.
-- [x] 2026-12-18 — Стек зафиксирован в `docs/STACK.md`; Mac — только Apple Silicon; Docker — dev/CI/self-host; целевая упаковка — Tauri; Telegram — первый канал напоминаний.
+- [x] 2026-12-18 — Name ProjAgent, document structure, git repository `quqe/projagent` (private), description and topics.
+- [x] 2026-12-18 — Stack fixed in `docs/STACK.md`; Macs — Apple Silicon only; Docker — dev/CI/self-host; target package — Tauri; Telegram — first reminder channel.
+- [x] 2026-12-18 — Apache-2.0 license (`LICENSE`, `NOTICE`); all repository docs and commits switched to English.

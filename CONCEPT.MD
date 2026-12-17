@@ -1,275 +1,275 @@
-# ProjAgent — концепция решения
+# ProjAgent — Solution Concept
 
-**Статус:** черновик концепта, декабрь 2026
-**Название:** ProjAgent (project + agent; читается также как «pro agent»)
-**Слоган:** The open-source project management agent
-**Суть одной фразой:** открытый ассистент, с которым обсуждаешь проекты и принимаешь решения: он слушает встречи, помнит проект, ведёт его вектор и превращает разговоры в артефакты и действия.
-
----
-
-## 1. Резюме
-
-**Что это.** ProjAgent — открытый (open source) chat-first agent harness для менеджеров проектов. По аналогии с OpenCode для разработчиков: модель-агностичная обвязка с «железобетонными» скиллами, памятью и правами, но предметная область — управление проектами.
-
-**Для кого.** Менеджер проектов в крупной компании, не обязательно в IT: строительство, производство, финансы, фарма, консалтинг, ритейл и т. д. География — весь мир, публичные документы и продукт — English-first, с поддержкой русского и других языков.
-
-**Какую боль решает.**
-- нюансы каждой встречи теряются, резюме собирается долго;
-- подготовка к встречам занимает много времени, приходится вспоминать, кто за что отвечает;
-- отчётность отнимает много сил;
-- главное — забываются обещания, данные на встрече («сказал, что сделаю, и забыл»);
-- размывается вектор проекта: куда он движется, что важно сейчас, а что можно отложить.
-
-**В чём отличие.** ProjAgent — не трекер, не доски, не Гантт и не ещё один нотегейкер. Это слой проектной памяти и оркестрации поверх существующих инструментов компании: кросс-инструментальная память, живой «вектор проекта», реестр обещаний, проактивные напоминания, открытость и self-hosted.
-
-**Цель автора.** Полезный открытый инструмент и профессиональная известность автора как мейнтейнера, а не монетизация.
-
-**Стадия.** Концепт; кода ещё нет. MVP — один замкнутый цикл за 6–8 недель.
+**Status:** concept draft, December 2026
+**Name:** ProjAgent (project + agent; also reads as "pro agent")
+**Tagline:** The open-source project management agent
+**One-liner:** an open assistant you discuss projects and make decisions with: it listens to meetings, remembers the project, keeps its vector, and turns conversations into artifacts and actions.
 
 ---
 
-## 2. Проблема и боли пользователя
+## 1. Summary
 
-Боли, сформулированные будущим автором (руководитель проекта в крупной компании):
+**What it is.** ProjAgent is an open-source, chat-first agent harness for project managers. In the spirit of OpenCode for developers: a model-agnostic runtime with "ironclad" skills, memory and permissions, applied to the domain of project management.
 
-1. **Запоминать нюансы каждого собрания** — тяжело, детали утекают.
-2. **Долго собирать резюме встреч** — минутки и протоколы отнимают часы.
-3. **Долго планировать встречи** — приходится вспоминать, кто за что отвечает и что уже было.
-4. **Отчётность болит сильно** — статусы и отчёты руководству собираются вручную.
-5. **Забыл, что обещал** — проговорил на собрании и не сделал. «Обещал» — первое, что приходит в голову.
-6. **Нужна прозрачность и память**, которая напомнит **вектор проекта**: куда проект двигался, что сейчас важно, что можно сделать позднее.
+**Who it is for.** Project managers at large companies, not necessarily in IT: construction, manufacturing, finance, pharma, consulting, retail, and so on. Geography: worldwide; public docs and the product are English-first, with support for Russian and other languages.
 
-**Почему существующие инструменты не закрывают это:**
-- заметки и транскрипты встреч не связаны с проектом, решениями и обещаниями;
-- трекеры хранят задачи, но не хранят контекст, причины решений и договорённости;
-- AI-фичи заперты внутри своих силосов (Jira-агент не видит Teams, почту, Excel и чужой трекер);
-- корпоративный стек разнороден, и единой картины проекта нет;
-- enterprise PMO-решения дороги, тяжёлы и облачны; self-hosted AI-агенты есть только внутри своего трекера.
+**Pain points it solves.**
+- the nuances of every meeting are lost, and writing recaps takes a long time;
+- preparing for meetings takes time because you have to remember who is responsible for what;
+- reporting is draining;
+- most importantly, promises made in meetings are forgotten ("I said I'd do it and forgot");
+- the project's vector gets blurry: where it is heading, what matters now, and what can wait.
 
----
+**Differentiator.** ProjAgent is not a tracker, not boards, not a Gantt chart, and not another note-taker. It is a project memory and orchestration layer on top of the tools the company already uses: cross-tool memory, a living "Project Vector", a commitments ledger, proactive reminders, openness and self-hosting.
 
-## 3. Целевой пользователь и сценарии
+**Author's goal.** A useful open tool and professional recognition as a maintainer — not monetization.
 
-**Основной пользователь:** менеджер проектов / руководитель проекта в крупной компании (не обязательно IT). Работает в зоопарке корпоративных инструментов: календарь, почта, мессенджер, документы, Excel, возможно трекер; встречи — онлайн и офлайн.
-
-**Модель внедрения:** individual-first. PM может начать пользоваться один, без внедрения и согласований в компании: личная память, обещания, минутки — уже польза. Потом — шаринг артефактов команде.
-
-**Ключевые сценарии:**
-- еженедельная планёрка / статус-встреча → минутки, решения, обещания, обновление Project Vector;
-- «кто отвечает за X?», «что решили по Y и почему?», «что сейчас важно, а что можно позднее?» — вопрос в чат проекта с опорой на источники;
-- утренний бриф: что нужно сделать сегодня, какие обещания подходят к сроку, что просрочено;
-- подготовка к следующей встрече: one-pager с целью, контекстом, хвостами и открытыми вопросами;
-- статус-репорт для команды и для руководства из памяти проекта;
-- встреча с заказчиком/стейкхолдером: обещания ему и его обещания;
-- офлайн-встреча: запись с микрофона или загрузка файла/заметок;
-- импорт готовых транскриптов из корпоративных платформ.
-
-**Не-цели (пока):** замена трекера, совместная работа в реальном времени, биллинг, продажа методологии как продукта.
+**Stage.** Concept; no code yet. MVP — one closed loop in 6–8 weeks.
 
 ---
 
-## 4. Видение и позиционирование
+## 2. Problem and user pain
 
-**«OpenCode для менеджера проектов».** Ассистент, с которым ты прямо обсуждаешь проекты и принимаешь решения.
+Pain points as formulated by the future author (a project manager at a large company):
 
-Аналогия с OpenCode:
-- у OpenCode нет встроенного Python — есть «железобетонные» скиллы (выполнение команд, работа с файлами);
-- у ProjAgent нет встроенного трекера, досок и Гантта — есть «железобетонные» PM-скиллы: транскрибация, единое хранилище, выдача результата в нужном формате, напоминания и действие по расписанию.
+1. **Remembering the nuances of every meeting** is hard; details leak away.
+2. **Writing meeting recaps takes a long time** — minutes and protocols eat hours.
+3. **Planning meetings takes a long time** — you have to recall who is responsible for what and what has already happened.
+4. **Reporting hurts** — status updates and executive reports are assembled manually.
+5. **Forgot what I promised** — said it at the meeting and did not do it. "Promised" is the first thing that comes to mind.
+6. **Need transparency and memory** that reminds you of the **project vector**: where the project was heading, what matters now, and what can be done later.
 
-**Ключевые установки продукта:**
-- **Chat-first.** Это не «открой список проектов и задач», а чат, в котором выбираешь, о каком проекте идёт речь.
-- **Память без навязанных форматов.** Внутри harness хранит информацию так, как удобно ему; пользователь получает результат в том виде, как удобно ему. Кидать можно что угодно: аудио, транскрипт, заметки, письмо, документ, таблицу.
-- **Не методология.** Продукт не требует вести проект по PMBOK/PRINCE2/Agile; он подстраивается под то, как реально идёт работа.
-- **Проактивность.** Ценность не только в ответах на вопросы, но и в том, чтобы вовремя напомнить, подготовить и предупредить.
-- **Человек в контуре.** Ничего не отправляется и не меняется наружу без подтверждения.
-
----
-
-## 5. Ключевые принципы
-
-1. **Чат — пульт управления, но ценность в проактивности.** Боль «забыл, что обещал» не решается чатом, в который надо не забыть зайти. Нужны фоновый демон/планировщик и каналы доставки: desktop-уведомления, Telegram/Slack, email.
-2. **Единая память проекта без навязанных форматов.** Raw-источники → append-only журнал событий → производные представления. Пользователь не ведёт структуру; правки — через чат.
-3. **Железобетонные скиллы.** Каждый скилл — версионируемый пакет: контракт, схема входа/выхода, детерминированные шаги, тесты и eval. LLM используется там, где нужен интеллект, но результат проверяем.
-4. **Project Vector — подпись продукта.** Живая одностраничная картина проекта, которая всегда под рукой и подставляется в контекст чата.
-5. **Обещания — первичный объект.** Наряду с решениями. Реестр обещаний с владельцем, сроком, источником и статусом.
-6. **Local-first + BYO model.** Локальные модели, российские (GigaChat/YandexGPT) или любой API; self-hosted; без обязательного облака.
-7. **Доверие и проверяемость.** Каждый факт — со ссылкой на источник; внешние действия — только после одобрения; read-only по умолчанию; audit log.
-8. **Простота для не-айтишника.** Основной интерфейс — локальное веб-приложение/desktop, а не терминал.
-9. **Индивидуальная ценность раньше командной.** Один PM получает пользу сразу, без покупки и внедрения.
-10. **Открытость и расширяемость.** Открытый код, MCP-сервер, SDK скиллов, вклад сообщества.
+**Why existing tools do not solve this:**
+- meeting notes and transcripts are not connected to the project, decisions, and promises;
+- trackers store tasks but not context, decision rationale, or agreements;
+- AI features are locked inside their own silos (a Jira agent does not see Teams, email, Excel, or another tracker);
+- the corporate stack is heterogeneous, and there is no single picture of the project;
+- enterprise PMO solutions are expensive, heavy, and cloud-only; self-hosted AI agents exist only inside their own trackers.
 
 ---
 
-## 6. Рынок и ниша (срез на декабрь 2026)
+## 3. Target user and scenarios
 
-### 6.1. Кто уже на рынке
+**Primary user:** a project manager / project lead at a large company (not necessarily IT). Works in a zoo of corporate tools: calendar, email, messenger, documents, Excel, possibly a tracker; meetings happen both online and in person.
 
-| Сегмент | Игроки | Что умеют | Слабое место |
+**Adoption model:** individual-first. A PM can start alone, without a company-wide rollout or approvals: personal memory, promises, and minutes are already valuable. Later — sharing artifacts with the team.
+
+**Key scenarios:**
+- weekly sync / status meeting → minutes, decisions, commitments, Project Vector update;
+- "who owns X?", "what did we decide about Y and why?", "what matters now and what can wait?" — a question in the project chat grounded in sources;
+- morning brief: what to do today, which promises are due, what is overdue;
+- preparation for the next meeting: a one-pager with goal, context, loose ends, and open questions;
+- status report for the team and for leadership, generated from project memory;
+- meeting with a customer/stakeholder: promises made to them and by them;
+- in-person meeting: recording from the microphone or uploading a file/notes;
+- importing ready transcripts from corporate platforms.
+
+**Non-goals (for now):** replacing the tracker, real-time collaboration, billing, selling a methodology as a product.
+
+---
+
+## 4. Vision and positioning
+
+**"OpenCode for project managers."** An assistant you discuss projects and make decisions with directly.
+
+Analogy with OpenCode:
+- OpenCode does not have Python built in — it has "ironclad" skills (running commands, working with files);
+- ProjAgent does not have a tracker, boards, or a Gantt chart built in — it has "ironclad" PM skills: transcription, unified storage, rendering output in the right format, reminders, and scheduled actions.
+
+**Key product principles:**
+- **Chat-first.** It is not "open the list of projects and tasks" — it is a chat where you choose which project you are talking about.
+- **Memory without imposed formats.** Internally, the harness stores information in whatever way is convenient for it; the user gets output in whatever form is convenient for them. You can throw in anything: audio, a transcript, notes, an email, a document, a spreadsheet.
+- **Not a methodology.** The product does not require running a project by PMBOK/PRINCE2/Agile; it adapts to how work actually happens.
+- **Proactivity.** Value is not only in answering questions but in reminding, preparing, and warning on time.
+- **Human in the loop.** Nothing is sent or changed externally without confirmation.
+
+---
+
+## 5. Key principles
+
+1. **Chat is the control surface, but value lies in proactivity.** The pain of "forgot what I promised" is not solved by a chat you have to remember to open. We need a background daemon/scheduler and delivery channels: desktop notifications, Telegram/Slack, email.
+2. **Unified project memory without imposed formats.** Raw sources → append-only event log → derived views. The user does not maintain structure; corrections happen through chat.
+3. **Ironclad skills.** Every skill is a versioned package: contract, input/output schema, deterministic steps, tests and evals. The LLM is used where intelligence is needed, but the result is verifiable.
+4. **Project Vector is the signature feature.** A living one-page picture of the project that is always at hand and injected into the chat context.
+5. **Commitments are a first-class object.** Alongside decisions. A commitments ledger with owner, due date, source, and status.
+6. **Local-first + BYO model.** Local models, Russian models (GigaChat/YandexGPT), or any API; self-hosted; no mandatory cloud.
+7. **Trust and verifiability.** Every fact links to a source; external actions only after approval; read-only by default; audit log.
+8. **Simplicity for non-technical users.** The primary interface is a local web/desktop app, not a terminal.
+9. **Individual value before team value.** One PM gets value immediately, with no purchase or rollout.
+10. **Openness and extensibility.** Open code, MCP server, skill SDK, community contributions.
+
+---
+
+## 6. Market and niche (as of December 2026)
+
+### 6.1. Who is already in the market
+
+| Segment | Players | What they do | Weak spot |
 |---|---|---|---|
-| AI-нотетейкеры | Otter, Fireflies, Fathom, Granola, Circleback, tl;dv, Avoma, Sembly; встроенные Zoom AI Companion, Teams Copilot, Gemini in Meet | Транскрибация, диаризация, саммари, action items, поиск по встречам | Транскрипт — коммодити; память только встреч, а не проекта; нет реестра обещаний и напоминаний |
-| Трекеры с нативными AI-агентами | Jira Rovo, Asana AI Teammates, ClickUp Super Agents, monday AI, Linear Agent, Plane Agents (self-hosted), OpenProject MCP + Text assistant, Microsoft Planner Agent в Copilot, Kaiten AI, Яндекс Трекер, Битрикс24 | Агенты с инструкциями, скиллами, памятью, триггерами, MCP; статус-репорты, автообновление задач | Знают только свой силос; self-hosted AI есть только у Plane/OpenProject, и они требуют миграции в их трекер |
-| Enterprise PMO / PPM | Planview Anvi, ServiceNow Now Assist for SPM, Broadcom Clarity Vaia, Smartsheet; стартап Coworked Harmony ($1.8M в мае 2026, SOC2/ISO, работает через почту/чат/Project/Planner/Jira/Smartsheet/ServiceNow) | Портфель, ресурсы, риски, отчётность, «AI-PM как сотрудник» | Дорого, тяжёлое внедрение, cloud-only; reporting-only AI даёт ограниченный эффект |
-| AI-PM стартапы | Machinity, BotPM, Vertically, Numal, Cosmic AI PMO / Tura, Conductor | Автономно гоняют апдейты, превращают встречи в задачи, пишут отчёты, работают по PMBOK-циклу | Молодые, закрытые SaaS, мало доказательств ROI, привязка к модели/вендору |
-| Open source | Plane (~64k★), Huly (~28k★), OpenProject, Leantime, Taiga; Meetily, NexQ, HuiYi, Parrot, Meet2Notes, MeetingAgent; Numal skills (17 MIT-скиллов для Claude/Codex, ноябрь 2026) | Трекеры, встречи, шаблоны-промпты | Нет цельного PM harness: трекер без кросс-тул памяти, нотегейкер, либо просто Markdown-скиллы без демона, коннекторов, триггеров и прав |
+| AI note-takers | Otter, Fireflies, Fathom, Granola, Circleback, tl;dv, Avoma, Sembly; built-in Zoom AI Companion, Teams Copilot, Gemini in Meet | Transcription, diarization, summaries, action items, meeting search | Transcript is a commodity; memory covers meetings only, not the project; no commitments ledger or reminders |
+| Trackers with native AI agents | Jira Rovo, Asana AI Teammates, ClickUp Super Agents, monday AI, Linear Agent, Plane Agents (self-hosted), OpenProject MCP + Text assistant, Microsoft Planner Agent in Copilot, Kaiten AI, Yandex Tracker, Bitrix24 | Agents with instructions, skills, memory, triggers, MCP; status reports, automatic task updates | Know only their own silo; self-hosted AI exists only in Plane/OpenProject, and those require migrating to their tracker |
+| Enterprise PMO / PPM | Planview Anvi, ServiceNow Now Assist for SPM, Broadcom Clarity Vaia, Smartsheet; startup Coworked Harmony ($1.8M in May 2026, SOC2/ISO, works via email/chat/Project/Planner/Jira/Smartsheet/ServiceNow) | Portfolio, resources, risks, reporting, "AI-PM as an employee" | Expensive, heavy rollout, cloud-only; reporting-only AI delivers limited benefit |
+| AI-PM startups | Machinity, BotPM, Vertically, Numal, Cosmic AI PMO / Tura, Conductor | Autonomously chase updates, turn meetings into tasks, write reports, work through the PMBOK lifecycle | Young, closed SaaS, little ROI evidence, tied to a model/vendor |
+| Open source | Plane (~64k★), Huly (~28k★), OpenProject, Leantime, Taiga; Meetily, NexQ, HuiYi, Parrot, Meet2Notes, MeetingAgent; Numal skills (17 MIT skills for Claude/Codex, November 2026) | Trackers, meetings, prompt templates | No complete PM harness: a tracker without cross-tool memory, a note-taker, or just Markdown skills without a daemon, connectors, triggers, or permissions |
 
-### 6.2. Что уже решено, а что остаётся за бортом
+### 6.2. What is solved and what is left out
 
-| Задача | Статус | Комментарий |
+| Task | Status | Comment |
 |---|---|---|
-| Транскрибация, диаризация, саммари, action items | Решено | Включая бесплатные встроенные опции Zoom/Meet/Teams и open-source |
-| Встреча → задачи в трекере | Почти решено | Fireflies, ClickUp, Asana, Kaiten AI, Numal; в РФ — интеграторы |
-| Доски, Гантт, ресурсы, бюджет | Решено | Jira/Asana/ClickUp/MS Project/OpenProject/Plane/Kaiten/Яндекс Трекер |
-| Статус-репорт из данных трекера | Решено в своём силосе | Planner Agent, Super Agents, Rovo, Smartsheet |
-| Шаблонная генерёжка документов (charter, minutes, RAID, status) | Решено как промпты | Numal skills в MIT; шаблоны Copilot Studio |
-| Подготовка к встрече по открытым хвостам | Частично | Есть у Numal/Fireflies, но не кросс-инструментально |
-| Единая память проекта по встречам, чатам, почте, докам, трекеру, Excel | Почти ни у кого | Ключевая дыра: контекст размазан, у каждого инструмента свой «мозг» |
-| Замкнутый follow-up: напомнить → проверить → эскалировать → обновить план | Ранняя стадия | Machinity/Coworked/Vertically только начинают; нативные агенты в основном «предложили, человек сделал» |
-| Живые артефакты жизненного цикла, не расходящиеся с реальностью | Не решено | Генерятся по запросу, но не поддерживаются в согласованном состоянии |
-| Governance: on-prem, RBAC для агентов, audit trail, approval queue, consent на запись, 152-ФЗ/GDPR | Слабо | Cloud-агенты не дают; Plane/OpenProject self-hosted — только внутри своего трекера |
-| Российский стек: Kaiten/Яндекс Трекер/Битрикс24 + Телемост/TrueConf + GigaChat/YandexGPT/локальные модели | Почти пусто | Глобальные инструменты слабы в RU, локальные привязаны к своему трекеру |
-| Портфель/PMO: межпроектные зависимости, конфликты ресурсов, сводный отчёт | Дорого и тяжело | Есть у enterprise PPM, недоступно среднему бизнесу |
+| Transcription, diarization, summaries, action items | Solved | Including free built-in options in Zoom/Meet/Teams and open source |
+| Meeting → tracker tasks | Almost solved | Fireflies, ClickUp, Asana, Kaiten AI, Numal; integrators in RU |
+| Boards, Gantt, resources, budget | Solved | Jira/Asana/ClickUp/MS Project/OpenProject/Plane/Kaiten/Yandex Tracker |
+| Status report from tracker data | Solved inside its own silo | Planner Agent, Super Agents, Rovo, Smartsheet |
+| Template-based document generation (charter, minutes, RAID, status) | Solved as prompts | Numal skills under MIT; Copilot Studio templates |
+| Meeting prep from open loose ends | Partial | Numal/Fireflies have it, but not cross-tool |
+| Unified project memory across meetings, chats, email, docs, tracker, Excel | Almost nobody | Key gap: context is scattered, every tool has its own "brain" |
+| Closed-loop follow-up: remind → verify → escalate → update the plan | Early stage | Machinity/Coworked/Vertically are only starting; native agents mostly "suggested, human did it" |
+| Living lifecycle artifacts that do not diverge from reality | Not solved | Generated on demand but not kept consistent |
+| Governance: on-prem, agent RBAC, audit trail, approval queue, recording consent, GDPR/152-FZ | Weak | Cloud agents do not offer it; Plane/OpenProject self-hosted — only inside their own tracker |
+| Russian stack: Kaiten/Yandex Tracker/Bitrix24 + Telemost/TrueConf + GigaChat/YandexGPT/local models | Almost empty | Global tools are weak in RU; local tools are tied to their own tracker |
+| Portfolio/PMO: cross-project dependencies, resource conflicts, consolidated reporting | Expensive and heavy | Exists in enterprise PPM, unavailable to mid-sized business |
 
-**Где реально дыра:** не в генерации текста, а в **проектной памяти и доведении до результата** поверх разнородного корпоративного зоопарка инструментов, с контролем и аудитом, плюс в открытом self-hosted исполнении.
+**Where the real gap is:** not in generating text, but in **project memory and follow-through** across a heterogeneous corporate tool zoo, with controls and audit — plus an open, self-hosted implementation.
 
-### 6.3. Цифры и динамика
+### 6.3. Numbers and dynamics
 
-- **PMI:** 62% специалистов по проектам использовали AI на последнем завершённом проекте; 96% из них отметили более быстрые и/или более качественные решения.
-- **PMI:** отрасли нужно ~25 млн дополнительных менеджеров проектов к 2030 году.
-- **Gartner:** более 40% agentic AI проектов будут закрыты к концу 2027 года из-за затрат, неясной ценности и слабых риск-контролов.
-- **Монетизация AI у платформ:** Asana AI Teammates — $10.99/user/мес + 5 запросов на пользователя (кап 50), далее $0.50/запрос; Jira Rovo — 25 кредитов/пользователя, сверх — $0.01/кредит; Plane — Pro $6 / Business $13 за место; ClickUp/monday — AI-кредиты. Это создаёт окно для BYO-ключа/локальной модели/без per-seat кредитов.
-- **Вывод:** AI стал фичей платформ, а не отдельным продуктом; при этом запросы «кросс-инструментальная память», «self-hosted», «открытость», «проактивность» почти не закрыты.
+- **PMI:** 62% of project professionals used AI on their most recently completed project; 96% of them reported faster and/or better decisions.
+- **PMI:** the industry needs ~25 million additional project managers by 2030.
+- **Gartner:** more than 40% of agentic AI projects will be canceled by the end of 2027 due to escalating costs, unclear value, and inadequate risk controls.
+- **Platform AI monetization:** Asana AI Teammates — $10.99/user/month + 5 requests per user (cap 50), then $0.50/request; Jira Rovo — 25 credits/user, overage $0.01/credit; Plane — Pro $6 / Business $13 per seat; ClickUp/monday — AI credits. This creates an opening for BYO key / local model / no per-seat credits.
+- **Takeaway:** AI has become a platform feature rather than a standalone product; yet the demands for "cross-tool memory", "self-hosted", "openness", and "proactivity" are almost unaddressed.
 
-### 6.4. Ниша и новизна
+### 6.4. Niche and novelty
 
-Свободный квадрант: **кросс-инструментальный × открытый/self-hosted**. Ближайшие аналоги и почему это не они:
+The open quadrant: **cross-tool × open/self-hosted**. Closest analogues and why we are not them:
 
-- **Numal** — 17 открытых скиллов-промптов (MIT) + SaaS; нет захвата встреч, памяти, планировщика, своего UI.
-- **Granola/Fireflies/Otter** — память только встреч, а не проекта; нет реестра обещаний и напоминаний.
-- **Coworked Harmony / Machinity / BotPM / Vertically** — закрытые облачные AI-PM, не open source и не local-first.
-- **Jira/Plane/OpenProject-агенты** — живут внутри своего трекера.
-- **OpenCode/Claude Code/Codex + PM-скиллы** — рабочий DIY, но только для технических людей.
+- **Numal** — 17 open prompt skills (MIT) + SaaS; no meeting capture, memory, scheduler, or own UI.
+- **Granola/Fireflies/Otter** — memory of meetings only, not the project; no commitments ledger or reminders.
+- **Coworked Harmony / Machinity / BotPM / Vertically** — closed cloud AI-PMs, neither open source nor local-first.
+- **Jira/Plane/OpenProject agents** — live inside their own tracker.
+- **OpenCode/Claude Code/Codex + PM skills** — a working DIY route, but only for technical people.
 
-**Оценка:**
-- актуальность/спрос — 9/10;
-- новизна категории «AI PM» — 4/10;
-- новизна ниши «open-source vendor-agnostic PM harness» — 7–8/10;
-- привлекательность как community/портфолио — 8/10;
-- привлекательность как бизнес без wedge — 4/10, с wedge — 6–7/10;
-- сложность реализации — 7/10.
+**Assessment:**
+- relevance/demand — 9/10;
+- novelty of the "AI PM" category — 4/10;
+- novelty of the "open-source vendor-agnostic PM harness" niche — 7–8/10;
+- attractiveness as a community/portfolio project — 8/10;
+- attractiveness as a business without a wedge — 4/10, with a wedge — 6–7/10;
+- implementation complexity — 7/10.
 
 ---
 
-## 7. Продукт: пользовательский опыт
+## 7. Product: user experience
 
-### 7.1. Как выглядит работа с ProjAgent
+### 7.1. What working with ProjAgent looks like
 
-- **Интерфейс:** локальное веб-приложение или desktop-приложение (не терминал). Слева — проекты и чаты, большая кнопка «Встреча» (записать/загрузить), лента артефактов, настройки. CLI/API/MCP — для интеграций и продвинутых пользователей.
-- **Чат с выбором проекта:** сессия привязана к проекту; переключение проектов, `@project`, «входящие» для неразобранных записей, глобальный чат по всем проектам («что просрочено по всем проектам?»).
-- **Захват встречи:** запись звука (микрофон/системный звук), загрузка аудио/видео, вставка транскрипта или заметок. Позже — импорт из Teams/Zoom/Meet и запись офлайн-встреч с телефона.
-- **Артефакты:** минутки, решения, обещания, Project Vector, one-pager перед встречей, утренний бриф, статус-репорт (для команды и руководства), письмо-резюме. Форматы: Markdown, docx, письмо, сообщение в мессенджер. Шаблоны — пользовательские.
-- **Напоминания:** desktop/Telegram/email/Slack; до срока, в день срока, при просрочке; утренний бриф; перед встречей с человеком — что он обещал и что ты обещал ему.
+- **Interface:** a local web app or desktop app (not a terminal). On the left — projects and chats, a big "Meeting" button (record/upload), a feed of artifacts, settings. CLI/API/MCP — for integrations and advanced users.
+- **Chat with project selection:** a session is bound to a project; switching projects, `@project`, an inbox for unprocessed recordings, a global chat across all projects ("what is overdue across all projects?").
+- **Meeting capture:** recording audio (microphone/system sound), uploading audio/video, pasting a transcript or notes. Later — import from Teams/Zoom/Meet and recording in-person meetings from a phone.
+- **Artifacts:** minutes, decisions, commitments, Project Vector, a pre-meeting one-pager, morning brief, status report (for the team and leadership), recap email. Formats: Markdown, docx, email, messenger message. Templates are user-defined.
+- **Reminders:** desktop/Telegram/email/Slack; before the due date, on the due date, when overdue; morning brief; before a meeting with a person — what they promised you and what you promised them.
 
-### 7.2. Ключевой цикл
+### 7.2. The core loop
 
 ```
-Захват → Структурирование → Память → Вопрос/поиск → Напоминание/подготовка → Артефакт
+Capture → Structure → Memory → Ask/retrieve → Reminder/prep → Artifact
 ```
 
-### 7.3. Компоненты и «железобетонность»
+### 7.3. Components and "ironclad" guarantees
 
-| Компонент | Что делает | Что значит «железобетонно» |
+| Component | What it does | What "ironclad" means |
 |---|---|---|
-| Захват и транскрибация | Запись/загрузка встречи (онлайн и офлайн), диаризация, таймкоды; импорт готовых транскриптов | Не теряет аудио, докачивается после сбоя, работает локально (faster-whisper/GigaAM) или через облако; consent на запись; RU/EN и другие языки |
-| Единая память | Принимает что угодно: транскрипты, заметки, письма, документы, таблицы; внутри — нормализованный журнал событий (встречи, люди, решения, обещания, риски, вопросы) | Каждый факт с источником (таймкод/файл/встреча) и уверенностью; пользователь не ведёт структуру; правки через чат; ничего не теряется |
-| Project Vector | Живая одностраничная картина проекта (см. 7.4) | Всегда под рукой и автоматически подставляется в контекст чата; обновляется после каждой встречи; честно показывает, что устарело |
-| Реестр обещаний | Каждое «я сделаю X к пятнице»: кто, что, кому, срок, источник, статус | Ничего не выдумано: если срок/ответственный не прозвучал — пометка «уточнить»; напоминания; черновики follow-up |
-| Минутки, подготовка, отчёты | Минутки по шаблону, one-pager перед встречей, утренний бриф, статус-репорт | 100% ссылок на источник; готовый файл в md/docx/письмо/мессенджер; время на минутки — минуты, не часы |
-| Чат и Q&A | Ответы по памяти проекта: «кто отвечает за X», «почему выбрали Y», «что сейчас важно» | Ответы с цитатами; если ответа нет — так и говорит, а не сочиняет |
-| Действия и доверие | Наружу — только после подтверждения: отправить, создать задачу, изменить план | Read-only по умолчанию, approval queue, audit log, приватные заметки отдельно |
+| Capture & transcription | Records/uploads a meeting (online and in-person), diarization, timestamps; imports ready transcripts | Never loses audio, resumes after failures, runs locally (faster-whisper/GigaAM) or via cloud; recording consent; RU/EN and other languages |
+| Unified memory | Accepts anything: transcripts, notes, emails, documents, spreadsheets; internally — a normalized event log (meetings, people, decisions, commitments, risks, questions) | Every fact has a source (timestamp/file/meeting) and confidence; the user does not maintain structure; corrections via chat; nothing is lost |
+| Project Vector | A living one-page picture of the project (see 7.4) | Always at hand and injected into chat context; updated after every meeting; honestly flags stale items |
+| Commitments ledger | Every "I will do X by Friday": who, what, to whom, due date, source, status | Nothing is invented: if the due date/owner was not stated — mark "to confirm"; reminders; follow-up drafts |
+| Minutes, prep, reports | Template-based minutes, pre-meeting one-pager, morning brief, status report | 100% source links; ready file in md/docx/email/messenger; minutes take minutes, not hours |
+| Chat & Q&A | Answers from project memory: "who owns X", "why did we choose Y", "what matters now" | Answers with citations; if there is no answer, it says so instead of making things up |
+| Actions & trust | External actions only after confirmation: send, create a task, change the plan | Read-only by default, approval queue, audit log, private notes kept separate |
 
-### 7.4. Project Vector (вектор проекта)
+### 7.4. Project Vector
 
-Живой документ, который формируется из встреч и источников и отвечает на вопрос «где мы и куда движемся»:
+A living document assembled from meetings and sources that answers "where are we and where are we heading":
 
-- цель проекта и критерии успеха;
-- текущая фаза и ближайшие вехи;
-- фокус: **Сейчас / Дальше / Можно позднее / Не сейчас**;
-- ключевые решения: что, кто, почему, когда, источник;
-- обещания и открытые действия;
-- люди и зоны ответственности;
-- риски, проблемы, зависимости, открытые вопросы;
-- что изменилось с прошлой встречи;
-- устаревшие или неподтверждённые пункты (требуют проверки).
+- project goal and success criteria;
+- current phase and upcoming milestones;
+- focus: **Now / Next / Later / Not now**;
+- key decisions: what, who, why, when, source;
+- commitments and open actions;
+- people and areas of responsibility;
+- risks, issues, dependencies, open questions;
+- what changed since the last meeting;
+- stale or unconfirmed items (need verification).
 
-Обновляется после ingestion, доступен по запросу и в начале сессии, версионируется (можно откатиться), каждый пункт имеет ссылку на источник.
+Updated after ingestion, available on demand and at session start, versioned (rollback supported), with every item linked to its source.
 
-### 7.5. Реестр обещаний (Commitments ledger)
+### 7.5. Commitments ledger
 
-- Поля: кто обещал, кому, что, срок, источник (таймкод/цитата), статус (открыто / выполнено / просрочено / отменено / перенесено), уверенность, дата фиксации.
-- Если срок или ответственный не прозвучали — `(уточнить)`, а не догадка.
-- Статус обновляется в чате («я сделал X», «перенесли на пятницу»).
-- Напоминания: за день, в день срока, при просрочке; утренний бриф; перед встречей — «твои обещания этому человеку» и «его обещания тебе».
+- Fields: who promised, to whom, what, due date, source (timestamp/quote), status (open / done / overdue / canceled / rescheduled), confidence, captured date.
+- If the due date or owner was not stated — `(to confirm)`, not a guess.
+- Status is updated in chat ("I did X", "moved to Friday").
+- Reminders: one day before, on the due date, when overdue; morning brief; before a meeting — "your promises to this person" and "their promises to you".
 
 ---
 
-## 8. «Железобетонные» скиллы и доверие
+## 8. "Ironclad" skills and trust
 
-**Пакет скилла:**
-- `SKILL.md` — назначение, когда применять, инструкции;
-- схема входа/выхода (JSON Schema / типы);
-- детерминированные скрипты для шагов, где не нужен LLM (парсинг, рендер docx, расписание);
-- `eval/` — набор тестов на эталонных данных;
-- версия, права, changelog.
+**Skill package:**
+- `SKILL.md` — purpose, when to use, instructions;
+- input/output schema (JSON Schema / types);
+- deterministic scripts for steps that do not need an LLM (parsing, docx rendering, scheduling);
+- `eval/` — a test suite on reference data;
+- version, permissions, changelog.
 
-**Принципы доверия:**
-- **Цитаты и источники.** Каждый факт → файл/встреча/таймкод/цитата. Нет источника — не утверждать, ставить `(уточнить)`.
-- **Разделение факта и вывода.** «Сказано на встрече» vs «выведено ассистентом» vs «подтверждено человеком».
-- **Human-in-the-loop.** Внешние действия — только после одобрения; read-only по умолчанию; approval queue; audit log.
-- **Приватность.** Локальная обработка, BYO-модель, consent на запись, отдельные приватные заметки (1:1), не попадающие в общую память.
-- **Оценка качества.** Открытый **PM-Bench**: набор эталонных транскриптов + разметка (решения, обещания, владельцы, сроки, риски, вопросы) + метрики: precision/recall по обещаниям, покрытие цитатами, время на редактирование минуток, точность ответов, число потерянных обещаний. Публикация результатов — часть репутации проекта.
+**Trust principles:**
+- **Citations and sources.** Every fact → file/meeting/timestamp/quote. No source — do not assert; mark `(to confirm)`.
+- **Separation of fact and inference.** "Said at the meeting" vs "inferred by the assistant" vs "confirmed by a human".
+- **Human-in-the-loop.** External actions only after approval; read-only by default; approval queue; audit log.
+- **Privacy.** Local processing, BYO model, recording consent, separate private notes (1:1) that do not enter shared memory.
+- **Quality evaluation.** Open **PM-Bench**: reference transcripts + labels (decisions, commitments, owners, due dates, risks, questions) + metrics: commitment precision/recall, citation coverage, minutes editing time, answer accuracy, number of lost commitments. Publishing results is part of the project's reputation.
 
 ---
 
 ## 9. MVP
 
-**Цель:** один замкнутый цикл, 6–8 недель для одного сильного разработчика.
+**Goal:** one closed loop, 6–8 weeks for one strong developer.
 
-**Сценарий:**
-> PM записал/загрузил планёрку → через пару минут получил минутки с решениями, обещаниями и таймкодами → Project Vector обновился → спросил в чате «кто отвечает за X», «что решили по Y», «что сейчас важно, а что можно позднее» → утром пришло напоминание «ты обещал Петрову сегодня» → перед следующей встречей — one-pager с повесткой и хвостами.
+**Scenario:**
+> A PM recorded/uploaded a weekly sync → a couple of minutes later got minutes with decisions, commitments, and timestamps → Project Vector updated → asked in chat "who owns X", "what did we decide about Y", "what matters now and what can wait?" → received a morning reminder "you promised Petrov today" → got a one-pager with the agenda and loose ends before the next meeting.
 
 **Must have:**
-- локальное веб-приложение (позже desktop-обёртка) + CLI;
-- хранилище: SQLite (FTS5 + вектор) + файлы + git-версионирование артефактов;
-- ASR-воркер: локально faster-whisper/GigaAM + диаризация; загрузка готового транскрипта; облачный ASR опционально;
-- ingestion: аудио, транскрипт, текст, заметки;
-- скиллы: minutes, commitments/action items, decision log, project-vector, pre-meeting brief, morning brief (+ status report как следующий);
-- чат по проекту с цитатами (Project Vector + поиск по памяти);
-- напоминания: локальный демон + Telegram-бот или desktop-уведомления;
-- шаблоны вывода, экспорт Markdown;
-- минимальные approval queue и audit log.
+- local web app (later desktop wrapper) + CLI;
+- storage: SQLite (FTS5 + vector) + files + git-versioned artifacts;
+- ASR worker: locally faster-whisper/GigaAM + diarization; ready transcript upload; optional cloud ASR;
+- ingestion: audio, transcript, text, notes;
+- skills: minutes, commitments/action items, decision log, project-vector, pre-meeting brief, morning brief (+ status report next);
+- project-scoped chat with citations (Project Vector + memory search);
+- reminders: local daemon + Telegram bot or desktop notifications;
+- output templates, Markdown export;
+- minimal approval queue and audit log.
 
 **Not now:**
-- собственный трекер, доски, Гантт;
-- бот, входящий в созвоны;
-- мобильное приложение;
-- многопользовательская коллаборация;
-- 10 коннекторов;
-- все методологии;
-- автономная отправка писем;
-- биллинг, облако, аккаунты.
+- own tracker, boards, Gantt;
+- a bot joining calls;
+- mobile app;
+- multi-user collaboration;
+- 10 connectors;
+- all methodologies;
+- autonomous email sending;
+- billing, cloud, accounts.
 
-**Технические заметки:**
-- Стек MVP (предварительно): Python (FastAPI) + SQLite + локальный web UI + ASR-воркер; LLM через OpenAI-совместимый API / Ollama / GigaChat / YandexGPT. Позже — desktop (Tauri) для захвата системного звука. Альтернатива — TS-ядро + Python ASR sidecar (обсудить).
-- Локальная транскрибация проверена на потребительском железе: RTX 4060 Laptop 8GB — GigaAM-v4 / faster-whisper large-v3-turbo + диаризация (Nemotron / pyannote) в Docker реально; ориентир 1 час видео ≈ 3–8 минут.
-- Наружу — MCP-сервер (память проекта доступна другим агентам); формат скиллов совместим по духу с Agent Skills.
-- Коннекторы (позже): календарь Outlook/Google, импорт транскриптов Teams/Zoom/Meet, email, Telegram/Slack, трекеры (Jira/Kaiten/Яндекс Трекер/Plane/OpenProject) через MCP/API — опционально.
+**Technical notes:**
+- MVP stack (preliminary; final — in `docs/STACK.md`): TypeScript + Bun core, React + Vite web UI, Python ASR worker, SQLite; LLM via OpenAI-compatible API / Ollama / DeepSeek / OpenAI.
+- Local transcription verified on consumer hardware: RTX 4060 Laptop 8GB — GigaAM-v4 / faster-whisper large-v3-turbo + diarization (Nemotron / pyannote) in Docker is feasible; benchmark: 1 hour of video ≈ 3–8 minutes.
+- Externally — an MCP server (project memory available to other agents); skill format conceptually compatible with Agent Skills.
+- Connectors (later): Outlook/Google calendar, import of Teams/Zoom/Meet transcripts, email, Telegram/Slack, trackers (Jira/Kaiten/Yandex Tracker/Plane/OpenProject) via MCP/API — optional.
 
 ---
 
-## 10. Архитектура (концептуально)
+## 10. Architecture (conceptual)
 
 ```
-UI (web/desktop) / CLI / Telegram / MCP-клиенты
+UI (web/desktop) / CLI / Telegram / MCP clients
                     │
              Daemon / API
  ┌───────────┬──────┴──────┬──────────────┬─────────────┐
@@ -278,97 +278,103 @@ UI (web/desktop) / CLI / Telegram / MCP-клиенты
  └───────────┴──────┬──────┴──────────────┴─────────────┘
                     │
           Project workspace / memory
-  raw/      — аудио, транскрипты, документы, письма
-  events/   — append-only: решения, обещания, риски, обновления
+  raw/      — audio, transcripts, documents, emails
+  events/   — append-only: decisions, commitments, risks, updates
   views/    — project-vector.md, actions.md, statuses/
-  index     — SQLite FTS5 + векторный индекс
-  artifacts — md/docx/email + git-история
+  index     — SQLite FTS5 + vector index
+  artifacts — md/docx/email + git history
 ```
 
-- **Provider abstraction:** локальные/облачные модели, единый интерфейс.
-- **Ingest pipeline:** аудио → ASR → диаризация → сегменты → извлечение по схеме → валидация и цитаты → события → обновление views.
-- **Retrieval:** Project Vector + полнотекстовый/векторный поиск + фильтры по событиям; ответы с цитатами.
-- **Триггеры:** после встречи, cron (утренний бриф, недельный статус, проверка просрочек), перед встречей (календарь), вручную.
-- **Права:** скоуп на проект, read-only по умолчанию, подтверждение действий, audit log, изоляция приватных заметок.
-- **Данные у пользователя:** файлы + git; экспорт/импорт; без обязательного облака.
+- **Provider abstraction:** local/cloud models behind a single interface.
+- **Ingest pipeline:** audio → ASR → diarization → segments → schema-based extraction → validation and citations → events → views update.
+- **Retrieval:** Project Vector + full-text/vector search + event filters; answers cite sources.
+- **Triggers:** after a meeting, cron (morning brief, weekly status, overdue check), before a meeting (calendar), manual.
+- **Permissions:** project scope, read-only by default, action approval, audit log, isolated private notes.
+- **User-owned data:** files + git; export/import; no mandatory cloud.
 
 ---
 
 ## 11. Roadmap
 
-- **Phase 0 (сейчас):** концепт, README/CONCEPT/AGENT, выбор названия, интервью с PM, черновик спецификации, seed PM-Bench.
-- **Phase 1 (MVP, 6–8 недель):** локальный цикл capture → minutes → memory → vector → Q&A → nudge; локальный web UI; локальная транскрибация; тесты/eval на демо-данных; демо-видео.
-- **Phase 2:** коннекторы (календарь, транскрипты, email, Telegram), status report + docx, шаблоны, экспорт; desktop-приложение для системного звука; MCP-сервер; шаринг артефактов команде.
-- **Phase 3:** SDK скиллов и community skills, публичный PM-Bench, интеграции с Kaiten/Яндекс Трекер/Битрикс24/Jira/Plane/OpenProject, глобальный чат по портфелю, локализация.
+- **Phase 0 (now):** concept, README/CONCEPT/AGENT/STACK/BACKLOG, naming, PM interviews, draft specs, PM-Bench seed.
+- **Phase 1 (MVP, 6–8 weeks):** local loop capture → minutes → memory → vector → Q&A → nudge; local web UI; local transcription; tests/evals on demo data; demo video.
+- **Phase 2:** connectors (calendar, transcripts, email, Telegram), status report + docx, templates, export; desktop app for system audio; MCP server; sharing artifacts with the team.
+- **Phase 3:** skill SDK and community skills, public PM-Bench, integrations with Kaiten/Yandex Tracker/Bitrix24/Jira/Plane/OpenProject, global portfolio chat, localization.
 
-**Принцип:** сначала глубина одного цикла, потом ширина.
-
----
-
-## 12. Open-source стратегия и узнаваемость
-
-Цель — чтобы об авторе узнали как о профессионале. Поэтому:
-- **English-first:** README, документация, демо, блог; русский — второй язык. Целевая география — весь мир (ЕС/США в первую очередь).
-- **Лицензия:** MIT или Apache-2.0 (максимальное доверие и принятие в корпорациях). AGPL — только если нужно защититься от облачных клонов; решить осознанно.
-- **Build in public:** короткие апдейты, демо 2–3 минуты, статьи «почему PM-агенты врут и как мы это чиним: источник, уверенность, подтверждение», результаты PM-Bench, заметки об архитектуре.
-- **Каналы запуска:** Hacker News, Product Hunt, LinkedIn, PMI-сообщества и главы, r/projectmanagement, Habr, YouTube, профильные конференции и митапы.
-- **Репозиторий:** чистый README, CONTRIBUTING, good first issues, шаблоны скиллов, демо-проект, Docker Compose, changelog.
-- **Метрики успеха:** звёзды, внешние контрибьюторы, использование скиллов, доля принятых драфтов, сэкономленное время PM, упоминания и доклады. Не деньги.
-- **Устойчивость:** маленькое ядро, скиллы — сообщество; без обещаний enterprise SLA.
+**Principle:** depth of one loop first, breadth later.
 
 ---
 
-## 13. Риски и открытые вопросы
+## 12. Open-source strategy and recognition
 
-| Риск | Что делаем |
+The goal is to be known as a professional. Therefore:
+- **English-first:** README, documentation, demos, blog; Russian as a second language. Target geography — worldwide (EU/US first).
+- **License:** **Apache-2.0** (chosen on 2026-12-18): patent grant, explicit contribution terms, trust and enterprise adoption.
+- **Build in public:** short updates, a 2–3 minute demo, posts such as "why PM agents lie and how we fix it: sources, confidence, confirmation", PM-Bench results, architecture notes.
+- **Launch channels:** Hacker News, Product Hunt, LinkedIn, PMI communities and chapters, r/projectmanagement, Habr, YouTube, relevant conferences and meetups.
+- **Repository:** clean README, CONTRIBUTING, good first issues, skill templates, demo project, Docker Compose, changelog.
+- **Success metrics:** stars, external contributors, skill usage, share of accepted drafts, PM time saved, mentions and talks. Not money.
+- **Sustainability:** a small core, community-driven skills; no enterprise SLA promises.
+
+---
+
+## 13. Risks and open questions
+
+| Risk | Mitigation |
 |---|---|
-| Галлюцинации, потеря доверия | Цитаты, `(уточнить)`, подтверждения, evals, PM-Bench |
-| Безопасность, приватность, consent на запись | Local-first, BYO-модель, consent, изоляция приватных заметок, audit log |
-| Конкуренция с бесплатными фичами платформ | Фокус на кросс-инструментальной памяти и открытости; не воевать за «ещё один нотегейкер» |
-| Тяжёлые коннекторы и поддержка | Начать с 2–3, опциональные MCP-коннекторы |
-| Дистрибуция среди PM (они не на GitHub) | Простой UX, демо, шаблоны, русскоязычные и международные каналы |
-| Расползание скоупа | Контракт MVP и non-goals, «сначала глубина, потом ширина» |
-| Выгорание соло-мейнтейнера | Маленький scope, build in public, помощь контрибьюторов |
-| Качество локальной транскрибации/диаризации | Комбинация движков, ручные правки, импорт готовых транскриптов |
-| Gartner: 40% agentic AI проектов закрываются | Фокус на измеримой пользе, надёжности, человеке в контуре |
+| Hallucinations, loss of trust | Citations, `(to confirm)`, approvals, evals, PM-Bench |
+| Security, privacy, recording consent | Local-first, BYO model, consent, isolated private notes, audit log |
+| Competition from free platform features | Focus on cross-tool memory and openness; do not fight for "yet another note-taker" |
+| Heavy connectors and maintenance | Start with 2–3; optional MCP connectors |
+| Distribution to PMs (they are not on GitHub) | Simple UX, demos, templates, Russian and international channels |
+| Scope creep | MVP contract and non-goals; "depth first, breadth later" |
+| Solo maintainer burnout | Small scope, build in public, contributor help |
+| Local transcription/diarization quality | Combine engines, manual corrections, import of ready transcripts |
+| Gartner: 40% of agentic AI projects get canceled | Focus on measurable value, reliability, human-in-the-loop |
 
-**Открытые вопросы:**
-1. UI v1: локальное веб-приложение или сразу desktop?
-2. Транскрибация в MVP: local-first или облако по умолчанию?
-3. Стек MVP: Python или TS-ядро + Python ASR sidecar?
-4. Название ProjAgent — выбрано (2026-12-18). Занять домен у регистратора (`projagent.dev/.ai/.pm/.io/.app/.org` свободны, `.com` занят), GitHub-организацию; npm/PyPI свободны.
-5. Реальные или вымышленные транскрипты для PM-Bench?
-6. Язык документации: English-first + русский параллельно?
-7. Лицензия: MIT/Apache-2.0 или AGPL?
-8. Нужны ли аккаунты/облако когда-либо (план: локально, без аккаунтов)?
+**Resolved decisions:**
+- name: **ProjAgent**;
+- license: **Apache-2.0**;
+- stack: TypeScript + Bun core, React + Vite UI, Python ASR worker, SQLite, Tauri 2 desktop later — see `docs/STACK.md`;
+- Macs: Apple Silicon only (no Intel);
+- Docker: dev/CI/self-host only; the target user package is a portable Tauri app (per-user install/zip, no admin rights);
+- first reminder channel: Telegram bot;
+- publication: private until the first working vertical slice (alpha with demo), not until the full MVP.
 
----
-
-## 14. Глоссарий
-
-- **Harness** — обвязка вокруг LLM: скиллы, память, инструменты, права, триггеры, интерфейс.
-- **Skill (скилл)** — версионируемый пакет умений с контрактом, тестами и eval.
-- **Project Vector** — живая одностраничная картина проекта (вектор, фокус, решения, люди, риски).
-- **Commitment** — обещание с владельцем, сроком, источником и статусом.
-- **Event** — атомарная запись в журнале памяти (решение, обещание, риск, обновление).
-- **View** — производное представление из событий (вектор, список действий, отчёт).
-- **Raw source** — исходник: аудио, транскрипт, документ, письмо.
-- **Approval queue** — очередь действий, ожидающих подтверждения человека.
-- **PM-Bench** — открытый набор эталонных данных и метрик качества PM-агента.
-- **Inbox** — неразобранные записи/транскрипты, ещё не привязанные к проекту.
-- **Project-scoped chat** — чат, привязанный к выбранному проекту.
+**Open questions:**
+1. Transcription in MVP: local-first or cloud by default?
+2. PM-Bench: synthetic or anonymized real transcripts?
+3. Portable ASR sidecar for macOS/Windows: self-contained Python vs ONNX/sherpa-onnx/whisper.cpp?
+4. Optional always-on mode (remote server) for 24/7 reminders — in v1 or later?
+5. Real-world PM interviews (15–20) and a concierge test.
 
 ---
 
-## 15. Источники и ориентиры
+## 14. Glossary
 
-- Plane: сравнение платформ с нативными AI-агентами (ноябрь 2026) — https://plane.so/blog/6-project-management-platforms-with-native-ai-agents-in-2026
-- Coworked Harmony: раунд $1.8M и описание AI-PM для enterprise PMO (май 2026) — https://coworked.ai/blog/coworked-raises-18m-to-bring-agentic-ai-to-enterprise-project-management
-- Numal: 17 бесплатных PM-скиллов (MIT) — https://numal.ai/skills/project-manager-skills и https://github.com/numal-ai/project-manager-skills
-- OpenProject: AI и MCP-сервер — https://openproject.org/ai
-- Microsoft Planner Agent в Copilot — https://support.microsoft.com/en-us/planner/what-can-you-do-with-planner-agent-in-copilot
-- PMI: AI и принятие решений (62% / 96%) — https://pmi.org/blog/ai-decision-making-human-judgment
-- PMI: дефицит ~25 млн менеджеров проектов к 2030 — https://www.pmi.org/learning/careers/talent-gap-2021
-- Gartner: 40%+ agentic AI проектов будут закрыты к концу 2027 — https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027
+- **Harness** — the runtime around the LLM: skills, memory, tools, permissions, triggers, interface.
+- **Skill** — a versioned capability package with a contract, tests, and evals.
+- **Project Vector** — a living one-page picture of the project (vector, focus, decisions, people, risks).
+- **Commitment** — a promise with an owner, due date, source, and status.
+- **Event** — an atomic record in the memory log (decision, commitment, risk, update).
+- **View** — a derived representation built from events (vector, action list, report).
+- **Raw source** — original input: audio, transcript, document, email.
+- **Approval queue** — a queue of actions awaiting human confirmation.
+- **PM-Bench** — an open dataset and metrics suite for PM agent quality.
+- **Inbox** — unprocessed recordings/transcripts not yet linked to a project.
+- **Project-scoped chat** — a chat bound to the selected project.
+
+---
+
+## 15. Sources and references
+
+- Plane: comparison of platforms with native AI agents (November 2026) — https://plane.so/blog/6-project-management-platforms-with-native-ai-agents-in-2026
+- Coworked Harmony: $1.8M round and AI-PM for enterprise PMO (May 2026) — https://coworked.ai/blog/coworked-raises-18m-to-bring-agentic-ai-to-enterprise-project-management
+- Numal: 17 free PM skills (MIT) — https://numal.ai/skills/project-manager-skills and https://github.com/numal-ai/project-manager-skills
+- OpenProject: AI and MCP server — https://openproject.org/ai
+- Microsoft Planner Agent in Copilot — https://support.microsoft.com/en-us/planner/what-can-you-do-with-planner-agent-in-copilot
+- PMI: AI and decision-making (62% / 96%) — https://pmi.org/blog/ai-decision-making-human-judgment
+- PMI: talent gap of ~25M project managers by 2030 — https://www.pmi.org/learning/careers/talent-gap-2021
+- Gartner: 40%+ of agentic AI projects will be canceled by the end of 2027 — https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027
 - GitHub: Plane (~64k★) — https://github.com/makeplane/plane, Huly (~28k★) — https://github.com/hcengineering/platform
-- MeetingAgent (open source, локальная память проекта) — https://github.com/Anatoliy-Sysoev/MeetingAgent
+- MeetingAgent (open source, local project memory) — https://github.com/Anatoliy-Sysoev/MeetingAgent

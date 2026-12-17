@@ -45,8 +45,10 @@ Upload or record a weekly sync → get minutes with decisions, commitments and t
 
 ## Docs
 
-- [`CONCEPT.MD`](./CONCEPT.MD) — full concept: market, product, architecture, MVP, roadmap (Russian).
-- [`AGENT.MD`](./AGENT.MD) — working notes and invariants for AI agents and maintainers (Russian).
+- [`CONCEPT.MD`](./CONCEPT.MD) — full concept: market, product, architecture, MVP, roadmap.
+- [`AGENT.MD`](./AGENT.MD) — working notes and invariants for AI agents and maintainers.
+- [`docs/STACK.md`](./docs/STACK.md) — technical stack and architecture decisions (ADR-0001).
+- [`docs/BACKLOG.md`](./docs/BACKLOG.md) — task backlog and launch checklist.
 
 ## Roadmap (high level)
 
@@ -57,7 +59,7 @@ Upload or record a weekly sync → get minutes with decisions, commitments and t
 
 ## License
 
-TBD — intended to be released under a permissive open-source license (MIT or Apache-2.0).
+Licensed under the [Apache License, Version 2.0](./LICENSE). See [`NOTICE`](./NOTICE) for copyright information.
 
 ## Author
 
