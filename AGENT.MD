@@ -50,6 +50,7 @@
 | 2026-12-18 | Repository publication: private until the first working vertical slice (alpha with demo), not until the full MVP; task in `docs/BACKLOG.md` | accepted |
 | 2026-12-18 | Macs: Apple Silicon (M-series) only; no Intel support | accepted |
 | 2026-12-18 | License — Apache-2.0 (`LICENSE`, `NOTICE`) | accepted |
+| 2026-12-18 | CONCEPT.MD expanded into a full product/system concept (v0.2) with a four-question overview (what / why / how to use / how it works); code will be aligned with the concept iteratively | accepted |
 | — | Transcription in MVP: local-first or cloud by default | open |
 
 ---

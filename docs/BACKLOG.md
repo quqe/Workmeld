@@ -48,3 +48,4 @@
 - [x] 2026-12-18 — Name ProjAgent, document structure, git repository `quqe/projagent` (private), description and topics.
 - [x] 2026-12-18 — Stack fixed in `docs/STACK.md`; Macs — Apple Silicon only; Docker — dev/CI/self-host; target package — Tauri; Telegram — first reminder channel.
 - [x] 2026-12-18 — Apache-2.0 license (`LICENSE`, `NOTICE`); all repository docs and commits switched to English.
+- [x] 2026-12-18 — CONCEPT.MD expanded into a full product/system concept (v0.2) with the four-question overview; awaiting author review.
