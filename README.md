@@ -57,6 +57,42 @@ Upload or record a weekly sync → get minutes with decisions, commitments and t
 - **v0.2** — calendar, email and transcript connectors; status report templates; export (md / docx / email)
 - **v0.3** — open PM-Bench evaluation suite, skill SDK, MCP server, community skills
 
+## Development
+
+Prerequisites: [Bun](https://bun.sh) 1.x, Python 3.12 + [uv](https://docs.astral.sh/uv/) (for the ASR worker), Docker (optional).
+
+```bash
+bun install
+bun run dev:server     # API on http://localhost:8787
+bun run dev:web        # UI on http://localhost:5173
+bun run typecheck
+bun test apps/server
+bun run build:web
+```
+
+ASR worker:
+
+```bash
+cd workers/asr
+uv sync --group dev
+uv run pytest
+uv run uvicorn app.main:app --reload --port 8000
+```
+
+Docker (dev / self-host):
+
+```bash
+docker compose up --build
+```
+
+Repository layout:
+
+- `apps/server` — Bun + Hono daemon: API, chat, skills, scheduler, Telegram, MCP
+- `apps/web` — React + Vite UI
+- `workers/asr` — Python ASR worker (FastAPI; faster-whisper/GigaAM + diarization)
+- `apps/desktop` (planned) — Tauri 2 wrapper, see [`docs/STACK.md`](./docs/STACK.md)
+- `docs` — concept, stack ADR, backlog, specifications
+
 ## License
 
 Licensed under the [Apache License, Version 2.0](./LICENSE). See [`NOTICE`](./NOTICE) for copyright information.

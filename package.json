@@ -1,0 +1,21 @@
+{
+  "name": "projagent",
+  "private": true,
+  "version": "0.0.1",
+  "description": "The open-source project management agent",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:server": "bun run --filter @projagent/server dev",
+    "dev:web": "bun run --filter @projagent/web dev",
+    "typecheck": "bun run --filter @projagent/server typecheck && bun run --filter @projagent/web typecheck",
+    "test": "bun test apps/server",
+    "build:web": "bun run --filter @projagent/web build"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

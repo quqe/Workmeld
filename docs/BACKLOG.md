@@ -17,7 +17,7 @@
     - [ ] Reserve the name: domain (`projagent.dev/.ai/.pm/.io/.app/.org`), npm/PyPI, social handles
     - [ ] Verify repository description and topics
     - [ ] Announcement plan (HN, Product Hunt, LinkedIn, PMI communities, Habr)
-- [ ] Monorepo scaffold: `apps/server` (health check, provider config), `apps/web` (chat stub), `workers/asr` (audio → transcript), `docker-compose.yml`, CI.
+- [x] Monorepo scaffold: `apps/server` (health check, provider config), `apps/web` (chat stub), `workers/asr` (audio → transcript stub), `docker-compose.yml`, CI.
 - [ ] Storage specification: `raw/`, `events/`, `views/`, event schema, indexes.
 - [ ] Skill specification (`SKILL.md` + schema + scripts + `evals/`) and the MVP skill list.
 - [ ] MVP vertical slice: meeting upload → minutes + commitments + Project Vector → chat with citations → Telegram reminder.

@@ -1,0 +1,17 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+    volumes:
+      - ./data:/data
+
+  asr:
+    build:
+      context: ./workers/asr
+    ports:
+      - "8000:8000"
