@@ -106,7 +106,7 @@ demonstrated personal value.
 - [x] Give first useful help earlier in the loop: after a fresh task is
       understood, propose concrete help before completing every capability and
       environment check; connect only the checks that task needs.
-- [ ] Add cross-cutting IDs linking `function → task → workflow → resource/blocker
+- [x] Add cross-cutting IDs linking `function → task → workflow → resource/blocker
       → change` in the nest templates.
 - [ ] Verify staged memory-provider comparison: validate Markdown + CLI fallback
       on a real task first; run full provider comparison only after demonstrated
