@@ -68,6 +68,10 @@ the Author in plain language.
   experiment) instead of retrying blindly.
 - Do not touch the Author's data or documents without consent; never expose
   secrets in chat, logs or commits.
+- Maintain the local Author quote book `AUTHOR_QUOTES.md` (gitignored, never
+  committed): verbatim quotes from the Author for important product decisions,
+  with the essence and a link to where the decision is recorded. Update it during
+  the conversation.
 
 ## 3. Sessions
 

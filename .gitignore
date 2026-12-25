@@ -2,6 +2,9 @@
 .graymatter/
 .tools/
 
+# Local author quote book (private, never commit)
+AUTHOR_QUOTES.md
+
 # Environment / secrets
 .env
 .env.*
