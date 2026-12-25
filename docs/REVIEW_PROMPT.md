@@ -41,6 +41,31 @@ do not commit or push, do not change state. Return findings, not fixes.
 6. Distinguish deliberate alpha placeholders from real conflicts; do not report
    cosmetic wording issues unless they change meaning.
 
+## Logical connections and mental dry run
+
+Check whether the pieces form a working whole, not just whether each file is
+internally valid:
+
+- trace the main chains: goals → backlog → questions/checks → nested files →
+  workflows → help → recheck; interview → work understanding → sources/tools →
+  integrations/skills; blocker → follow-up → resolution;
+- look for missing links, dead ends, circular dependencies, ambiguous ownership,
+  conflicting priorities and places where one rule silently overrides another;
+- mentally run the agent in concrete situations: empty nest at launch, first
+  employee reply, rich nest, missing access, contradictory answers, empty
+  backlog, employee asks for an action, a skill/resource is missing. Where would
+  the instructions be ambiguous, unfollowable or easy to drift from the concept?
+- check whether the stated method actually produces the promised behavior, and
+  whether simpler or clearer alternatives exist.
+
+## Independent view and development suggestions
+
+You are a thoughtful product reviewer and partner, not only a defect checker.
+Share an independent view of what could be stronger, clearer, more useful or
+better sequenced. Point out where "I would do it differently" and why; propose
+directions, not edits. Flag over-complexity and excess documentation as well as
+gaps. Keep these as advice — clearly separate from contradictions and blockers.
+
 Every finding must be verifiable: cite the exact file and section/line and the
 contradicting file/section. Do not speculate. If something looks fine, do not
 invent findings; report a clean verdict when there are no substantive issues.
@@ -49,10 +74,13 @@ invent findings; report a clean verdict when there are no substantive issues.
 
 - **Итог:** one short paragraph — can the documents be used as alpha, and the
   main risks.
-- **Находки:** list; each item:
+- **Находки (противоречия и риски):** list; each item:
   - ID (`R1`, `R2`, ...) and severity: `blocker`, `major`, `minor`, `note`;
   - where: file + section/line;
   - what is wrong and why (with reference to `CONCEPT.MD`/`AGENT.MD`/other file);
   - suggested direction of fix (no implementation).
+- **Замечания по развитию (не блокеры):** independent observations and ideas on
+  logic, clarity, sequencing, simplicity and product strength; what you would do
+  differently and why.
 - **Открытые вопросы Автору:** only product-logic questions, if any.
 - **Скоуп:** commit hash reviewed.
