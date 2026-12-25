@@ -478,7 +478,7 @@ def run_persona_dialogue(s: dict, args, tmp_base: Path, stamp: str, sandbox: Pat
     setup_host_auth_if_needed(main_ctx, sandbox)
     setup_host_auth_if_needed(persona_ctx, persona_sandbox)
 
-    max_turns = int(s.get("max_turns", 6))
+    max_turns = int(args.max_turns or s.get("max_turns", 6))
     employee_msg = s.get("initial_message", "Привет!")
     main_session: str | None = None
     persona_session: str | None = None
@@ -540,6 +540,7 @@ def main() -> int:
     parser.add_argument("--model", default=os.environ.get("EVAL_MODEL", "ollama-cloud/kimi-k3.1-pro#low"))
     parser.add_argument("--persona-model", default=os.environ.get("EVAL_PERSONA_MODEL", "deepseek/deepseek-flash"))
     parser.add_argument("--timeout", type=int, default=180, help="Timeout per message, seconds")
+    parser.add_argument("--max-turns", type=int, default=None, help="Override max_turns for persona scenarios")
     parser.add_argument("--keep", action="store_true", help="Keep sandbox directories")
     parser.add_argument(
         "--unsafe-host", action="store_true",
