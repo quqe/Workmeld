@@ -17,18 +17,31 @@ CLI, Docker and local fixtures.
 
 ## Layers
 
-### Level 0 — folder sandbox (implemented)
+### Level 0 — sandboxed folder (implemented)
 
 - A temporary directory gets a copy of `agent-pack/` (with `AGENTS.md` at its
   root), optional pre-existing `nest/` fixtures, and fixture files that stand in
   for sources (`fake-mail/`, `fake-chat/`, `catalog/`, etc.).
-- The runner starts OpenCode non-interactively
-  (`opencode run --standalone --model ... --format json --archived --auto`) in
-  that directory, sends scripted employee messages one by one via one session,
-  and saves the transcript and final `nest/` files.
+- **Safe default:** each OpenCode turn runs in a disposable Docker container:
+  only the sandbox is mounted rw (`/workspace`), config is a minimal sanitized
+  copy (providers only; MCP/instructions/plugins/permissions stripped), auth is a
+  separate eval credential file, no host environment is passed, container runs
+  non-root with `--read-only`, `--cap-drop ALL`, `no-new-privileges`, memory/CPU/
+  pid limits, default bridge network. `--auto` is allowed only inside this
+  container.
+- If Docker is unavailable or the image is missing, the runner **fails closed**.
+- **Host mode** is explicit `--unsafe-host`: sanitized config, env whitelist,
+  isolated temp home/data, no `--auto`; only for trusted fixtures on an isolated
+  dev machine. It is risk reduction, not a security sandbox.
+- The runner starts OpenCode non-interactively (`opencode run --standalone
+  --model ... --format json --archived`), sends scripted employee messages one by
+  one via one session, saves transcript and final `nest/` files.
 - Deterministic checks verify files/transcript; reports are written locally.
 - Good for: launch loop, interview, nest files, goals, memory updates,
   `(to confirm)`, blockers, permissions, refusal/read-draft behavior.
+- Requirements: Docker with image `node:26-bookworm-slim` locally (or set
+  `EVAL_DOCKER_IMAGE`), `opencode` on PATH, and eval credentials via
+  `EVAL_AUTH_FILE` (preferred; eval-only key) or local `opencode auth export`.
 
 ### Level 1 — local mock/MCP services (planned)
 
@@ -88,6 +101,8 @@ python3 evals/run_eval.py --scenario P1 --timeout 120
 ```bash
 python3 evals/run_eval.py --model deepseek/deepseek-flash
 python3 evals/run_eval.py --scenario E1 --scenario E9
+# Host mode only for trusted fixtures on isolated dev machine:
+python3 evals/run_eval.py --unsafe-host --scenario E1
 ```
 
 Scenarios live in `evals/scenarios/<id>/`:
@@ -104,7 +119,10 @@ Reports are saved locally in `evals/reports/<timestamp>/` (gitignored):
 ## Safety and budget
 
 - Always use temporary sandbox directories; never real employee data or secrets.
-- `--auto` is used only inside disposable sandboxes.
+- Docker is the safe default; `--auto` is used only inside the disposable
+  container. Host mode requires `--unsafe-host` and trusted fixtures only.
+- Provider credentials: prefer `EVAL_AUTH_FILE` with eval-only keys. The container
+  can still read credentials needed for model calls; never put production keys.
 - `--standalone` and `--archived` keep runs out of normal interactive sessions.
 - Cap messages, timeouts, model and number of runs; record cost from JSON events.
 - Do not treat a single run as proof: prompts are non-deterministic.

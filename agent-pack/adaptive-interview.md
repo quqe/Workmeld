@@ -109,14 +109,15 @@ work better through free-form stories.
 6. Ask a follow-up only when the answer matters for understanding or performing
    the work.
 7. Record answers as the conversation goes; do not wait until the end.
-8. Propose concrete help only after the discovery gate: profile basics and
-   people/style/boundaries, a fresh task with wrapper, and tools/sources with
-   access/capability verified for that task are recorded (`T1–T5` done). Do not
-   skip unfinished earlier tasks; broad checks and other tasks may follow later.
-   This gate applies to initiated help; the direct simple text-only request
-   exception is in `operating-loop.md` step 6.
+8. Propose concrete help only after the discovery gate defined in
+   `operating-loop.md` §Discovery gate T1–T5 passes (`T1–T5` done or N/A with
+   reason/evidence). Do not skip unfinished earlier tasks; broad checks and other
+   tasks may follow later. The direct simple text-only request exception is in
+   `operating-loop.md` step 6.
 9. Stop asking when the first-conversation minimum is captured or the employee
-   signals enough. The rest is learned later through real work and the loop.
+   signals enough. This pauses the interview, not marks the gate `done` and not
+   cancels it; resume the gate later per `operating-loop.md` §Discovery gate
+   T1–T5.
 
 ## 5. Evidence and uncertainty
 

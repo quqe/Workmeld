@@ -42,6 +42,40 @@ workflows. The simplest loop remains the engine for all of it.
 7. **REPEAT** — return to step 1 on the next interaction. There is no final
    "done" state: the nest is continuously revisited and corrected.
 
+## Discovery gate T1–T5 (canonical definition)
+
+This section is the single owner of the discovery gate. Other documents
+reference it and do not restate the criteria.
+
+`T6` (first useful help / standing workflow) may be taken or marked `done` only
+when each of `T1–T5` is `done` or explicitly `N/A` with a reason and evidence in
+the `Source` column:
+
+- **T1 — profile complete:** name, stated role, working context, people
+  (manager/team/collaborators) and boundaries (what the agent may do alone, what
+  requires confirmation, authorized data/sources) are recorded with source/status
+  in `nest/profile.md`. Missing people is not silently skipped: fill it or mark
+  `N/A` with a reason.
+- **T2 — environment and memory:** after the employee warning, environment and
+  capabilities are checked with evidence; the memory approach is recorded
+  (existing provider with consent or Markdown fallback) in `nest/environment.md`.
+- **T3 — fresh task:** at least one recent task story with wrapper (how it
+  appeared, trigger/deadline, inputs/sources, steps, people, result, routine/pain,
+  where help is useful) is recorded in `nest/work.md`. If the employee cannot
+  provide a fresh task, record that reason and what was captured instead.
+- **T4 — support style:** chosen or suggested support style, calibrated by
+  experience level and the employee's own desire, is recorded in
+  `nest/profile.md` (or `N/A` with reason).
+- **T5 — tools and sources:** tools and information sources needed for the fresh
+  task / first help target are recorded in `nest/environment.md`; authorized
+  access/capability for that target is verified with evidence, or a blocker is
+  recorded. Mark `done` only when the result is recorded.
+
+**Pause rule:** stop asking (first-conversation minimum or employee signals
+enough) pauses the interview; it does not mark the gate `done` and does not cancel
+it. After a pause, resume the gate from a fresh task or an employee request.
+While any of `T1–T5` is pending or in-progress, `T6` stays pending/blocked.
+
 ## Launch specifics
 
 At launch, if `nest/agent-backlog.md` is missing, create it from

@@ -10,10 +10,10 @@
 | ID | Goal | Task | Target file / section | Why needed | Question or action | Status | Source |
 |---|---|---|---|---|---|---|---|
 | `T0` | `setup` | Create nest skeleton | `nest/` | Establish the workspace before filling | Copy the rest of `templates/nest/` files and folders into `nest/`, including `file-permissions.md` | `pending` | `loop bootstrap` |
-| `T1` | `G1` | Fill basic profile | `profile.md` | Know who the employee is | Introductions: name, role, context | `pending` | `goal G1` |
+| `T1` | `G1` | Fill basic profile | `profile.md` | Know who the employee is and boundaries | Name, role, context, people (manager/team), boundaries (agent may do / needs confirmation / authorized data); N/A only with reason in Source | `pending` | `goal G1` |
 | `T2` | `G3` | Announce and analyze environment, choose memory | `environment.md` | Know where/how the agent works and where memory lives | Tell the employee first; check for a memory provider; if found, ask briefly whether to use it; otherwise Markdown + search | `pending` | `goal G3` |
 | `T3` | `G2` | Collect a fresh task story | `work.md` | Understand real work concretely | Ask for a recent task and build its wrapper | `pending` | `goal G2` |
-| `T4` | `G1` | Choose or confirm support style | `profile.md` | Calibrate interaction | Ask preference / suggest based on experience | `pending` | `goal G1` |
+| `T4` | `G1` | Choose or confirm support style | `profile.md` | Calibrate interaction | Style calibrated by experience + employee desire; record or N/A with reason | `pending` | `goal G1` |
 | `T5` | `G3` | Identify tools and sources for the work | `environment.md` | Help must rely on real tools, not guesses | Ask which tools/sources are used and for what; verify authorized access/capability needed for the fresh task; mark done only when recorded with evidence | `pending` | `goal G3` |
 | `T6` | `G7` | Propose first useful help | `workflows/` | Deliver value after discovery | **Blocked until T1–T5 are done.** Confirm the task and form/test a workflow with the verified tools/sources | `pending` | `goal G7` |
 | `T7` | `G3` | Check broader harness capabilities | `environment.md` | Do not assume available functions beyond this task | Check and record evidence | `pending` | `goal G3` |
@@ -22,10 +22,10 @@
 ## Order and gate
 
 Work top to bottom. **Do not take or mark `T6` (first useful help) done until
-`T1–T5` are done** — profile basics/people/style/boundaries, environment and
-memory, fresh task wrapper, tools/sources and verified access/capability for
-that task. If a task is not applicable, mark it done with a reason in `Source`.
-Broad checks `T7–T8` may follow after help.
+`T1–T5` are done or explicitly `N/A` with reason/evidence** — the canonical gate
+definition and pause/resume rules are in `agent-pack/operating-loop.md`
+§Discovery gate T1–T5. Stop asking pauses the interview; it does not close the
+gate. Broad checks `T7–T8` may follow after help.
 
 ## Status values
 

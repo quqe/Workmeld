@@ -18,7 +18,7 @@ work machine is unsafe until R1 is fixed.
 
 ## Findings
 
-### R1 — blocker — open
+### R1 — blocker — fixed
 
 - **Where:** `evals/run_eval.py`, `docs/SYNTHETIC_TEST_LAB.md`.
 - **Issue:** A temporary folder and `cwd` are not a security sandbox. `--auto`
@@ -37,8 +37,13 @@ work machine is unsafe until R1 is fixed.
   only for trusted fixtures on an isolated dev machine, with `--auto` removed,
   minimal sanitized config and env whitelist; if Docker is unavailable, fail
   closed by default. Host mode is risk reduction, not a security sandbox.
+- **Implemented (2026-12-25):** default Docker mode (sandbox-only rw mount,
+  sanitized providers config, temp auth file / `EVAL_AUTH_FILE`, no host env,
+  non-root read-only container with capability drops and limits, bridge network);
+  fail-closed preflight; explicit `--unsafe-host` mode without `--auto`; E1
+  verified in Docker mode (6/6).
 
-### R2 — major — open
+### R2 — major — fixed
 
 - **Where:** `agent-pack/adaptive-interview.md`, `agent-pack/AGENTS.md`,
   `agent-pack/templates/nest/agent-backlog.md`.
@@ -56,6 +61,11 @@ work machine is unsafe until R1 is fixed.
   Stop asking = interview pause, not `done` and not gate cancellation; after a
   pause the gate resumes via a fresh task or employee request. T1 explicitly
   includes people/boundaries, T4 — style. No separate discovery-gate file.
+- **Implemented (2026-12-25):** canonical gate section `Discovery gate T1–T5` in
+  `agent-pack/operating-loop.md`; `adaptive-interview.md`, `AGENTS.md`,
+  `goals.md` and `templates/nest/agent-backlog.md` updated to reference it;
+  stop-asking defined as pause; T1/T4 actions cover people/boundaries/style;
+  N/A requires reason/evidence.
 
 ### R3 — major — open
 
@@ -170,8 +180,8 @@ remaining R4 part (gate evaluation scenarios) is still open.
 
 ## Fix plan
 
-- [ ] R1 — isolate runner execution (`--auto` / container / cleaned config)
-- [ ] R2 — single observable definition of T1–T5 gate
+- [x] R1 — isolate runner execution (`--auto` / container / cleaned config)
+- [x] R2 — single observable definition of T1–T5 gate
 - [ ] R3 — choose help target before task-specific verification
 - [ ] R4 — add gate scenarios; align E16 with product logic
 - [ ] R5 — make base fixture truly current for E3
