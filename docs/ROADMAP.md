@@ -17,7 +17,8 @@ previous one proves value.
   Harness Context Manifest v0 incl. environment assessment/capability gaps;
   agent rulebook/skills + capability catalog v0; onboarding interview script;
   employee work rules ("how I work with you") + rule-cited action gate (D19,
-  ADR-0006), composable rule blocks + draft PM starter pack (D22); sandboxed
+  ADR-0006), composable rule blocks + draft PM starter pack (D22); company
+  regulations ingestion/citation/company-rule blocks (D24); sandboxed
   external-tool class, transcription only for now (D23); tool-binding/
   control-channel model (API/MCP/browser/GUI computer use, incident-driven
   re-learning); evaluate existing harnesses (OpenCode first) and gaps before

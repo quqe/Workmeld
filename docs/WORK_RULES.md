@@ -183,3 +183,24 @@ together with the employee.
 
 These blocks are a starting draft, not a final universal rule set. Each role
 pack is assembled like puzzle pieces and adapted to the specific employee.
+
+## 10. Company regulations vs employee work rules (D24)
+
+- **Company regulations** (регламенты, instructions, policies, standards) are
+  official company knowledge, not employee-editable settings. The agent ingests
+  them (employee-provided files / corporate directories / future MCP/system
+  source), extracts structured company rule blocks (obligations, approval
+  chains, forms/templates, deadlines, responsible people, mandatory vs
+  advisory) and keeps citations to exact clauses + source version/effective
+  date/owner.
+- The agent uses regulations to answer "what should I do here?" with steps +
+  clause citation, check drafts/actions, remind of obligations/deadlines, and
+  help new hires learn company rules.
+- Employee work rules (this document) stay personal settings; company
+  regulations form company/policy blocks in precedence: hard safety/legal >
+  company regulations/admin policy > role/tool > personal preferences. The
+  employee cannot silently override regulations; they can flag an outdated/
+  wrong clause; conflicts/ambiguity are shown, not resolved silently.
+- The agent is not a lawyer; it shows the original clause and does not invent
+  compliance conclusions. Internal documents stay local/access-controlled and
+  are not sent to cloud models without explicit permission.

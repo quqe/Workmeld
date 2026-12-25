@@ -51,11 +51,19 @@
    assembled from blocks — core safety/honesty/dialogue/memory/privacy blocks,
    role packs (PM, accountant, HR...), tool blocks, personal blocks, later
    project/context blocks; roles can be combined. Precedence (draft): hard
-   safety > company/admin policy (future) > role/tool > personal; conflicts are
-   surfaced. The employee does not invent rules from scratch: they describe how
-   they work and what help they expect; the assistant drafts the rules; the
-   employee reviews/corrects. Draft PM starter blocks are in
+   safety/legal > company regulations/admin policy > role/tool > personal;
+   conflicts are surfaced. The employee does not invent rules from scratch:
+   they describe how they work and what help they expect; the assistant drafts
+   the rules; the employee reviews/corrects. Draft PM starter blocks are in
    `docs/WORK_RULES.md` §8–§9.
+8. **Company regulations as a non-editable knowledge/policy source (D24):**
+   official regulations/instructions/policies from the company are ingested
+   (employee-provided files / corporate directories / future MCP source),
+   converted into structured company rule blocks with exact clause citations,
+   source version/effective date/owner, and used to answer/check/remind/onboard.
+   Employees cannot silently override them; they can flag outdated clauses;
+   conflicts/ambiguity are shown; the agent does not invent legal conclusions
+   and keeps internal documents local/access-controlled.
 
 ## 3. Consequences
 

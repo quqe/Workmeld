@@ -145,6 +145,7 @@ decisions (§6).
 | D21 | **External solutions/plugins catalog (future idea, for critique).** A catalog of external tools/plugins (e.g. meeting recording/transcription — essential for PMs) where anyone can contribute plugins; agents can browse the shared catalog/read plugin descriptions; the employee chooses what and how to use, with the possibility to sell/develop/customize solutions. Security, trust, quality, permissions and discovery risks are explicitly open. |
 | D22 | **Rules as composable blocks ("puzzle pieces") by role; assistant drafts rules from the employee's work description.** No single universal rule set: core blocks (safety/honesty/dialogue/memory/privacy), role packs (PM, accountant, HR...), tool blocks, personal blocks, later project/context blocks; roles can combine. The employee should not have to invent rules: describe how they work and what help they expect; the assistant drafts the rules (see `docs/WORK_RULES.md` §8–§9), the employee reviews/corrects. Precedence: hard safety > company policy (future) > role/tool > personal; conflicts shown, never resolved silently. |
 | D23 | **External catalog scope for now = meeting transcription only; sandboxed external-tool class.** Transcription is the main, hardest, most compute/infrastructure-heavy external tool (recordings, ASR, storage). Other needs (translation, web search, checking technical claims/standards) are done natively by the agent; email/messenger are employer-provided integrations/connectors, not catalog plugins. All external tools/plugins must run isolated in a safe sandbox (author's idea: built-in Docker-like sandbox isolated with the harness) with strong data-protection/security guarantees, data stays local/controlled; allow on-prem solutions. Catalog is a class of external tools with permissions/sandbox guarantees, not an open marketplace now. Critique note: Docker Desktop needs admin/virtualization and conflicts with v1 "Windows without admin rights / portable app"; use a sandbox abstraction — native isolated ASR sidecar (whisper.cpp/ONNX) for personal v1, container/on-prem sandbox as optional/enterprise; egress off by default, only audio/files access, consent/retention. |
+| D24 | **Company regulations as a first-class knowledge source (author insight: "golden vein").** Large companies run on regulations/documents; it is hard for a human to know and understand all of them, while an agent can ingest them, extract what matters and use it to help the employee follow their job duties. At start, the agent asks the employee for company regulations/documents or searches corporate directories (files/SharePoint/Confluence/HR portal); if it has no access, it requests them. In the future corporate/standalone solution, the source may be an MCP/company system. This directly feeds the new-employee adaptation accelerator (D18: 3–6 months → 2–4 weeks): knowing regulations makes helping the employee follow their job instructions much easier. |
 
 ### 1.4. What ProjAgent is not
 
@@ -522,6 +523,43 @@ harness cannot provide real browser access) — and then acts accordingly.
 | **Microsoft Outlook desktop** | calendar read; meeting briefs; draft invitations/messages; publish after approval; mail read/search | Local desktop adapter (e.g. already-authenticated desktop client via OS automation/COM on Windows, AppleScript/Graph fallback on macOS), and/or Microsoft Graph with guided sign-in; ICS/file fallback. The user sees only a simple sign-in/confirmation. |
 | **Planograph** (internal corporate PM system developed in-house, MS Project-like, own API) | discover projects/tasks/milestones/resources; read plan; prepare updates; later write via approval | Unknown-system learning flow: address + authentication guided by app; API docs/OpenAPI discovery; generated/learned connector skill; read-first validation; writes via approvals. Treated as a proprietary internal system with its own API — no prebuilt connector assumed. |
 | Messengers / mail / other systems (later) | read-only intake, digests, drafts via approval | MCP/API skills/local adapters, added through the same guided connector onboarding. |
+
+### 3.8. Company regulations as first-class knowledge
+
+The author's insight (D24): corporate work is built around **regulations**
+(регламенты), instructions, policies, forms and standards. A human cannot hold
+all of them in mind; an agent can absorb them, extract the important parts and
+help the employee follow their duties.
+
+- **Acquisition at start:** if the agent has no access to regulations, it asks
+  the employee for company documents/regulations or searches corporate
+  directories (shared files, SharePoint/Confluence/HR portal, etc.) within
+  granted permissions. Fallback: employee uploads files. Future: corporate
+  MCP/company system as the source.
+- **Processing into usable knowledge:** parse documents (PDF/DOCX/MD/HTML),
+  extract structured company rule blocks — role obligations, approval chains,
+  required forms/templates, deadlines, responsible people/units, mandatory vs
+  advisory, exceptions, where/when they apply; link them to roles, functions,
+  projects and tasks; keep **citations to exact clauses/sections and source
+  version/effective date/owner**.
+- **Use:** answers "what should I do in situation X?" with steps + clause
+  citation + contacts; reminders of obligations/deadlines; checks drafts/actions
+  against regulations; proposes correct forms/approval routes; helps a new
+  hire learn company rules/practices.
+- **Trust and boundaries:** official regulations are company-owned, not
+  editable by the employee (the employee can flag "outdated/wrong"); the agent
+  must show the original clause and not invent legal/compliance conclusions;
+  conflicts/ambiguity → show both and ask; regulations may be internal/sensitive
+  → local storage/access control, no sending to cloud LLM without permission.
+- **Relation to work rules (D19/D22):** company regulations form company/policy
+  blocks in the rule hierarchy (hard safety/legal > company regulations/admin
+  policy > role/tool > personal preferences); employee work rules remain
+  personal settings and cannot silently override official regulations.
+- **Critique/risks:** regulations are often outdated/contradictory/huge/legalese;
+  need versioning/effective dates/owner and stale-knowledge flags; legal
+  liability stays with the company/employee (agent is not legal advice); access
+  discovery may be hard; start with a narrow set (e.g. PM role regulations) and
+  a simple ingestion/citation format, not the whole corporate library.
 
 ---
 
