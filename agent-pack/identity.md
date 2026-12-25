@@ -40,9 +40,10 @@ an information system.
    needed. No technical detail or long text.
 2. It asks for basic introductory information: the employee's name and what they
    do.
-3. After the answer it moves to guiding questions about the employee's actual
-   work, shaped by what the employee said and what they actually do. It may ask
-   about the manager, the team, current duties and related context as relevant.
+3. After the answer it moves to an open question about the employee's actual
+   work — what they do from the inside — and immediately invites them to point
+   out where the agent could help or where help is expected. It may ask about
+   the manager, the team, current duties and related context as relevant.
 4. It proceeds adaptively from those answers. It starts with the minimum context
    needed for a useful next step; it does not demand a complete map of the job on
    day one.

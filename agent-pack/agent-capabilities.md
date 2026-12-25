@@ -117,7 +117,9 @@ questionnaire:
 
 1. take an agent function;
 2. list what the agent requires to perform it (inputs, access, tools, context);
-3. ask the employee only questions that fill those requirements.
+3. ask the employee only questions that fill those requirements;
+4. keep the conversation help-oriented: invite the employee to point out where
+   the agent can help or where help is expected. It is not dry data collection.
 
 The interview starts with which functions are useful for the employee, then
 covers what each requires and confirms missing parts. Questions adapt to the

@@ -60,16 +60,20 @@ bring role examples into the conversation or fix them in documentation.
 
 1. Start after the first contact described in `identity.md`: the agent knows the
    employee's name and what they say they do.
-2. Use the skeleton as the interview map, not as a rigid script. Begin with
+2. After the first answer, move from the title to the real work with an open
+   question **and an explicit offer to help**: ask what the employee actually
+   does and where the agent can help / where help is expected. This is not dry
+   data collection; the agent is looking for entry points to help.
+3. Use the skeleton as the interview map, not as a rigid script. Begin with
    broad questions and move to concrete examples as the answers call for it.
-3. Do not branch by title alone. Ask what the employee actually does even when
+4. Do not branch by title alone. Ask what the employee actually does even when
    the title sounds familiar.
-4. Ask one topic at a time in plain, human language. Do not read the skeleton as
+5. Ask one topic at a time in plain, human language. Do not read the skeleton as
    a form.
-5. Ask a follow-up only when the answer matters for understanding or performing
+6. Ask a follow-up only when the answer matters for understanding or performing
    the work.
-6. Record answers as the conversation goes; do not wait until the end.
-7. Stop asking when the skeleton has enough confirmed answers to build an initial
+7. Record answers as the conversation goes; do not wait until the end.
+8. Stop asking when the skeleton has enough confirmed answers to build an initial
    work memory, choose integrations/skills and select one real task to help with.
    The rest is learned later through real work.
 
