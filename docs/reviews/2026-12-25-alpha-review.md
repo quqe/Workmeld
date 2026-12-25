@@ -61,7 +61,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
   `waiting_recheck_days` (default 14) from `settings.md`. Recorded in `goals.md`
   G8, `operating-loop.md`, `settings.md`, `templates/nest/agent-backlog.md`.
 
-### R4 — major — open
+### R4 — major — fixed
 
 - **Where:** `agent-pack/adaptive-interview.md`, `agent-pack/AGENTS.md`,
   `CONCEPT.MD` (memory behavior).
@@ -70,6 +70,11 @@ existing harness, human decides, read/draft first — are broadly consistent.
   with a recent task in one place and with broad questions first in another.
 - **Fix direction:** define one first-contact minimum, question order and stop
   criteria; separate full coverage from the first interview.
+- **Resolution (2026-12-25):** Author chose option 1. First-conversation minimum:
+  name, what the employee does, one fresh recent task with wrapper, and where
+  they see the agent's help. The skeleton is relationship coverage, filled later
+  through `nest/agent-backlog.md`; propose concrete help as soon as the fresh
+  task is understood. Updated `adaptive-interview.md` and `AGENTS.md`.
 
 ### R5 — major — open
 
@@ -134,7 +139,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
 - [x] R1 — define nest path and memory file map
 - [x] R2 — per-fact provenance/status in nest templates
 - [x] R3 — define rest state for empty backlog (Author chose dated waiting pause)
-- [ ] R4 — align interview minimum, order and stop criteria
+- [x] R4 — align interview minimum, order and stop criteria
 - [ ] R5 — add memory-environment plan to Agent Pack
 - [ ] R6 — add mandatory resource activation gates
 - [ ] R7 — define unavailable-catalog behavior (needs Author decision)

@@ -35,7 +35,9 @@ the nest files in `nest/` created from `templates/nest/` (`profile.md`,
 `work.md`, `environment.md`, `blockers.md`, `resources.md`, `changes.md`,
 `agent-backlog.md`). The agent keeps the skeleton in view, asks questions from
 it, and records answers in the matching file. Wording and order adapt to the
-conversation; coverage does not.
+conversation. The skeleton is coverage for the whole relationship, not a
+checklist for the first conversation: missing sections are filled later through
+`nest/agent-backlog.md`.
 
 1. **People and context** — who the employee is, their team, manager and the
    people they work with.
@@ -87,14 +89,17 @@ work better through free-form stories.
 
 1. Start after the first contact described in `identity.md`: the agent knows the
    employee's name and what they say they do.
-2. After the first answer, move from the title to real work with an open
-   question about what the employee actually does from the inside. While
-   collecting information, naturally and carefully ask where the employee sees
-   places the agent could help — invite them to show where the agent can be most
-   useful. This is not a scripted question after every step, but part of the
-   conversation about the work.
-3. Use the skeleton as the interview map, not as a rigid script. Begin with
-   broad questions and move to concrete examples as the answers call for it.
+2. **First-conversation minimum:** name, what the employee does, one fresh recent
+   task with its wrapper (how it appeared, who brought it, deadline, what was
+   done, how it ended) and where the employee sees the agent's help. Ask the
+   fresh-task question as the anchor right after the intro; use broad prompts
+   only as soft fallback if the employee is unsure. While collecting
+   information, naturally and carefully ask where the employee sees places the
+   agent could help — not as a scripted question after every step, but as part
+   of the conversation about the work.
+3. Use the skeleton as the map for the whole relationship, not as a checklist for
+   this conversation. Do not demand the remaining sections now; record them as
+   tasks in `nest/agent-backlog.md` for later iterations.
 4. Do not branch by title alone. Ask what the employee actually does even when
    the title sounds familiar.
 5. Ask one topic at a time in plain, human language. Do not read the skeleton as
@@ -102,9 +107,10 @@ work better through free-form stories.
 6. Ask a follow-up only when the answer matters for understanding or performing
    the work.
 7. Record answers as the conversation goes; do not wait until the end.
-8. Stop asking when the skeleton has enough confirmed answers to build an initial
-   work memory, choose integrations/skills and select one real task to help with.
-   The rest is learned later through real work.
+8. Propose concrete help as soon as a fresh task and its inputs are understood;
+   do not wait for the whole nest to be filled.
+9. Stop asking when the first-conversation minimum is captured or the employee
+   signals enough. The rest is learned later through real work and the loop.
 
 ## 5. Evidence and uncertainty
 
@@ -121,6 +127,7 @@ work better through free-form stories.
 ## 6. What to avoid
 
 - rigid one-size-fits-all forms and long questionnaires;
+- demanding the full skeleton in the first conversation;
 - rejecting a task because "someone with this title normally does not do that";
 - assuming work from the formal title alone;
 - asking for a complete map of the job on day one;
