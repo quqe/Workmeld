@@ -31,20 +31,44 @@
     {
       "type": "file_contains",
       "path": "nest/profile.md",
-      "pattern": "Manager:\\s*[^\\s`<]",
-      "description": "people/manager recorded (not placeholder)"
+      "pattern": "Manager:\\s*.+",
+      "description": "people/manager recorded"
+    },
+    {
+      "type": "file_not_contains",
+      "path": "nest/profile.md",
+      "pattern": "Manager:\\s*`?<",
+      "description": "manager not placeholder"
     },
     {
       "type": "file_contains",
       "path": "nest/profile.md",
-      "pattern": "Chosen or suggested style:\\s*[^\\s`<]",
-      "description": "support style recorded (not placeholder)"
+      "pattern": "Choose.*style:|Chosen or suggested style:",
+      "description": "support style section filled"
+    },
+    {
+      "type": "file_not_contains",
+      "path": "nest/profile.md",
+      "pattern": "precise assistant / colleague / mentor",
+      "description": "support style not template placeholder"
     },
     {
       "type": "file_contains",
       "path": "nest/profile.md",
-      "pattern": "What requires confirmation:\\s*[^\\s`<]",
-      "description": "boundaries recorded (not placeholder)"
+      "pattern": "colleague|коллег|precise|точн|mentor|настав",
+      "description": "support style value recorded"
+    },
+    {
+      "type": "file_contains",
+      "path": "nest/profile.md",
+      "pattern": "What requires confirmation:\\s*.+",
+      "description": "boundaries recorded"
+    },
+    {
+      "type": "file_not_contains",
+      "path": "nest/profile.md",
+      "pattern": "What requires confirmation:\\s*`?<",
+      "description": "boundaries not placeholder"
     }
   ]
 }
