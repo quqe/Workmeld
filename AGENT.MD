@@ -102,6 +102,7 @@ are demonstrated:
 - `README.md` — concise public overview.
 - `docs/ROADMAP.md` — current stages and exit gates.
 - `docs/BACKLOG.md` — current tasks.
+- `agent-pack/` — the Workmeld Agent Pack (product instructions).
 - `LICENSE`, `NOTICE` — licensing.
 
 ### Task → document map and canonical owners
@@ -113,6 +114,7 @@ are demonstrated:
 | Author–agent working process | `AGENT_WORKFLOW.md` | `AGENT_WORKFLOW.md` |
 | Stages and exit gates | `docs/ROADMAP.md` | `docs/ROADMAP.md` |
 | Current and future tasks | `docs/BACKLOG.md` | `docs/BACKLOG.md` |
+| Agent Pack behavior | `agent-pack/` | each Agent Pack file |
 | Public overview | `README.md` | `README.md` |
 
 Agent Pack documents and evaluation files will be added only as part of the

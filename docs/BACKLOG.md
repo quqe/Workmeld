@@ -27,7 +27,7 @@ demonstrated personal value.
 
 ## P0 — Adaptive Agent Pack v0
 
-- [ ] Write agent identity and working-relationship instructions.
+- [x] Write agent identity and working-relationship instructions (see `agent-pack/identity.md`).
 - [ ] Write the adaptive interview and follow-up/stop-asking behavior.
 - [ ] Define work-memory sections: context, stated roles, actual functions,
       current work, dependencies, tools/sources, local practices, resources,
