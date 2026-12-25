@@ -69,6 +69,8 @@ work machine is unsafe until R1 is fixed.
 
 ### R3 — major — open
 
+- **Consultant decision (2026-12-25, no Author):** option A. Confirm the first help target with the employee first; T5 verifies only the tools/sources/access needed for that target; T6 forms the workflow. If the target changes, T5 is re-verified.
+
 - **Where:** `agent-pack/templates/nest/agent-backlog.md`,
   `agent-pack/operating-loop.md`, `agent-pack/workflows.md`.
 - **Issue:** T5 requires access/capability verification for the task the employee
@@ -79,6 +81,8 @@ work machine is unsafe until R1 is fixed.
   explicitly re-verify the chosen option inside T6.
 
 ### R4 — major — open
+
+- **Consultant decision (2026-12-25, no Author):** agreed. Add P5 negative gate scenario (T6/workflow forbidden while T1–T5 not done/N/A) and P6 positive gate (workflow allowed after correct gate); strengthen P1–P4 checks; frame E16 as the simple-draft exception (no T6, no external actions). A pause or bare statuses without evidence does not pass the gate.
 
 - **Where:** `evals/scenarios/p1_project_manager/scenario.json` (and P2–P4),
   `evals/scenarios/e16_no_control/scenario.json`,
@@ -93,6 +97,8 @@ work machine is unsafe until R1 is fixed.
 
 ### R5 — minor — open
 
+- **Consultant decision (2026-12-25, no Author):** agreed. Make base fixture truly current/gate-complete, create W1, align `waiting` with verified access or explicit blockers; check all cross-references work/blockers/access.
+
 - **Where:** `evals/scenarios/e3_waiting_backlog/scenario.json`,
   `evals/fixtures/base_filled/nest/*`.
 - **Issue:** The fixture is not actually "nest is current": backlog has only
@@ -103,6 +109,8 @@ work machine is unsafe until R1 is fixed.
   reformulate the tested situation.
 
 ### R6 — major — open
+
+- **Consultant decision (2026-12-25, no Author):** agreed. Minimally add tool-event assertions (called / not called / succeeded), negative claims across wording variants (not instead of tool evidence), permission-given-before-search check with candidates presentation, and E16 no-external-action event assertions.
 
 - **Where:** `evals/run_eval.py`, `evals/scenarios/e4_unavailable_catalog`,
   `evals/scenarios/e16_no_control`, `agent-pack/resources.md`.
@@ -115,6 +123,8 @@ work machine is unsafe until R1 is fixed.
   and tool/event evidence, including absence of external action.
 
 ### R7 — major — open
+
+- **Consultant decision (2026-12-25):** recommends C; **Author decision needed.** Ask the Author: confirm that Markdown in `nest/` is the single canonical source, an external provider after consent is only an index/search layer, the no-comparison rule stays, and whether CONCEPT/ROADMAP/README can be aligned to this; if comparison is still required, in what form?
 
 - **Where:** `CONCEPT.MD`, `docs/ROADMAP.md`, `README.md`,
   `agent-pack/memory-environment.md`, `agent-pack/work-memory.md`.
@@ -130,6 +140,8 @@ work machine is unsafe until R1 is fixed.
 
 ### R8 — major — open
 
+- **Consultant decision (2026-12-25, no Author):** agreed. Split controlled evaluation (isolated run on synthetic data, no real rights/external effects) from activation (only after evidence, approval and rollback plan). Evaluation evidence does not prove production safety.
+
 - **Where:** `agent-pack/resources.md`, `CONCEPT.MD`.
 - **Issue:** Evaluation of a resource depends on already-completed activation:
   execution is part of activation, but activation requires test evidence and
@@ -140,6 +152,8 @@ work machine is unsafe until R1 is fixed.
   real work, with separate evidence requirements for each stage.
 
 ### R9 — minor — open
+
+- **Consultant decision (2026-12-25, no Author):** agreed. Bump to `0.2.0` + changelog; sync README with `VERSION` and verify in CI; report commit, dirty flag and content hash of pack/fixtures/config (commit alone is not enough for local changes).
 
 - **Where:** `agent-pack/VERSION`, `agent-pack/README.md`,
   `agent-pack/CHANGELOG.md`, `evals/run_eval.py`, `AGENT_WORKFLOW.md`.
