@@ -112,7 +112,7 @@ demonstrated personal value.
       approves (one short question), otherwise Markdown + CLI search; no
       comparison or experiments; minimal availability check with blocker +
       Markdown fallback if the provider is unavailable (`memory-environment.md`).
-- [ ] Verify declined vs deferred handling: `declined` is not re-asked until the
+- [x] Verify declined vs deferred handling: `declined` is not re-asked until the
       employee reconsiders; `deferred` has a follow-up date or condition
       (`settings.md`, `templates/nest/blockers.md`).
 - [ ] Fill `agent-pack/evaluations.md` with concrete dry-run scenarios: empty
