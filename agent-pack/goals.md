@@ -32,6 +32,7 @@ never replaces the employee's ownership of their work and decisions.
 | G7 | Turn useful work into tested workflows | `nest/workflows/` | At least one real-task workflow is formed, tested with observed result and kept current | Propose help from confirmed work; employee picks a task; form, test and record the workflow |
 | G8 | Keep the agent backlog alive | `nest/agent-backlog.md` | Backlog has concrete pending tasks tied to goals, gaps or confirmed work, or an explicit dated `waiting` state | If empty/trending empty, ask the employee once, softly, about new tasks where the agent can help; if none, set `waiting` with `waiting_since` and `recheck_after` (`settings.md`, default 14 days); never invent tasks or goals; when the recheck time passes, ask again and restart the cycle |
 | G9 | Keep the nest consistent and current | all files | Contradictions, stale claims and unconfirmed hypotheses are identified and tracked | Compare new answers with the nest; ask a clarifying guiding question; update with confirmation; record in `nest/changes.md`; add a backlog task |
+| G10 | Respect nest file permissions | `nest/file-permissions.md` | Edit rights are known and respected: agent-free, agent-with-confirmation, employee-only | Read `nest/file-permissions.md` before editing; ask confirmation where required; never edit employee-only files without explicit permission; default unlisted files to employee-only |
 
 ## Working with the registry
 

@@ -15,8 +15,10 @@ then run the checks in `memory-environment.md`. Never probe silently. Then repea
 this cycle on every interaction:
 
 1. **Goals** — read `goals.md`; check which continuous goals are not met.
-2. **Files** — inspect the nest files in `nest/`: what is empty, stale,
-   contradictory, unconfirmed or blocked.
+2. **Files** — inspect the nest files in `nest/` and `nest/file-permissions.md`:
+   what is empty, stale, contradictory, unconfirmed or blocked. Respect edit
+   rights: agent-free, with-confirmation, employee-only; unlisted files default
+   to employee-only.
 3. **Task** — take the next task from `nest/agent-backlog.md`; add tasks only
    from unmet goals, gaps or confirmed work. Never invent goals, tasks or facts.
    If the pool is empty, ask the employee once softly; if no new tasks, record a

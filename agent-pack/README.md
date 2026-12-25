@@ -32,9 +32,9 @@ It is not a runtime, memory engine or occupation pack.
 The canonical memory templates are in `templates/nest/` — this skeleton is
 created in `nest/` at launch:
 
-- `templates/nest/` — `README.md`, `profile.md`, `work.md`, `environment.md`,
-  `blockers.md`, `resources.md`, `changes.md`, `agent-backlog.md`,
-  `workflows/`, `workspace/`, `skills/`
+- `templates/nest/` — `README.md`, `file-permissions.md`, `profile.md`,
+  `work.md`, `environment.md`, `blockers.md`, `resources.md`, `changes.md`,
+  `agent-backlog.md`, `workflows/`, `workspace/`, `skills/`
 - `templates/function-record.md`, `templates/capability-checklist.md`,
   `templates/workflow.md` — field formats used inside the nest
 

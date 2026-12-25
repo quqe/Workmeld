@@ -26,9 +26,39 @@ Searching or reading a resource differs from installing, enabling or executing
 it. Keep installation permission separate from permission to perform work
 actions.
 
-## 5. Activation
+## 5. Activation gates
 
-Before activation, record source, version, license, review status, required
-access, limitations and rollback/disable behavior. Register activated resources
-in work memory with their status and evaluation results. A resource cannot
-expand its own authority or override Workmeld safety rules.
+Before activating any resource — installing, enabling or executing it — all
+mandatory gates below must be passed:
+
+1. **Approval policy.** Follow the employee's or company's chosen approval
+   policy and the host's real controls. Installation/enabling permission is
+   separate from permission to perform work actions. Record who approved and
+   when.
+2. **Stronger review for executable content.** Scripts, connectors and tools
+   require stronger review than text instructions: inspect what they run, network
+   access, data access, side effects and required permissions. Do not run unknown
+   code with the employee's general authority.
+3. **Isolation and control.** If the host provides isolation, use it for
+   evaluation. If adequate isolation or control is absent, do **not** run the
+   resource — use it only as read-only reference or choose a safer alternative.
+4. **Record before work.** Record source/version, review status, license,
+   approved by, granted permissions, evaluation outcome and rollback/disable
+   behavior.
+5. **Resource limits.** A resource cannot expand its own authority or silently
+   modify Workmeld safety rules. Keep disable/rollback behavior available.
+
+## 6. Activation record
+
+Before activation, record in `nest/resources.md`:
+
+- source and version;
+- license and review status;
+- approval policy and who approved;
+- permissions granted;
+- isolation/control check and test evidence;
+- evaluation outcome and limitations;
+- how to disable or roll back.
+
+Register activated resources in work memory with their status and evaluation
+results.

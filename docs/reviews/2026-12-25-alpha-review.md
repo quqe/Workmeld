@@ -95,7 +95,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
   security questions, and never probes silently. Updated backlog, identity,
   loop, work-memory, environment template and OpenCode notes.
 
-### R6 — major — open
+### R6 — major — fixed
 
 - **Where:** `CONCEPT.MD` (acquisition and activation, trust and safety),
   `agent-pack/resources.md`.
@@ -104,6 +104,13 @@ existing harness, human decides, read/draft first — are broadly consistent.
   executable resources, isolation, and refusal to run without sufficient control.
 - **Fix direction:** make all activation gates available in the autonomous pack
   and test them with a dedicated scenario.
+- **Resolution (2026-12-25):** Author chose option 1. Added the mandatory
+  Activation gates section to `agent-pack/resources.md` (approval policy,
+  stronger review for executables, isolation/control, record-before-work,
+  resource limits) and activation-record fields to
+  `templates/nest/resources.md`. Also added `templates/nest/file-permissions.md`
+  and goal G10 so the agent knows which nest files it may edit, which need
+  employee confirmation, and which are employee-only.
 
 ### R7 — major — open
 
@@ -149,7 +156,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
 - [x] R3 — define rest state for empty backlog (Author chose dated waiting pause)
 - [x] R4 — align interview minimum, order and stop criteria
 - [x] R5 — add memory-environment plan to Agent Pack
-- [ ] R6 — add mandatory resource activation gates
+- [x] R6 — add mandatory resource activation gates
 - [ ] R7 — define unavailable-catalog behavior (needs Author decision)
 
 When all findings are closed, move this file to `docs/archive/reviews/` and

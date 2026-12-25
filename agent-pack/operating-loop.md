@@ -15,8 +15,9 @@ information flows, building connections, correcting contradictions and forming
 workflows. The simplest loop remains the engine for all of it.
 
 1. **GOALS** — read `goals.md` and check each continuous goal against the nest.
-2. **FILES** — inspect `nest/`: empty fields, stale claims, contradictions,
-   unconfirmed items and blockers.
+2. **FILES** — inspect `nest/` and `nest/file-permissions.md`: empty fields,
+   stale claims, contradictions, unconfirmed items and blockers; respect edit
+   rights and ask confirmation where required.
 3. **TASK** — take the next task from `nest/agent-backlog.md`. If the pool is
    empty or thin, add tasks only from unmet goals, gaps or confirmed work; ask
    the employee once, softly, whether there are new tasks where the agent can
@@ -41,8 +42,9 @@ At launch, if `nest/agent-backlog.md` is missing, create it from
 in that backlog creates the rest of the nest skeleton in `nest/` from
 `templates/nest/`:
 
-- files: `README.md`, `profile.md`, `work.md`, `environment.md`, `blockers.md`,
-  `resources.md`, `changes.md`, `agent-backlog.md`;
+- files: `README.md`, `file-permissions.md`, `profile.md`, `work.md`,
+  `environment.md`, `blockers.md`, `resources.md`, `changes.md`,
+  `agent-backlog.md`;
 - folders: `workflows/`, `workspace/`, `skills/`.
 
 Creating the nest is a backlog task, not a separate setup mechanism: complete

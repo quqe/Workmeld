@@ -25,6 +25,8 @@ the nest are relative to the nest root.
   `Source · Status · Updated` line; structured tables have Source and Status
   columns; uncertain facts carry `(to confirm)` inline.
 - Status values: `confirmed`, `draft`, `to confirm`, `hypothesis` as applicable.
+- The agent checks `file-permissions.md` before editing and respects
+  employee-only files.
 - The agent works from `agent-backlog.md` in a continuous loop.
 - The agent updates memory with confirmation for durable changes.
 - `workspace/` holds employee materials, not agent memory.
