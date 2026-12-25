@@ -32,9 +32,9 @@ workflows. The simplest loop remains the engine for all of it.
    changes, and keep `(to confirm)` on unconfirmed items.
 6. **HELP** — when confirmed work exists, propose useful help; the employee
    chooses a task; form, test and record a workflow in `nest/workflows/`. Do not
-   wait for every environment or capability check: once a fresh task and its
-   inputs are clear, give first useful help and connect only the checks it
-   needs.
+   wait for every broad capability check: once a fresh task, its tools/sources
+   and the access/capability needed for that task are clear, give first useful
+   help.
 7. **REPEAT** — return to step 1 on the next interaction. There is no final
    "done" state: the nest is continuously revisited and corrected.
 
