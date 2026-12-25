@@ -24,7 +24,8 @@ ProjAgent is a **personal work harness** — an installable desktop app (local-f
 - **Human decides, assistant organizes** — agents do not assign work to people, make decisions for humans or contact managers on their own; the assistant suggests actions and resource requests. A connected network of harnesses (future, A2A direction) will transmit a person's decision as a request to another person's harness.
 - **Human-in-the-loop dialogue, risk classes, responsibility** — the agent works with you like a colleague and never acts unbeknownst to you; actions are classified safe / risky / extremely dangerous, with clear confirmation/explanation and safeguards for risky actions. Responsibility always rests with the employee using the app ("the tractor is not guilty if the driver hits a pole").
 - **Not a clicker — collaborative work** — the agent helps solve tasks as a whole, discusses/clarifies, gets your confirmation, then acts; API/MCP/browser/GUI clicks are only technical channels.
-- **Existing harness first** — no custom harness now; an existing agent harness (OpenCode first) is evaluated as the base to extend; the portable core is the agent work method/rules/skills/memory/tool layer. Future idea: new-employee adaptation accelerator (~3–6 months → ~2–4 weeks).
+- **Transparent work rules** — a plain-language "how I work with you" settings page you can read and edit; ask "why did you do that?" and the agent answers based on the rules; before acting the agent checks and cites the applicable rules (safety fuse). Hard safety rules vs editable preferences.
+- **Existing harness first** — no custom harness now; an existing agent harness (OpenCode first) is evaluated as the base to extend; the portable core is the agent work method/rules/skills/memory/tool layer. Future ideas: new-employee adaptation accelerator (~3–6 months → ~2–4 weeks); external tools/plugins catalog (meeting transcription etc., security/trust risks open).
 - **Open source, local-first, BYO model, skills + MCP** — Apache-2.0; intended as free open-source local software for employees; run locally/offline with local models or any provider; approval queue + audit log; enterprise layer is future years.
 
 ## What ProjAgent is not
@@ -50,6 +51,8 @@ Start from the agent core (rules/skills + capability-to-tool bindings), then val
 - [`docs/ADR-0003-INTEGRATIONS.md`](./docs/ADR-0003-INTEGRATIONS.md) — tool integrations, plain-language onboarding, learned connectors (ADR-0003).
 - [`docs/ADR-0004-AGENT-CORE.md`](./docs/ADR-0004-AGENT-CORE.md) — agent rules/skills and function-to-tool delegation (ADR-0004).
 - [`docs/ADR-0005-AGENT-HARNESS.md`](./docs/ADR-0005-AGENT-HARNESS.md) — ready-made work agent + standard harness contract/context manifest (ADR-0005).
+- [`docs/WORK_RULES.md`](./docs/WORK_RULES.md) — employee-facing work rules ("how I work with you"), why-explanations and rule-cited action gate.
+- [`docs/ADR-0006-WORK-RULES.md`](./docs/ADR-0006-WORK-RULES.md) — transparent work rules and rule-cited action gate (ADR-0006).
 - [`docs/ROADMAP.md`](./docs/ROADMAP.md) — one-page short roadmap (small stages with exit gates).
 - [`docs/BACKLOG.md`](./docs/BACKLOG.md) — task backlog and launch checklist.
 

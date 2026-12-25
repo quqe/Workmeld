@@ -16,6 +16,10 @@
   - [x] Not-a-clicker collaborative task-solving (D16), use existing harness first / OpenCode candidate (D17), new-employee adaptation accelerator future idea (D18).
   - [ ] Resolve contested question: merged employee-profile analytics for management vs privacy/consent boundaries.
   - [ ] Define action risk register v0 (safe / risky / extremely dangerous) and confirmation UX/safeguards per action/skill (D14).
+  - [x] Work rules concept + ADR-0006 written (`docs/WORK_RULES.md`, `docs/ADR-0006-WORK-RULES.md`): visible editable rules, why-explanations, rule-cited safety fuse, hard vs soft rules.
+  - [ ] Rules schema/pack v0: hard-rule list, default PM/onboarding rules, "как я работаю" UX copy, "почему ты так сделал" answer format, eval scenarios.
+  - [ ] OpenCode base experiments plan: what to test, gaps/limitations list, harness detection/warnings (D20).
+  - [ ] Critique/prototype plan for external plugins catalog (D21): curated first plugins, manifest, security/sandbox/trust model.
   - [ ] Stage 0 artifacts: work-profile/goal model, Harness Context Manifest v0, agent rulebook/skills + capability catalog v0 (functions, schemas, approval classes), onboarding interview script, tool-binding map (Outlook desktop, Planograph).
   - [ ] Define Slice A scope and go/no-go criteria (`docs/CONCEPT_V0.4_DRAFT.md` §10, `docs/ROADMAP.md` Stage 1).
   - [ ] Collect Planograph/Outlook integration details from the author at implementation time (not needed for concept).

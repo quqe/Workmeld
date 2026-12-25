@@ -18,7 +18,9 @@
 > rules/skills and function-to-tool delegation),
 > [`docs/ADR-0005-AGENT-HARNESS.md`](./ADR-0005-AGENT-HARNESS.md) (ready-made
 > agent + standard harness contract/context manifest),
-> [`docs/BACKLOG.md`](./BACKLOG.md).
+> [`docs/WORK_RULES.md`](./WORK_RULES.md) (employee-facing work rules),
+> [`docs/ADR-0006-WORK-RULES.md`](./ADR-0006-WORK-RULES.md) (rule-cited action
+> gate), [`docs/BACKLOG.md`](./BACKLOG.md).
 
 ---
 
@@ -138,6 +140,9 @@ decisions (§6).
 | D16 | **Not a clicker — collaborative task-solving.** "Clicking on the screen" is only a technical detail of how an action may be executed. The agent helps solve work tasks as a whole: it discusses the task with the human, clarifies, agrees, gets confirmation, and only then performs the action (e.g. sends an email with a subject/recipient/body after the human agrees). It does not mechanically translate a verbal command into screen clicks; the product is joint human–assistant work. Technical channel (API/MCP/browser/GUI) is secondary and chosen as needed. |
 | D17 | **Use an existing harness first (OpenCode as candidate); own harness postponed.** No separate custom harness is built now. Take OpenCode (or another existing agent harness) as the base if it can be extended to the product's goals. Postpone building our own harness until we understand what existing harnesses lack / what is hard to modify. Product focus = the agent's work method, knowledge, skills, memory/tool layer and onboarding; harness implementation is replaceable. |
 | D18 | **New-employee adaptation accelerator (future idea).** A new hire (e.g. a project manager who does not yet know the company's project-management specifics) should use the assistant to get oriented in company context fast: reduce immersion/adaptation time from ~3–6 months to ~2–4 weeks. The agent helps learn company rules, people, projects, documents, meetings/rituals and tools; this is a future role/scenario to design. |
+| D19 | **Transparent employee work rules + rule-cited safety fuse (ADR-0006).** The product has a visible, plain-language, editable "how I work with you" settings document: the employee can read it to understand why the agent behaved a certain way, or edit it when behavior does not match expectations; the agent can also be asked "why did you do that?" and answers based on the rules. Rules = product settings, not technical config. Before executing a decision/action the agent checks the applicable rule(s) and cites them in plain language; conflicts/uncertainty → ask; risky actions still require confirmation; rule changes are versioned/audited. Hard safety/consent rules are separate from editable preferences. |
+| D20 | **OpenCode as the experimental base harness; own harness later.** Use OpenCode now (it already works and is extensible via plugins/open-source libraries) to start testing/analyzing/running experiments, while recording what does not fit (it is dev-centric). The agent detects which harness it lives in and honestly warns the employee about limitations/functions that will be hard or require extra setup (e.g. Docker). Plans/learnings later migrate into our own harness certified for the product; not every harness fits, and the agent must know and adapt to the current one. |
+| D21 | **External solutions/plugins catalog (future idea, for critique).** A catalog of external tools/plugins (e.g. meeting recording/transcription — essential for PMs) where anyone can contribute plugins; agents can browse the shared catalog/read plugin descriptions; the employee chooses what and how to use, with the possibility to sell/develop/customize solutions. Security, trust, quality, permissions and discovery risks are explicitly open. |
 
 ### 1.4. What ProjAgent is not
 
@@ -581,6 +586,20 @@ adds/reorients:
   plus work surfaces — calendar, meetings archive, projects (Gantt↔Kanban),
   people/org, signals/inbox, approvals, settings. Simple language everywhere.
 
+**Work rules / rule-cited fuse (D19, ADR-0006):** a dedicated rules service
+stores plain-language employee rules (categories: role, communication,
+proactivity, tool preferences, approvals/risk, memory/privacy, formats,
+escalation), hard safety rules vs editable preferences, versioning/audit. Every
+action/decision passes a rule check/citation step; "why did you do that?"
+explains action + rules + sources; rules visible/editable in simple UI.
+See [`docs/WORK_RULES.md`](./WORK_RULES.md).
+
+**Harness compatibility (D20):** the agent reads harness capabilities and
+warns the employee honestly about limitations (e.g. OpenCode is dev-centric;
+some functions are hard / need Docker/extra setup). Start experiments on
+OpenCode; keep learnings/gaps list; migrate later to our own certified harness.
+The portable core remains agent work method/rules/skills/memory/tool layer.
+
 Deployment: **local-first, single-user desktop app** for v1; data in a local
 workspace; optional BYO cloud/local models; future team/company server mode
 (later). Harness implementation: do **not** build a custom harness now — use an
@@ -614,6 +633,15 @@ portable core (D17).
   documents, meetings/rituals, tools — compressing immersion from ~3–6 months
   to ~2–4 weeks; future scenario to design (knowledge sources, mentor
   involvement, stale/incorrect knowledge safeguards).
+- **External solutions/plugins catalog (D21):** shared catalog of external
+  tools/plugins (meeting recording, transcription, document tools, etc.) where
+  anyone can contribute; agents can browse/review plugin descriptions; the
+  employee chooses what/how to use; possible develop/sell/customize model.
+  Risks to resolve before building: supply-chain/code security, sandboxing and
+  permissions, plugin trust/quality/tests, prompt-injection through plugin
+  descriptions, discovery overload, support/licensing/billing, marketplace
+  governance; start with a small curated set of essential tools (e.g.
+  transcription) + a simple capability manifest, not an open marketplace.
 - **Agent-first planning and calendar surfaces** expand as needed; Outlook/
   Planograph/messengers remain external tools.
 
@@ -811,7 +839,13 @@ systems, 1C/Bitrix/Yandex); broader roles; company/on-prem mode.
     or third-party harnesses too?
 11. How do we test "understands its function / behaves as a colleague of a
     specific position" (evals/scenarios), and what is the first role/harness?
-12. What are the go/no-go criteria and timebox for the Slice A pilot?
+12. Work rules (D19): what is the exact hard-rule list vs editable preferences;
+    how company/admin policies interact with employee rules; how to keep rule
+    citations concise but auditable.
+13. External plugin catalog (D21): security/sandboxing/review model, plugin
+    manifest/capability metadata, trust/ratings, whether paid plugins are in
+    scope, and what the first curated plugins are (meeting transcription?).
+14. What are the go/no-go criteria and timebox for the Slice A pilot?
 
 ---
 
