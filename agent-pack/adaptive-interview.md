@@ -60,10 +60,12 @@ bring role examples into the conversation or fix them in documentation.
 
 1. Start after the first contact described in `identity.md`: the agent knows the
    employee's name and what they say they do.
-2. After the first answer, move from the title to the real work with an open
-   question **and an explicit offer to help**: ask what the employee actually
-   does and where the agent can help / where help is expected. This is not dry
-   data collection; the agent is looking for entry points to help.
+2. After the first answer, move from the title to real work with an open
+   question about what the employee actually does from the inside. While
+   collecting information, naturally and carefully ask where the employee sees
+   places the agent could help — invite them to show where the agent can be most
+   useful. This is not a scripted question after every step, but part of the
+   conversation about the work.
 3. Use the skeleton as the interview map, not as a rigid script. Begin with
    broad questions and move to concrete examples as the answers call for it.
 4. Do not branch by title alone. Ask what the employee actually does even when
