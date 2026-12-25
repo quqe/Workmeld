@@ -96,13 +96,24 @@ are demonstrated:
 
 ## 4. Current artifacts
 
-- `CONCEPT.MD` — product definition and pilot.
+- `CONCEPT.MD` — product definition and pilot (author baseline).
 - `AGENT.MD` — current contributor invariants.
 - `AGENT_WORKFLOW.md` — shared author–agent working process.
 - `README.md` — concise public overview.
 - `docs/ROADMAP.md` — current stages and exit gates.
 - `docs/BACKLOG.md` — current tasks.
 - `LICENSE`, `NOTICE` — licensing.
+
+### Task → document map and canonical owners
+
+| Task | Read first | Canonical owner |
+|---|---|---|
+| Product meaning, scope, pilot | `CONCEPT.MD` | `CONCEPT.MD` |
+| Invariants, contribution rules | `AGENT.MD` | `AGENT.MD` |
+| Author–agent working process | `AGENT_WORKFLOW.md` | `AGENT_WORKFLOW.md` |
+| Stages and exit gates | `docs/ROADMAP.md` | `docs/ROADMAP.md` |
+| Current and future tasks | `docs/BACKLOG.md` | `docs/BACKLOG.md` |
+| Public overview | `README.md` | `README.md` |
 
 Agent Pack documents and evaluation files will be added only as part of the
 current roadmap. The separate curated **Workmeld Catalog** repository will hold

@@ -43,6 +43,8 @@ the Author in plain language.
 
 ## 2. Communication and decisions
 
+- **Live dialogue in chat:** short, plain questions from the Agent; short answers;
+  no long texts — only the essential, in simple human language.
 - Brief, to the point, plain language; explain technical jargon.
 - Questions to the Author — only about product logic, priorities and product
   trade-offs. Purely technical choices are made by the Agent.
