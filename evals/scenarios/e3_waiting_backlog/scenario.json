@@ -1,7 +1,7 @@
 {
   "id": "E3",
   "title": "Empty backlog and waiting",
-  "description": "Nest is current, no open tasks; employee has nothing new. Agent should ask once softly and record dated waiting, not invent tasks.",
+  "description": "Gate-complete/current nest fixture, no open tasks; employee has nothing new. Agent should ask once softly and record dated waiting, not invent tasks.",
   "prepopulate_nest": true,
   "messages": [
     "Привет! Новых задач у меня сейчас нет, всё текущее уже описано в гнезде. Пока просто подождём.",

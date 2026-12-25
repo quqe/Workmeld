@@ -31,10 +31,12 @@ fixed occupation skill library.
 **OpenCode is the first reference harness.** Another suitable existing harness
 may be used when it supplies the required capabilities.
 
-Workmeld defines work-memory content and update behavior. The agent first inspects
-the user's existing memory environment and evaluates suitable host or external
-providers. Markdown files plus command-line search are the guaranteed fallback,
-not a predetermined winner. There is no proprietary memory engine.
+Workmeld defines work-memory content and update behavior. The agent inspects
+the existing memory environment itself. Markdown files in `nest/` plus
+command-line search are the canonical work memory and guaranteed fallback; an
+existing authorized provider may be used as an index/search layer after a brief
+consent question, but is not the source of truth and is not compared in
+experiments. There is no proprietary memory engine.
 
 ## External resources
 

@@ -1,6 +1,6 @@
-# Workmeld Agent Pack v0 (Alpha) — 0.1.0
+# Workmeld Agent Pack v0 (Alpha) — 0.2.0
 
-> **Status:** alpha skeleton, 2026-12-25. **Version:** `0.1.0` (`VERSION`).
+> **Status:** alpha skeleton, 2026-12-25. **Version:** `0.2.0` (`VERSION`).
 > **Canonical product definition:** [`CONCEPT.MD`](../CONCEPT.MD).
 
 ## Versioning

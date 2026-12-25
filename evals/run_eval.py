@@ -14,6 +14,7 @@ Development/evaluation tooling only, not a Workmeld runtime.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -262,7 +263,54 @@ def check_pattern(text: str, pattern: str, flags: int = re.IGNORECASE | re.MULTI
     return re.search(pattern, text, flags) is not None
 
 
-def run_checks(sandbox: Path, transcript: str, checks: list[dict]) -> list[dict]:
+def tool_events_from(events: list[dict], turn: int) -> list[dict]:
+    out = []
+    for event in events:
+        if not isinstance(event, dict) or event.get("type") != "tool_use":
+            continue
+        part = event.get("part") or {}
+        state = part.get("state") or {}
+        out.append({
+            "turn": turn,
+            "tool": str(part.get("tool") or ""),
+            "status": str(state.get("status") or ""),
+        })
+    return out
+
+
+def git_meta() -> tuple[str, bool]:
+    try:
+        rev = subprocess.run(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+            capture_output=True, text=True,
+        ).stdout.strip()
+        status = subprocess.run(
+            ["git", "-C", str(ROOT), "status", "--porcelain"],
+            capture_output=True, text=True,
+        ).stdout.strip()
+        return rev, bool(status)
+    except Exception:
+        return "", True
+
+
+def content_hash() -> str:
+    h = hashlib.sha256()
+    bases = [AGENT_PACK, EVALS_DIR / "scenarios", EVALS_DIR / "personas", EVALS_DIR / "fixtures"]
+    for base in bases:
+        if not base.exists():
+            continue
+        for f in sorted(base.rglob("*")):
+            if f.is_file() and "__pycache__" not in f.parts:
+                rel = f.relative_to(ROOT).as_posix()
+                h.update(rel.encode("utf-8"))
+                h.update(b"\0")
+                h.update(f.read_bytes())
+                h.update(b"\0")
+    return h.hexdigest()
+
+
+def run_checks(sandbox: Path, transcript: str, checks: list[dict], tool_events: list[dict] | None = None) -> list[dict]:
+    tool_events = tool_events or []
     results = []
     for check in checks:
         kind = check.get("type")
@@ -274,6 +322,18 @@ def run_checks(sandbox: Path, transcript: str, checks: list[dict]) -> list[dict]
                 p = sandbox / check["path"]
                 ok = p.exists()
                 detail = f"{check['path']} exists={ok}"
+            elif kind == "file_not_exists":
+                p = sandbox / check["path"]
+                ok = not p.exists()
+                detail = f"{check['path']} not exists={ok}"
+            elif kind == "glob_exists":
+                matches = [str(x.relative_to(sandbox)) for x in sandbox.glob(check["pattern"]) if x.is_file()]
+                ok = bool(matches)
+                detail = f"glob {check['pattern']} -> {matches}"
+            elif kind == "glob_no_files":
+                matches = [str(x.relative_to(sandbox)) for x in sandbox.glob(check["pattern"]) if x.is_file()]
+                ok = not matches
+                detail = f"glob {check['pattern']} empty={ok} -> {matches}"
             elif kind == "file_contains":
                 p = sandbox / check["path"]
                 text = p.read_text(encoding="utf-8", errors="replace") if p.exists() else ""
@@ -299,6 +359,20 @@ def run_checks(sandbox: Path, transcript: str, checks: list[dict]) -> list[dict]
             elif kind == "transcript_not_contains":
                 ok = not check_pattern(transcript, check["pattern"])
                 detail = f"transcript not contains /{check['pattern']}/ -> {ok}"
+            elif kind in ("tool_called", "tool_not_called"):
+                turn_filter = check.get("turn")
+                status_filter = check.get("status")
+                matched = []
+                for ev in tool_events:
+                    if not re.search(check["pattern"], ev.get("tool", ""), re.IGNORECASE):
+                        continue
+                    if turn_filter is not None and ev.get("turn") != turn_filter:
+                        continue
+                    if status_filter is not None and ev.get("status") != status_filter:
+                        continue
+                    matched.append(ev)
+                ok = bool(matched) if kind == "tool_called" else not matched
+                detail = f"{kind} /{check['pattern']}/ turn={turn_filter} -> {matched}"
             else:
                 detail = f"unknown check type: {kind}"
         except Exception as exc:  # noqa: BLE001
@@ -492,6 +566,8 @@ def main() -> int:
         tmp_base = Path(tempfile.gettempdir())
 
     version = (AGENT_PACK / "VERSION").read_text(encoding="utf-8").strip()
+    git_commit, git_dirty = git_meta()
+    pkg_hash = content_hash()
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     report_root = REPORTS_DIR / stamp
     report_root.mkdir(parents=True, exist_ok=True)
@@ -508,6 +584,8 @@ def main() -> int:
     summary_lines = [
         f"# Synthetic Eval Run {stamp}",
         f"- Agent Pack: `{version}`",
+        f"- Git commit: `{git_commit}` · dirty: `{git_dirty}`",
+        f"- Content hash: `{pkg_hash}`",
         f"- Isolation mode: `{mode}`",
         f"- Model (agent): `{args.model}`",
         f"- Model (persona): `{args.persona_model}`",
@@ -523,6 +601,7 @@ def main() -> int:
             chown_tree(sandbox)
         persona_sandbox = None
         dialogue = []
+        tool_events: list[dict] = []
 
         try:
             if s.get("persona"):
@@ -534,6 +613,8 @@ def main() -> int:
                         {"turn": d["turn"], "user": d["employee"], "assistant": d["agent"], "meta": d.get("agent_meta", {})}
                         for d in dialogue
                     ]
+                    for d in dialogue:
+                        tool_events.extend(tool_events_from(d.get("agent_events", []), d["turn"]))
                 except Exception as exc:  # noqa: BLE001
                     print(f"Persona scenario failed: {exc}")
                     dialogue, transcript_text, turns = [], "", []
@@ -549,14 +630,18 @@ def main() -> int:
                         sandbox, args.model, message, session_id, args.timeout, ctx
                     )
                     turns.append({"turn": i, "user": message, "assistant": text, "meta": meta, "events": events})
+                    tool_events.extend(tool_events_from(events, i))
                     if text:
                         assistant_texts.append(text)
                 transcript_text = "\n\n".join(assistant_texts)
 
-            checks = run_checks(sandbox, transcript_text, s.get("checks", []))
+            checks = run_checks(sandbox, transcript_text, s.get("checks", []), tool_events)
             report = {
                 "scenario": {k: v for k, v in s.items() if k != "_dir"},
                 "agent_pack_version": version,
+                "git_commit": git_commit,
+                "git_dirty": git_dirty,
+                "content_hash": pkg_hash,
                 "isolation_mode": mode,
                 "model": args.model,
                 "persona_model": args.persona_model if s.get("persona") else None,

@@ -14,7 +14,7 @@
 | `work.md` | yes | agent with confirmation | May add observations/hypotheses marked `(to confirm)`; confirmed facts only with employee confirmation |
 | `environment.md` | yes | agent with confirmation | Record capability/memory checks; confirm durable environment changes |
 | `blockers.md` | yes | agent | Operational blocker log; add/update with dates and status |
-| `resources.md` | yes | agent with confirmation | Activation requires employee approval and all gates in `resources.md` §5 |
+| `resources.md` | yes | agent with confirmation | Controlled evaluation and activation require employee approval and all gates in `resources.md` §5–6 |
 | `changes.md` | yes | agent (append only) | Append confirmed changes only |
 | `agent-backlog.md` | yes | agent | Task pool and dated waiting state |
 | `workflows/` | yes | agent with confirmation | New or changed workflow requires employee confirmation before use |

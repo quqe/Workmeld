@@ -15,7 +15,7 @@ a workflow. Validate one real workflow before expanding.
   - agent identity and working relationship;
   - adaptive interview;
   - work-memory structure, provenance and correction rules;
-  - memory-environment discovery and candidate evaluation plan;
+  - memory-environment discovery and provider consent plan;
   - function/task decomposition;
   - curated catalog schema and resource discovery, evaluation and activation rules;
   - user-specific workflow template;
@@ -31,8 +31,9 @@ a workflow. Validate one real workflow before expanding.
 - **Run:**
   - load the Agent Pack through existing OpenCode mechanisms on Windows 11;
   - verify authorized model and required host capabilities;
-  - inspect the memory environment and compare the fallback with suitable existing
-    providers using the same operations;
+  - inspect the memory environment; use an existing authorized provider with
+    consent as an index/search layer over canonical Markdown in `nest/` or use
+    Markdown + search; no provider comparison experiments;
   - conduct the real author interview;
   - produce and confirm work memory v0;
   - let the user select one actual recurring or painful task;

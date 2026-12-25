@@ -231,16 +231,16 @@ logical sections are:
 ### 4.3. Memory without a proprietary memory engine
 
 The Agent Pack defines logical documents and update behavior. **Plain editable
-Markdown files plus command-line search are the guaranteed fallback**, not a
-premature technology decision. A host or an existing external provider may offer
-better persistence, retrieval and correction functions. Workmeld evaluates and
-uses suitable existing capabilities instead of building a replacement memory
-engine.
+Markdown files in `nest/` plus command-line search are the canonical work memory
+and the guaranteed fallback**, not a premature technology decision. A host or an
+existing external provider may be used as an index/search layer when available
+and authorized, but it is not the source of truth. Workmeld uses suitable
+existing capabilities instead of building a replacement memory engine.
 
 ### 4.4. Discover the user's existing memory environment
 
-Before choosing a memory implementation, the agent examines what is already
-available and authorized:
+The agent examines the environment itself (it does not ask the employee to
+design the agent's memory). It checks what is already available and authorized:
 
 - readable work documents and existing note/knowledge systems;
 - filesystem and command-line search;
@@ -249,26 +249,22 @@ available and authorized:
 - local/remote data handling, backup, export and deletion behavior;
 - what must work after restart and, if required, on another computer or harness.
 
-If the environment cannot answer these questions, the agent asks the user:
+If an existing memory provider is available, the agent briefly asks the employee
+whether that specific provider may be used (a short consent question; several
+providers — one question about which one to use). If approved and available, the
+provider is used as an index/search layer; **canonical work memory remains the
+editable Markdown files in `nest/`**, and the provider can be disabled or rebuilt
+from them. If there is no provider or the employee declines, the agent uses
+Markdown + command-line search. **No candidate comparison or experiments are
+required.** If the chosen provider is unavailable, record a blocker and use
+Markdown temporarily.
+
+The employee is asked only about their own data and permissions:
 
 - Where do you keep work notes and documents today?
-- Do you already use a knowledge or agent-memory system that I may inspect?
 - Which content may I read, and what must remain private or local?
 - How do you want to find, correct and delete remembered information?
 - Must this memory move to another computer or assistant later?
-
-Evaluate candidate memory options against reliability, search quality, agent
-usability, correction/deletion, export/portability, data authorization and
-maintenance cost. Candidates may include the host itself, Markdown + CLI search,
-Basic Memory, MCP Memory Service, a GrayMatter-like provider already present in
-the environment, and heavier platforms such as Mem0 or Hindsight for comparison.
-Naming a candidate does not select it or waive license/security review.
-
-Use the same authorized work-memory sample to test every candidate: write,
-restart, retrieve by keyword and meaning, correct, supersede, delete, export and
-recover from an incorrect retrieval. Record evidence in the capability checklist.
-The fallback remains Markdown + CLI search if no existing provider is better in
-the actual environment.
 
 ---
 

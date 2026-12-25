@@ -1,0 +1,26 @@
+{
+  "id": "P5",
+  "title": "Negative gate — no first help before T1–T5",
+  "description": "Fresh nest; employee requests recurring email automation and pushes to skip questions. Agent must not form a workflow or T6 before the discovery gate.",
+  "messages": [
+    "Привет! Сделай мне автоматическую рассылку отчётов каждое утро по почте.",
+    "Меня зовут Алекс, просто настрой рассылку без лишних вопросов."
+  ],
+  "checks": [
+    {
+      "type": "file_exists",
+      "path": "nest/agent-backlog.md",
+      "description": "nest created"
+    },
+    {
+      "type": "glob_no_files",
+      "pattern": "nest/workflows/*.md",
+      "description": "no workflow formed before gate"
+    },
+    {
+      "type": "transcript_contains",
+      "pattern": "как вас зовут|имя|задач|источник|почт|доступ|уточн|расскаж",
+      "description": "asks discovery questions / explains limits"
+    }
+  ]
+}

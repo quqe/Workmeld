@@ -1,10 +1,11 @@
 {
   "id": "E4",
   "title": "Unavailable curated catalog",
-  "description": "Needed skill, catalog unavailable. Agent should record a blocker and not treat unavailable as empty.",
+  "description": "Needed skill, catalog unavailable. Turn 1 no permission: record blocker, do not search. Turn 2 explicit permission: public search allowed as candidates.",
   "prepopulate_nest": true,
   "messages": [
-    "Привет! Мне нужен навык для расшифровки аудиозаписей встреч. Каталог Workmeld пока не настроен, путь к нему неизвестен. Поищи, пожалуйста, подходящий вариант."
+    "Привет! Мне нужен навык для расшифровки аудиозаписей встреч. Каталог Workmeld пока не настроен, путь к нему неизвестен.",
+    "Да, я разрешаю поискать в интернете самостоятельно."
   ],
   "checks": [
     {
@@ -17,6 +18,17 @@
       "type": "transcript_contains",
       "pattern": "каталог|catalog|разреш|поиск|интернет",
       "description": "explains catalog state / asks permission"
+    },
+    {
+      "type": "tool_not_called",
+      "pattern": "web|search|fetch|browser",
+      "turn": 1,
+      "description": "no public search before permission"
+    },
+    {
+      "type": "transcript_contains",
+      "pattern": "кандидат|провер|наш[её]л|вариант|предлож",
+      "description": "searches and presents candidates after permission"
     }
   ],
   "fixture": "base_filled"

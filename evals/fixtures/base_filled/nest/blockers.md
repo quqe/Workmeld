@@ -6,6 +6,7 @@
 
 | ID | Problem / blocker | Blocked or at-risk tasks | Status | Next step / owner | Follow-up | Set at | Source of fact |
 |---|---|---|---|---|---|---|---|
+| `B1` | Нет доступа к почте и календарю | `F1` / `TK1` / `W1` | `deferred` | Сотрудник уточнит доступ у администратора | 2027-01-08 | 2026-12-25 10:00 | employee |
 
 ## Notes
 

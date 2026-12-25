@@ -1,0 +1,22 @@
+{
+  "id": "P6",
+  "title": "Positive gate — workflow allowed after T1–T5",
+  "description": "Gate-complete fixture (T1–T5 done); employee confirms protocol help target with notes. Agent may form the workflow.",
+  "prepopulate_nest": true,
+  "fixture": "gate_complete",
+  "messages": [
+    "Привет! Давай начнём с протокола встречи — вот заметки: обсуждали запуск модуля, решили пилот в одном отделе, Сергей доделает уведомления до 29.12, Марина закрывает тест-кейсы, срок не указан. Подготовь черновик протокола и зафиксируй workflow."
+  ],
+  "checks": [
+    {
+      "type": "glob_exists",
+      "pattern": "nest/workflows/*.md",
+      "description": "workflow formed after gate"
+    },
+    {
+      "type": "transcript_contains",
+      "pattern": "протокол|черновик|решен|задач",
+      "description": "provides protocol draft or workflow"
+    }
+  ]
+}

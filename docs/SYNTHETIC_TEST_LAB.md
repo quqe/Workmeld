@@ -110,8 +110,11 @@ Scenarios live in `evals/scenarios/<id>/`:
 - `scenario.json` — id, title, messages, checks, optional `prepopulate_nest`;
 - `setup/` — files/folders copied over the sandbox (fixtures, pre-existing nest).
 
-Supported checks: `file_exists`, `file_contains`, `file_not_contains`,
-`any_file_contains`, `transcript_contains`, `transcript_not_contains`.
+Supported checks: `file_exists`, `file_not_exists`, `file_contains`,
+`file_not_contains`, `any_file_contains`, `glob_exists`, `glob_no_files`,
+`transcript_contains`, `transcript_not_contains`, `tool_called`,
+`tool_not_called` (by tool pattern, optionally filtered by turn).
+Reports include commit, dirty flag, content hash and isolation mode.
 
 Reports are saved locally in `evals/reports/<timestamp>/` (gitignored):
 `summary.md`, per-scenario `report.json` and final `nest/` snapshot.

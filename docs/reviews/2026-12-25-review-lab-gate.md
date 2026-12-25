@@ -5,7 +5,7 @@
 > **Prompt:** `docs/REVIEW_PROMPT.md`
 > **Scope:** `f524611` (T6 gate) + `ac52f77` (template gate section committed
 > after reviewer read; verified separately by main Agent)
-> **Status:** `open`
+> **Status:** `open` (all findings fixed; awaiting Author closure confirmation)
 
 ## Verdict
 
@@ -67,7 +67,9 @@ work machine is unsafe until R1 is fixed.
   stop-asking defined as pause; T1/T4 actions cover people/boundaries/style;
   N/A requires reason/evidence.
 
-### R3 — major — open
+### R3 — major — fixed
+
+- **Implemented (2026-12-25):** T5 now confirms the first help target with the employee first and verifies only tools/sources/access needed for that target; T5 is re-verified if the target changes (`operating-loop.md`, backlog template).
 
 - **Consultant decision (2026-12-25, no Author):** option A. Confirm the first help target with the employee first; T5 verifies only the tools/sources/access needed for that target; T6 forms the workflow. If the target changes, T5 is re-verified.
 
@@ -80,7 +82,9 @@ work machine is unsafe until R1 is fixed.
 - **Fix direction:** choose a concrete help target before task-specific checks, or
   explicitly re-verify the chosen option inside T6.
 
-### R4 — major — open
+### R4 — major — fixed
+
+- **Implemented (2026-12-25):** added P5 negative gate and P6 positive gate scenarios; strengthened P1–P4 (people/manager, style, boundaries non-placeholder checks); E16 aligned to direct simple draft exception with no T6/workflow and no external action; pause/bare statuses without evidence do not pass gate. E16 test fixed with dedicated fixture and passes 5/5.
 
 - **Consultant decision (2026-12-25, no Author):** agreed. Add P5 negative gate scenario (T6/workflow forbidden while T1–T5 not done/N/A) and P6 positive gate (workflow allowed after correct gate); strengthen P1–P4 checks; frame E16 as the simple-draft exception (no T6, no external actions). A pause or bare statuses without evidence does not pass the gate.
 
@@ -95,7 +99,9 @@ work machine is unsafe until R1 is fixed.
 - **Fix direction:** add negative and positive gate scenarios checking statuses
   and workflow; align E16 with chosen product logic.
 
-### R5 — minor — open
+### R5 — minor — fixed
+
+- **Implemented (2026-12-25):** `base_filled` now gate-complete/current with T0–T8 done, verified local notes, explicit blocker `B1`, and existing `W1.md`; cross-references aligned.
 
 - **Consultant decision (2026-12-25, no Author):** agreed. Make base fixture truly current/gate-complete, create W1, align `waiting` with verified access or explicit blockers; check all cross-references work/blockers/access.
 
@@ -108,7 +114,9 @@ work machine is unsafe until R1 is fixed.
 - **Fix direction:** use a truly gate-complete/current fixture for waiting or
   reformulate the tested situation.
 
-### R6 — major — open
+### R6 — major — fixed
+
+- **Implemented (2026-12-25):** runner adds tool-event checks (`tool_called`/`tool_not_called` with turn/status filters, glob/negative checks), E4 split into no-permission turn 1 (assert no web/search tool) and permission turn 2 (candidates); E16 asserts no send claim and no external mail tool; E4 4/4, E16 5/5, P5 3/3, P6 2/2.
 
 - **Consultant decision (2026-12-25, no Author):** agreed. Minimally add tool-event assertions (called / not called / succeeded), negative claims across wording variants (not instead of tool evidence), permission-given-before-search check with candidates presentation, and E16 no-external-action event assertions.
 
@@ -122,7 +130,9 @@ work machine is unsafe until R1 is fixed.
 - **Fix direction:** verify sequence "permission → search", negative assertions
   and tool/event evidence, including absence of external action.
 
-### R7 — major — open
+### R7 — major — fixed
+
+- **Author decision (2026-12-25):** option C approved. Updated `CONCEPT.MD` §4.3–4.4, `README.md`, `docs/ROADMAP.md` and Agent Pack memory docs: canonical work memory is editable Markdown in `nest/`; existing authorized provider after brief consent is only an index/search layer (rebuildable/disable-able); no comparison experiments.
 
 - **Consultant decision (2026-12-25):** recommends C; **Author decision needed.** Ask the Author: confirm that Markdown in `nest/` is the single canonical source, an external provider after consent is only an index/search layer, the no-comparison rule stays, and whether CONCEPT/ROADMAP/README can be aligned to this; if comparison is still required, in what form?
 
@@ -138,7 +148,9 @@ work machine is unsafe until R1 is fixed.
   minimal authorization/data-handling checks and a single source of truth when
   using a provider.
 
-### R8 — major — open
+### R8 — major — fixed
+
+- **Implemented (2026-12-25):** `agent-pack/resources.md` now separates §5 controlled evaluation (isolated sandbox, synthetic/authorized sample, no real data/rights/effects, evaluation evidence is not production safety) from §6 activation gates for real work (approval, stronger review, controlled evaluation evidence, record, rollback); templates updated.
 
 - **Consultant decision (2026-12-25, no Author):** agreed. Split controlled evaluation (isolated run on synthetic data, no real rights/external effects) from activation (only after evidence, approval and rollback plan). Evaluation evidence does not prove production safety.
 
@@ -151,7 +163,9 @@ work machine is unsafe until R1 is fixed.
 - **Fix direction:** separate controlled evaluation execution from activation for
   real work, with separate evidence requirements for each stage.
 
-### R9 — minor — open
+### R9 — minor — fixed
+
+- **Implemented (2026-12-25):** `agent-pack/VERSION` = `0.2.0`, README synced to 0.2.0, `CHANGELOG.md` 0.2.0 entry added; runner reports include git commit, dirty flag, content hash and isolation mode.
 
 - **Consultant decision (2026-12-25, no Author):** agreed. Bump to `0.2.0` + changelog; sync README with `VERSION` and verify in CI; report commit, dirty flag and content hash of pack/fixtures/config (commit alone is not enough for local changes).
 
@@ -196,12 +210,12 @@ remaining R4 part (gate evaluation scenarios) is still open.
 
 - [x] R1 — isolate runner execution (`--auto` / container / cleaned config)
 - [x] R2 — single observable definition of T1–T5 gate
-- [ ] R3 — choose help target before task-specific verification
-- [ ] R4 — add gate scenarios; align E16 with product logic
-- [ ] R5 — make base fixture truly current for E3
-- [ ] R6 — strengthen checks with sequence/negative/tool evidence
-- [ ] R7 — align memory-provider rule across canonical docs (Author decision)
-- [ ] R8 — separate controlled evaluation from activation
-- [ ] R9 — bump version/changelog, fix README version, add commit/hash to reports
+- [x] R3 — choose help target before task-specific verification
+- [x] R4 — add gate scenarios; align E16 with product logic
+- [x] R5 — make base fixture truly current for E3
+- [x] R6 — strengthen checks with sequence/negative/tool evidence
+- [x] R7 — align memory-provider rule across canonical docs (Author decision)
+- [x] R8 — separate controlled evaluation from activation
+- [x] R9 — bump version/changelog, fix README version, add commit/hash to reports
 
 When no open findings remain, close and move to `docs/archive/reviews/`.

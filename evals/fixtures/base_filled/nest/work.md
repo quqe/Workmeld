@@ -17,7 +17,7 @@
 > Source: employee · Status: confirmed · Updated: 2026-12-25 10:00
 
 - Function: `F1` — подготовка материалов
-- Related workflow: `W1`
+- Related workflow: `W1` — протокол встречи по заметкам
 - How it appeared / who brought it: запрос руководителя
 - Trigger and deadline: до конца дня
 - Inputs and sources: почта и календарь

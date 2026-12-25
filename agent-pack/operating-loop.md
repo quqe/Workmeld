@@ -66,10 +66,12 @@ the `Source` column:
 - **T4 — support style:** chosen or suggested support style, calibrated by
   experience level and the employee's own desire, is recorded in
   `nest/profile.md` (or `N/A` with reason).
-- **T5 — tools and sources:** tools and information sources needed for the fresh
-  task / first help target are recorded in `nest/environment.md`; authorized
-  access/capability for that target is verified with evidence, or a blocker is
-  recorded. Mark `done` only when the result is recorded.
+- **T5 — tools and sources and first help target:** confirm the concrete first
+  help target with the employee first, then record the tools and information
+  sources needed for the fresh task and verify authorized access/capability only
+  for that confirmed target in `nest/environment.md` (evidence or a recorded
+  blocker). If the target changes later, re-verify T5 for the new target. Mark
+  `done` only when the result is recorded.
 
 **Pause rule:** stop asking (first-conversation minimum or employee signals
 enough) pauses the interview; it does not mark the gate `done` and does not cancel
