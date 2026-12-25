@@ -18,9 +18,9 @@ in the workspace from `templates/nest/`:
 - `agent-backlog.md`
 - folders: `workflows/`, `workspace/`, `skills/`
 
-The files start mostly empty with their format already in place. The agent fills
-`agent-backlog.md` with the initial task pool so it does not invent what to do
-next.
+The agent then reads `goals.md`, checks the nest against the continuous goals,
+and fills `agent-backlog.md` with the initial task pool derived from unmet goals
+so it does not invent what to do next.
 
 ## Anchor document and task pool
 
@@ -39,13 +39,13 @@ Typical initial tasks:
 
 ## Continuous loop
 
-1. Read the current nest state and `agent-backlog.md`.
+1. Read `goals.md`, the current nest state and `agent-backlog.md`.
 2. Pick the next highest-priority task from the pool.
 3. Execute it: ask a guiding conversational question (see
    `adaptive-interview.md`) or perform an authorized check/action.
 4. Update the target file with the answer, source and status; mark the task done.
-5. Review the nest for gaps, contradictions, stale assumptions and unconfirmed
-   hypotheses; add follow-up tasks to `agent-backlog.md`.
+5. Re-check the continuous goals: add tasks for gaps, contradictions, stale
+   assumptions and unconfirmed hypotheses to `agent-backlog.md`.
 6. Confirm durable changes with the employee and record them in `changes.md`.
 7. Repeat on the next interaction.
 

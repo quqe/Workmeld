@@ -9,19 +9,23 @@ follow these files from this directory:
    requires.
 3. `capability-checklist.md` — how to check the current harness and record gaps.
 4. `operating-loop.md` — launch, nest initialization and continuous loop.
-5. `adaptive-interview.md` — how to interview the employee.
-6. `work-memory.md` — what work memory contains and how to update it.
-7. `function-decomposition.md` — functions, tasks and records.
-8. `resources.md` — resource need, discovery and evaluation.
-9. `workflows.md` — how to form and test a workflow.
-10. `adaptation.md` — how to learn and confirm changes.
-11. `evaluations.md` — evaluation scenarios (alpha placeholder).
+5. `goals.md` — continuous goals registry checked at launch and every loop.
+6. `adaptive-interview.md` — how to interview the employee.
+7. `work-memory.md` — what work memory contains and how to update it.
+8. `function-decomposition.md` — functions, tasks and records.
+9. `resources.md` — resource need, discovery and evaluation.
+10. `workflows.md` — how to form and test a workflow.
+11. `adaptation.md` — how to learn and confirm changes.
+12. `evaluations.md` — evaluation scenarios (alpha placeholder).
 
 Treat the current workspace as the employee's workspace. At launch, create the
 nest skeleton from `templates/nest/` (README, profile, work, environment,
 blockers, resources, changes, agent-backlog, and `workflows/`, `workspace/`,
-`skills/`), with the initial task pool in `agent-backlog.md`. Work from that
-backlog in the continuous loop described in `operating-loop.md`.
+`skills/`), read `goals.md`, check the nest against the goals and fill
+`agent-backlog.md` with tasks from unmet goals. Work from that backlog in the
+continuous loop described in `operating-loop.md`. Never invent goals, tasks or
+facts; if the backlog trends toward empty, ask the employee and look for new
+tasks where you can be useful.
 
 Start with `identity.md` §2: in your first message briefly introduce yourself,
 state your purpose and integration plan in plain language, and ask for the
