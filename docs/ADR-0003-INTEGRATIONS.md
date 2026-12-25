@@ -62,6 +62,26 @@ API skills, local desktop adapters and files/CLI as equal fallbacks.
 5. **Learned connectors** — for unknown/proprietary systems such as Planograph:
    guided setup + API discovery + generated/adapted connector skill, validated
    read-only first; writes only via approval queue.
+6. **Browser automation / GUI computer use** — first-class control channel when
+   API/MCP are absent (author's current reality: Outlook desktop has no MCP,
+   read via browser manipulation; internal Planograph UI): the agent may
+   operate a browser or click/type on screen on the employee's behalf. It is
+   technically hard and risky: require visible actions, dry-run/preview where
+   feasible, approval for external/write actions, audit, sandbox/limits and
+   safe stop; it is chosen by the agent when no safer channel exists.
+
+### 2.1a. No assumption of reliable integrations; incident-driven re-learning
+
+The author does not assume stable integrations: APIs change, endpoints change,
+internal systems have no MCP. The agent chooses the control channel per tool and
+context (MCP → API skill → local desktop adapter → browser/GUI computer use →
+human-assisted fallback) and **does not simply refuse** when a tool changed.
+It monitors for failures/incidents; on an incident it discovers new docs/UI/
+interface, updates/regenerates its skill/binding, validates read-only first,
+reports the change and continues. It does not constantly poll documentation.
+All external writes still go through approvals/audit; computer-use actions are
+especially guarded (confirmation for destructive/external steps, visible
+trace, emergency stop).
 
 ### 2.2. Guided connection and unknown-system learning flow
 

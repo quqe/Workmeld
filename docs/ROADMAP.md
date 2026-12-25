@@ -14,9 +14,11 @@ previous one proves value.
 - **Goal:** turn the author's vision into a testable agent core.
 - **Build (documents only):** work-profile & work-goals model; continuous
   work-context assessment loop spec (signals, adaptation, boundaries);
-  Harness Context Manifest v0; agent rulebook/skills + capability catalog v0;
-  onboarding interview script; tool-binding map (Outlook desktop, Planograph);
-  Slice A scope and go/no-go criteria; one-page roadmap.
+  Harness Context Manifest v0 incl. environment assessment/capability gaps;
+  agent rulebook/skills + capability catalog v0; onboarding interview script;
+  tool-binding/control-channel model (API/MCP/browser/GUI computer use,
+  incident-driven re-learning); Slice A scope and go/no-go criteria; one-page
+  roadmap.
 - **Exit gate:** author confirms the concept and Slice A scope.
 
 ## Stage 1 — Personal assistant alpha (Slice A)
@@ -25,7 +27,8 @@ previous one proves value.
   project work, local-first, single user.
 - **Build:** thin desktop harness + agent rules/skills; adaptive onboarding
   (role, tasks, goals, tools) + continuous work-context assessment and profile/
-  goal updates; Microsoft Outlook
+  goal updates; environment assessment and control-channel choice (API/MCP/
+  browser/GUI computer use where needed, approvals); Microsoft Outlook
   desktop read (calendar/mail) + meeting brief + draft invite/message →
   approval → publish; Planograph learned connector (read projects/tasks/
   milestones); SQLite memory graph + transcript/document ingestion → decisions/

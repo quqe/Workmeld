@@ -131,6 +131,7 @@ decisions (§6).
 | D9 | **Product unit = ready-made work agent + standard ProjAgent harness (ADR-0005).** The agent carries built-in knowledge/rules/skills of how to help an employee work and achieve work goals; the harness is the standardized personal environment it lands in (profile/org/projects, memory graph, tool bindings, approvals, surfaces). The agent "recognizes" the harness context and adapts; it comes to the employee's computer via the installed harness; human decides, agent organizes. |
 | D10 | **Work goals = the tasks an employee performs at their workplace, discovered adaptively and updated continuously.** Every position has a recognizable scope of work, but it varies per person (roles may be combined, scope may expand). The agent interviews the user at start to build their individual set of tasks/goals and continues collecting/refining it during work: new tasks/questions may signal expanded responsibilities → agent proposes new functions/capabilities/bindings and updates the work profile. Never assume a fixed role dictionary; always confirm with the employee. |
 | D11 | **Continuous work-context awareness is a first-class, permanent agent responsibility (not just onboarding).** One of the agent's core functions is to continuously assess what the employee it assists is doing and which goals/tasks they are solving, and to adapt its work profile, priorities, suggestions, functions and behavior to that. Boundaries: it is assistance context, not performance scoring or surveillance; assessment happens within granted access, is visible/confirmable, and can be paused; the agent proposes changes, the employee confirms; no reports to managers about employee performance. |
+| D12 | **Agent self-identity, harness-environment assessment and universal tool control.** The agent is a ready-made work assistant with a clear purpose ("I help an employee at their workplace; I learn what they do and help them reach work goals"). Waking up in a harness, it assesses the harness environment: its capabilities/limitations, which tools exist, which critical tools are missing and which functions cannot be achieved (e.g. no real browser access). The agent does not assume reliable integrations: it chooses how to control each application itself — API, MCP, browser automation or GUI/computer use (clicking on screen) — and on incidents (API changed, tool broke) discovers new docs and updates its skills. External actions remain behind approvals. |
 
 ### 1.4. What ProjAgent is not
 
@@ -441,6 +442,12 @@ the worker achieve their work goals.
   that; it helps achieve goals: clarify, break down, prepare, remind, track,
   report, suggest next steps. It suggests and prepares; the human decides; it
   is assistance context, not performance scoring or surveillance.
+- **Self-identity and environment awareness** — the agent knows its purpose
+  ("I am an employee's work assistant; I learn what the worker does and help
+  them reach work goals"). Landing in a harness, it assesses the harness
+  environment: capabilities and limitations, existing/missing tools, functions
+  it cannot achieve, and decides how to control each application itself (API,
+  MCP, browser automation, GUI/computer use).
 - **"Comes to the computer"** — v1: the employee installs the app; the agent
   starts in a fresh harness and bootstraps through onboarding. Future:
   company/IT may provision a harness/agent onto an employee's computer with
@@ -455,7 +462,41 @@ the worker achieve their work goals.
   user-controlled connections and data, approvals for external actions, no
   surveillance.
 
-### 3.6. First tools
+### 3.6. Agent wakes up in a harness: environment assessment and universal tool control
+
+The author's framing (2026-12-25): the product wakes up in a harness, understands
+where it works, assesses the harness environment first — which tools exist,
+which are missing/critical, which functions it cannot achieve (e.g. the current
+harness cannot provide real browser access) — and then acts accordingly.
+
+- **Harness capability/limitation assessment** is part of the harness context
+  manifest and the agent's startup routine: available surfaces/access, existing
+  tool bindings, missing critical tools, constraints, and functions currently
+  unreachable. The agent reports gaps in plain language and proposes how to
+  close them (learn a tool, connect an app, ask for access, use another
+  channel).
+- **No assumption of reliable integrations.** The author's real work today:
+  Outlook desktop has no MCP; the agent reads it via browser manipulation;
+  Planograph is internal; APIs change. In the product's future the author does
+  not assume stable integrations at all: the agent must find how to operate
+  each application itself — API, MCP, browser automation, or GUI/computer use
+  ("click on the screen for me").
+- **Universal control channels** (in preference order decided by the agent per
+  tool/context, not hardcoded in core): MCP → API skill → browser automation →
+  GUI/computer use (clicking/typing on screen) → human-assisted fallback.
+  Computer use is a first-class capability where APIs/MCP are absent, not an
+  afterthought; it is technically hard and risky (wrong clicks, security), so
+  it runs with approvals/dry-runs where possible, visible actions and audit.
+- **Incident-driven re-learning.** The agent does not constantly re-read docs;
+  on an incident/change (API changed, UI changed, call failed) it discovers the
+  new docs/interface, updates its skill/connector, validates read-only first,
+  and reports what changed. It must not simply tell the employee "I can't do
+  that" because a tool changed.
+- **Skills/tooling box.** Agent = assistant knowledge/rules/prompts + memory
+  (GrayMatter-like) + skills/tool playbooks, packaged so it can be placed into
+  a harness ("box") and start working there.
+
+### 3.7. First tools
 
 | Tool | First target (draft) | Integration approach (concept) |
 |---|---|---|
@@ -614,6 +655,7 @@ corporate tools and context** — starting with the author's own project work.
 | Scope creep | The vision pulls in calendar, planner, memory, messengers, wizards, network | Strict Slice A non-goals; depth in one project loop first |
 | Memory accuracy/privacy | Email/calendar/meeting data is sensitive; errors erode trust | Citations, `(to confirm)`, corrections, approvals, audit, privacy scopes, local storage, keychain |
 | Competition | Big suites and open-source local assistants | Differentiate on onboarding, unknown-system learning, PM depth, open/local-first/cross-vendor |
+| Employee-profile analytics vs privacy/consent (contested) | Author sees merged employee profiles (roles, real tasks, tools) as valuable management analytics, not surveillance; others (and regulators/employees) may see surveillance/performance monitoring | Flag before any merging/company layer: explicit consent, what employees see/can hide, no performance scoring, data minimization/retention, local-only default; treat as open product/ethics question, not resolved |
 | Solo maintainer capacity | Integration maintenance and desktop packaging cost | Reuse standards (MCP/A2A), skills, existing skeleton; narrow first slice; go/no-go gates |
 
 ### 8.3. Go/no-go criteria for the first slice (proposal)
@@ -689,7 +731,12 @@ systems, 1C/Bitrix/Yandex); broader roles; company/on-prem mode.
 7. For the first rulebook/skills: which functions and applications should the
    agent delegate first, and which actions are draft-only vs approval-required
    vs read-only by default?
-8. What are the go/no-go criteria and timebox for the Slice A pilot?
+8. Employee-profile analytics: what exactly is the management use case and
+   what are the consent/visibility boundaries (what the employee sees, can
+   hide/opt out, what is aggregated/anonymized)? Flagged as contested.
+9. Computer use / screen clicking: which first tasks justify it (e.g. Outlook
+   desktop without MCP, Planograph UI), and what approval/security rules apply?
+10. What are the go/no-go criteria and timebox for the Slice A pilot?
 
 ---
 

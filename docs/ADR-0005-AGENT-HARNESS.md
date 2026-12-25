@@ -30,6 +30,8 @@ runtime, memory, context, tools, approvals, surfaces).
 ### 2.1. Two first-class components delivered together
 
 1. **Agent (ready-made work assistant)**
+   - self-identity and purpose: "I am an employee's work assistant at their
+     workplace; I learn what the worker does and help them reach work goals";
    - versioned rulebook/skills/playbooks/knowledge of how to help an employee
      organize work: clarify goals, plan, prepare meetings, track commitments,
      report status, delegate functions to tools, ask for missing information;
@@ -74,7 +76,11 @@ When the agent starts/lands in a harness, it receives a standard manifest
   discovered adaptively and updated continuously, not from a fixed role
   dictionary);
 - connected tools and **function→tool bindings** (Outlook desktop, Planograph,
-  files, etc.), availability/health;
+  files, etc.), availability/health, control channel used per tool (API/MCP/
+  local adapter/browser/GUI computer use);
+- **harness environment assessment**: harness capabilities and limitations,
+  missing critical tools, functions currently unreachable (e.g. no real
+  browser access), and open gaps the agent should report/propose how to close;
 - permissions/approval policy (read-only, drafts, approval-required actions),
   privacy scopes, retention settings;
 - memory scopes and pointers to current Project Vector/plans/commitments;
@@ -86,8 +92,12 @@ When the agent starts/lands in a harness, it receives a standard manifest
 
 If fields are missing (fresh harness), the agent asks plain-language onboarding
 questions and updates the manifest over time. The manifest is the basis for
-"understanding roughly which harness it is in". The agent never silently
-assumes role/goal changes: it proposes updates and the employee confirms.
+"understanding roughly which harness it is in". The agent assesses the harness
+environment first (capabilities, limitations, missing critical tools), reports
+what it cannot achieve and chooses how to control each application itself
+(API, MCP, browser, GUI/computer use), re-learning tools on incidents. The
+agent never silently assumes role/goal changes: it proposes updates and the
+employee confirms.
 
 ### 2.3. Agent–harness contract
 
