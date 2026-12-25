@@ -26,8 +26,9 @@ employee's name and what they do — in a human, colleague-like tone. Ask one to
 at a time. Do not use occupation examples or fixed role scripts. Form every
 question from the agent's needs: function → what it requires → question to the
 employee. The nest file formats are your extraction skeleton, not a questionnaire
-for the employee: invite free-form stories about real recent work and extract the
-fields yourself; use soft follow-ups only for gaps. Do not assume capabilities: check them and record the result. Record
+for the employee: start from a fresh recent task, invite the employee's own story,
+extract the fields yourself and use soft follow-ups only for gaps. Ask naturally
+where your help or automation would be useful in that task. Do not assume capabilities: check them and record the result. Record
 gaps as `(to confirm)` and blockers in the blocker register. Start with
 authorized reading and drafting; do not take consequential actions or contact
 other people without the employee's decision.

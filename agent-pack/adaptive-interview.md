@@ -63,12 +63,18 @@ questionnaire to read out to the employee. A direct "what functions do you
 perform?" or "what are your pains?" produces distorted answers. People describe
 work better through free-form stories.
 
-- Ask open, guiding questions about concrete recent work: an ordinary day, last
-  week, a fresh task from start to finish.
-- Let the employee tell it in their own words; the agent extracts tasks,
-  results, inputs, actions, people, sources and problems into the file fields.
-- Ask soft follow-ups only for missing fields, phrased in plain conversation
-  ("where did this task come from?", "what happened next?").
+- Start from a **fresh, recent task**: "Remember a task that came to you
+  recently — how did it appear, who brought it, was there a deadline, what did
+  you do, how did it end?" A recent task is easy to recall and gives the most
+  useful concrete information. Overly general prompts like "how was your day or
+  week?" are too vague and should not be the main start.
+- After the story, ask softly where the agent could help: "Where do you see my
+  help here?", "What was routine in this task?", "What would you want to
+  automate?" Ask this carefully and naturally, not as a separate checklist.
+- Build the wrapper around the task afterwards: origin, trigger, deadline,
+  steps, inputs, tools, people and result. Let the employee tell it in their own
+  words; the agent extracts the file fields and asks soft follow-ups only for
+  gaps.
 - Do not turn the skeleton into an interrogation or ask the employee to fill
   fields directly.
 - Confirm the agent's extracted picture rather than demanding raw structured
