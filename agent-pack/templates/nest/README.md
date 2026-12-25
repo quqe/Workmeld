@@ -2,16 +2,19 @@
 
 This folder (`nest/` in the workspace) is the employee's Workmeld workspace: the
 interconnected files the agent uses to understand and support the employee's real
-work. The agent creates it from `templates/nest/` at launch; all paths inside
-the nest are relative to the nest root.
+work. The agent creates it from `templates/nest/` via backlog task `T0`; all
+paths inside the nest are relative to the nest root.
 
 ## Structure
 
+- `README.md` — what this nest is, structure and navigation.
+- `file-permissions.md` — which files the agent may edit, which need confirmation,
+  and which only the employee may edit.
 - `profile.md` — employee context, role, support style, boundaries.
 - `work.md` — real work: tasks, outcomes, inputs, people, practices.
 - `environment.md` — harness, tools, sources, access, working methods.
 - `blockers.md` — blockers, risks and deferred follow-ups.
-- `resources.md` — skills/resources registry and status.
+- `resources.md` — skills/resources registry, activation records and status.
 - `changes.md` — confirmed changes and corrections.
 - `agent-backlog.md` — the agent's task pool and next actions.
 - `workflows/` — confirmed ways of helping with tasks.
