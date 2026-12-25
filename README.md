@@ -81,6 +81,7 @@ explicit author decision.
 
 - [`CONCEPT.MD`](./CONCEPT.MD) — canonical product concept.
 - [`AGENT.MD`](./AGENT.MD) — current invariants and contributor instructions.
+- [`AGENT_WORKFLOW.md`](./AGENT_WORKFLOW.md) — shared author–agent working process.
 - [`docs/ROADMAP.md`](./docs/ROADMAP.md) — stages and exit gates.
 - [`docs/BACKLOG.md`](./docs/BACKLOG.md) — current tasks.
 

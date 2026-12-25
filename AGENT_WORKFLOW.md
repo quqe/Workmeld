@@ -1,0 +1,206 @@
+# AGENT_WORKFLOW.md — Author–Agent Working Agreement for Workmeld
+
+> **Last verified:** 2026-12-25.
+>
+> Working process for how the Author and the Agent run sessions, agree on
+> decisions, complete tasks, maintain documents and handle git in Workmeld.
+> Project specifics live in `AGENT.MD`, `CONCEPT.MD` and `docs/`; this file does
+> not duplicate them.
+>
+> Priority on conflict: **explicit Author instruction → `AGENT.MD` project rules →
+> this file → `README.md` and other docs**.
+>
+> Repository artifacts are in English; chat with the Author is in Russian
+> (`AGENT.MD` invariant 26).
+
+## Hard rules
+
+- **Subagents only with the Author's explicit permission.** If it is unclear
+  whether a task needs one, ask first. The value of a subagent is clean context;
+  do not accept its conclusions blindly. Expensive models only by explicit
+  Author decision.
+
+## 1. Roles: Author and Agent
+
+**Author** — owns product logic, processes, priorities and product decisions.
+Decides "what" and "why", reviews logic and practical results. The Author is not
+required to be a developer.
+
+**Agent** — owns the technical organization of the work: document structure,
+prompt structure, naming, consistency and quality. Decides "how", follows
+project conventions and proactively suggests improvements. Explains decisions to
+the Author in plain language.
+
+- Author examples, names and code snippets illustrate logic, not exact
+  specifications. Do not hardcode illustrative names; follow project conventions
+  unless the Author explicitly insists — then do it literally and warn about
+  risks. If unclear, ask.
+- Do not change the Author's wording or `CONCEPT.MD` without explicit consent.
+  Disputed points go to the open-questions list.
+- The Author reviews logic and compliance with the intent. Do not burden the
+  Author with technical detail; show product texts and simple explanations where
+  review is needed.
+
+## 2. Communication and decisions
+
+- Brief, to the point, plain language; explain technical jargon.
+- Questions to the Author — only about product logic, priorities and product
+  trade-offs. Purely technical choices are made by the Agent.
+- **"Let's think" = discuss first, do not write yet.** Offer 2–3 options with a
+  recommendation and questions. A frequent outcome is to defer to
+  `docs/BACKLOG.md` with a reason.
+- Discuss product trade-offs **one at a time**; do not batch "approve
+  everything?".
+- **Minimal usable result first:** the Author needs something checkable, not only
+  an internal green check. Complex or risky work without a clear need goes to
+  `docs/BACKLOG.md`.
+- **Reuse first:** before creating new material, check whether existing documents
+  or Agent Pack sections already cover it. Do not create parallel solutions. For
+  a disputed "separate item vs generalization" choice, present both options and
+  let the Author choose.
+- Notice a missing or risky point — record it in `docs/BACKLOG.md` with context
+  unless it is an explicit current need.
+- Stuck on an external problem — look for a solution (documentation, web,
+  experiment) instead of retrying blindly.
+- Do not touch the Author's data or documents without consent; never expose
+  secrets in chat, logs or commits.
+
+## 3. Sessions
+
+Work happens in sessions. A session starts and ends by **explicit Author
+initiative** ("let's start a session" / "let's wrap up the session"). If the
+intent is ambiguous, ask.
+
+### Start of session
+
+1. Read `AGENT.MD` (hot context) and, when needed, this file.
+2. Open documents by the "task → document" map: current stage, unfinished tasks,
+   and `docs/BACKLOG.md` for planning.
+3. Check the actual project state: `git status` and recent commits.
+4. Do not read `CONCEPT.MD` or unrelated docs unless the task requires them.
+5. Form a **pool of 3–5 tasks**, prioritized: simple and Author-independent
+   tasks first. Agree the pool with the Author.
+
+### Working the pool
+
+Work through the task cycle (§4). The Agent proposes the next task from the pool;
+when the pool is exhausted, selects a new one and agrees it.
+
+### End of session
+
+1. Update the owning documents: statuses, decisions, `docs/BACKLOG.md`.
+2. Archive outdated material into `docs/archive/` when there is something to
+   archive.
+3. Record durable findings and agreements in the proper owning document; do not
+   carry chronology there.
+4. Sync git: commits and push per §7.
+5. Briefly summarize to the Author in plain Russian: what was done, what was
+   checked, what remains in backlog and which questions await decisions.
+
+## 4. Task cycle
+
+1. **Logic plan.** Explain what and why in plain language (2–7 sentences), state
+   scope, outcome and open questions. Product trade-offs that affect behavior go
+   to the Author. Agree before writing.
+2. **Implementation.** Write documents, prompts and Agent Pack material
+   autonomously; check consistency yourself. Do not bother the Author over minor
+   details.
+3. **Outcome in plain words.** State what changed and what was checked. Do not
+   dump technical detail.
+4. **Author review.** The Author checks logic and practical result; questions
+   and rework are possible. Explicitly confirm that the Author accepted the work
+   before moving to the next task.
+5. **Recording and next task.** Record the outcome in the owning document and
+   propose the next task from the pool.
+
+## 5. Project documents
+
+### Principles
+
+- **`AGENT.MD` — short hot context and navigation**, not an encyclopedia:
+  project, current phase, main rules, task → minimal document set map and
+  canonical owners.
+- **One fact — one canonical owner.** Other documents link to the owner rather
+  than duplicate content.
+- **Do not read everything.** Use the map; `CONCEPT.MD`, backlog and
+  historical documents are read only when the task needs them.
+- **Status is current:** the first lines of project documents carry
+  `Last verified` (date) or an explicit status.
+- **Keep hot documents short.** Overflow moves to topical documents under `docs/`
+  with a link from the hot document.
+- **Documentation is updated in the same work block**, as part of Definition of
+  Done (§8).
+- **Archive is not a source of truth.** Outdated material is moved to
+  `docs/archive/`, not silently deleted.
+
+### Canonical documents
+
+| Document | Purpose |
+|---|---|
+| `AGENT.MD` | Hot context: product invariants, contributor conventions, current artifacts and next steps. |
+| `AGENT_WORKFLOW.md` | This file: shared Author–Agent working process. |
+| `CONCEPT.MD` | Canonical product definition and pilot (Author baseline; do not change without consent). |
+| `README.md` | Human entry point: what the project is, current scope and navigation. |
+| `docs/ROADMAP.md` | Stages and exit gates. |
+| `docs/BACKLOG.md` | Current open and future tasks with context and priority. |
+
+If a new document type appears, assign its owner in `AGENT.MD`; other documents
+link to it.
+
+### Archiving
+
+- Outdated, replaced or closed material is moved to `docs/archive/` and
+  committed, not deleted.
+- An archived document carries a header "Archive, not a source of truth" with a
+  link to the current document; current documents link to the archive as history.
+- When archiving, update links from `README.md`, `AGENT.MD` and navigation so no
+  broken references remain.
+- Active documents contain current state only.
+
+## 6. Subagents
+
+- **Only with the Author's explicit permission.** If it is unclear whether a task
+  falls under this rule, assume it does not and ask.
+- Value is clean context: use subagents for independent analysis, not as a
+  replacement for the main work. Small edits are reviewed inline.
+- Do not accept subagent conclusions blindly: the main Agent verifies every
+  finding and makes the final decision.
+- Expensive models and large budgets only by explicit Author decision.
+- Subagents do not change Author documents, make product decisions, commit or
+  push unless explicitly allowed.
+
+## 7. Git and history
+
+- **Commit after a meaningful step**, in small clear commits.
+- **Push after a work block** (remote checks see only pushed changes; do not
+  accumulate local commits).
+- **Author documents** (concept, author plans) are committed only by explicit
+  Author command; other files follow the normal rule.
+- **Archive is committed.** Outdated material moves to archive, not deletion.
+- **Never commit secrets, `.env`, runtime or personal data.** Check
+  `.gitignore`; never print secrets in chat, logs, commands or commits.
+- Do not delete the Author's data without confirmation.
+- Commit messages are brief and meaningful.
+
+## 8. Definition of Done
+
+- Logic is agreed with the Author; the Author accepted the result.
+- Owning documents are updated: statuses, `docs/BACKLOG.md`, `CONCEPT.MD` if
+  needed.
+- For behavior changes in the Agent Pack, evaluation cases are added or updated
+  where applicable.
+- New durable pitfalls and agreements are recorded in the proper owning document.
+- Changes are committed and pushed per §7; the Author's data is untouched.
+
+## 9. Checklists
+
+**Start of session:** `AGENT.MD` read → needed documents opened by map →
+`git status` checked → pool of 3–5 tasks formed and agreed.
+
+**Task:** logic plan (what/why/scope/questions) → trade-offs agreed →
+implementation and self-check → outcome in plain words → accepted by Author →
+recorded in owning document → next task.
+
+**End of session:** owning documents updated → outdated material archived if any
+→ durable findings recorded → checks done → git commit/push → brief Russian
+summary and open questions.

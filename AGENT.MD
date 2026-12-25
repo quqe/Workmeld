@@ -2,6 +2,9 @@
 
 > Current working agreements for Workmeld. `CONCEPT.MD` is the canonical product
 > definition. This repository is intentionally documentation-first.
+>
+> Shared author–agent working process (sessions, task cycle, review ritual,
+> documents, git): [`AGENT_WORKFLOW.md`](./AGENT_WORKFLOW.md).
 
 ---
 
@@ -95,6 +98,7 @@ are demonstrated:
 
 - `CONCEPT.MD` — product definition and pilot.
 - `AGENT.MD` — current contributor invariants.
+- `AGENT_WORKFLOW.md` — shared author–agent working process.
 - `README.md` — concise public overview.
 - `docs/ROADMAP.md` — current stages and exit gates.
 - `docs/BACKLOG.md` — current tasks.
