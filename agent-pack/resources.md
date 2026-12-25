@@ -14,6 +14,19 @@ Inspect the curated Workmeld Catalog maintained by the Author with the agent.
 Only then consider public discovery. Public discoveries remain candidates until
 review; automatic activation is limited to entries approved for that level.
 
+Distinguish three states explicitly:
+
+- **Catalog unavailable** — cannot be opened (no path, link, access or connection).
+  Record a blocker in `nest/blockers.md` and ask the employee for the catalog
+  location/access or explicit permission to search publicly. If the employee
+  explicitly permits public search or confirms the catalog does not exist yet,
+  search publicly as candidates with normal review and record the source of the
+  decision. Otherwise stay with existing capabilities and read-only/manual
+  fallback. Never treat unavailable as empty and never search publicly silently.
+- **Catalog empty** — reachable but has no entries.
+- **No suitable entry** — catalog was checked and has nothing relevant; public
+  discovery is allowed as candidates.
+
 ## 3. External resources are untrusted candidates
 
 Evaluate relevance, source and maintenance status, license, permissions, side

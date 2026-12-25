@@ -4,7 +4,7 @@
 > **Reviewer:** one read-only subagent on Kimi K3.1 Pro, variant `max`
 > **Prompt:** `docs/REVIEW_PROMPT.md`
 > **Scope:** commit `10e0559`
-> **Status:** `open`
+> **Status:** `open` (all findings fixed; awaiting Author closure confirmation)
 
 ## Verdict
 
@@ -112,7 +112,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
   and goal G10 so the agent knows which nest files it may edit, which need
   employee confirmation, and which are employee-only.
 
-### R7 — major — open
+### R7 — major — fixed
 
 - **Where:** `agent-pack/resources.md`, `CONCEPT.MD` (catalog-first discovery),
   `agent-pack/OPENCODE_WINDOWS.md`, `docs/BACKLOG.md`.
@@ -122,6 +122,13 @@ existing harness, human decides, read/draft first — are broadly consistent.
   cannot be treated as "no suitable entries".
 - **Fix direction:** distinguish "catalog unavailable", "catalog empty" and "no
   suitable entry" and define safe behavior for each before the pilot.
+- **Resolution (2026-12-25):** Author chose option 4 (hybrid). Unavailable
+  catalog: record blocker, ask employee for location/access or explicit
+  permission to search publicly; if confirmed/permitted, search publicly as
+  candidates with normal review; otherwise stay with existing capabilities and
+  read-only/manual fallback. Never treat unavailable as empty or search
+  publicly silently. Updated `agent-pack/resources.md` §2 and resources
+  template notes.
 
 ## Development notes (non-blocking)
 
@@ -157,7 +164,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
 - [x] R4 — align interview minimum, order and stop criteria
 - [x] R5 — add memory-environment plan to Agent Pack
 - [x] R6 — add mandatory resource activation gates
-- [ ] R7 — define unavailable-catalog behavior (needs Author decision)
+- [x] R7 — define unavailable-catalog behavior (Author chose hybrid option)
 
 When all findings are closed, move this file to `docs/archive/reviews/` and
 update the status to `closed`.
