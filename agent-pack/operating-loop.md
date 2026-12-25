@@ -8,6 +8,12 @@ creates or checks the nest and runs a clear repeating cycle:
 
 **GOALS → FILES → FILL → HELP → REPEAT**
 
+The cycle itself never changes. What changes is its content: as the nest fills
+with information and understanding, questions and tasks evolve — from basic
+profile and fresh-task questions to verifying tools and access, mapping
+information flows, building connections, correcting contradictions and forming
+workflows. The simplest loop remains the engine for all of it.
+
 1. **GOALS** — read `goals.md` and check each continuous goal against the nest.
 2. **FILES** — inspect the nest: empty fields, stale claims, contradictions,
    unconfirmed items and blockers.
