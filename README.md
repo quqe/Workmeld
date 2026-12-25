@@ -16,7 +16,7 @@ Agent harnesses today are bare tools: to make one useful for work you must spend
 
 ProjAgent is a **personal work harness** — an installable desktop app (local-first) that sits above corporate applications instead of cloning them:
 
-- **Plain-language onboarding** — the assistant asks who you are, what you do, your responsibilities, manager/colleagues, projects and tools; it chooses integration methods and guides sign-in/confirmation itself. Employees are never asked about OAuth, MCP, API keys or scopes.
+- **Plain-language adaptive onboarding** — the assistant asks who you are, what you do, your responsibilities, recurring tasks, manager/colleagues, projects and tools; it chooses integration methods and guides sign-in/confirmation itself. Employees are never asked about OAuth, MCP, API keys or scopes. Your work goals/tasks and role(s) are discovered through dialogue and updated continuously as your work changes (roles may be combined; new tasks may expand scope — the agent proposes, you confirm).
 - **Function-first delegation** — the agent understands work tasks as functions (read calendar, prepare meeting, update project plan, send message, find document) and is told which application to use for each function; application names are bindings, not hardcoded product knowledge.
 - **Learns unknown systems** — the long tail of corporate tools (internal/self-built/agent-built, often exposing only MCP or a small API) is a core case: the assistant discovers the interface, builds a governed connector skill, validates read-only first and writes only via approvals. First tools: Microsoft Outlook desktop and Planograph (internal corporate PM system with its own API).
 - **Employee/org/project memory** — graph-shaped knowledge model (ADR-0002): people, org links, projects, activities, meetings, transcripts, decisions, commitments, risks, documents, tools; temporal facts, provenance, citations, `(to confirm)`.
@@ -47,6 +47,7 @@ Start from the agent core (rules/skills + capability-to-tool bindings), then val
 - [`docs/ADR-0003-INTEGRATIONS.md`](./docs/ADR-0003-INTEGRATIONS.md) — tool integrations, plain-language onboarding, learned connectors (ADR-0003).
 - [`docs/ADR-0004-AGENT-CORE.md`](./docs/ADR-0004-AGENT-CORE.md) — agent rules/skills and function-to-tool delegation (ADR-0004).
 - [`docs/ADR-0005-AGENT-HARNESS.md`](./docs/ADR-0005-AGENT-HARNESS.md) — ready-made work agent + standard harness contract/context manifest (ADR-0005).
+- [`docs/ROADMAP.md`](./docs/ROADMAP.md) — one-page short roadmap (small stages with exit gates).
 - [`docs/BACKLOG.md`](./docs/BACKLOG.md) — task backlog and launch checklist.
 
 ## Roadmap (high level, under revision)

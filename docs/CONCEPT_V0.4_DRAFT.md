@@ -129,6 +129,7 @@ decisions (§6).
 | D7 | **Living documentation:** decisions are recorded and the concept is iteratively revised. |
 | D8 | **Agent core is function-first:** the agent understands the essence of a work task → decomposes it into functions (capabilities) → delegates each function through the application the user uses for it. Tools are interchangeable bindings; there is no hardcoded knowledge like "MS Project = these screens". The product can start from agent rules/skills/explanations + a thin runtime rather than a heavy harness app (ADR-0004). |
 | D9 | **Product unit = ready-made work agent + standard ProjAgent harness (ADR-0005).** The agent carries built-in knowledge/rules/skills of how to help an employee work and achieve work goals; the harness is the standardized personal environment it lands in (profile/org/projects, memory graph, tool bindings, approvals, surfaces). The agent "recognizes" the harness context and adapts; it comes to the employee's computer via the installed harness; human decides, agent organizes. |
+| D10 | **Work goals = the tasks an employee performs at their workplace, discovered adaptively and updated continuously.** Every position has a recognizable scope of work, but it varies per person (roles may be combined, scope may expand). The agent interviews the user at start to build their individual set of tasks/goals and continues collecting/refining it during work: new tasks/questions may signal expanded responsibilities → agent proposes new functions/capabilities/bindings and updates the work profile. Never assume a fixed role dictionary; always confirm with the employee. |
 
 ### 1.4. What ProjAgent is not
 
@@ -151,8 +152,12 @@ decisions (§6).
 1. User installs the desktop app (target: portable/local app for macOS and
    Windows; local data workspace; model provider can be chosen in simple terms
    or preconfigured).
-2. **Onboarding interview** in plain language:
+2. **Adaptive onboarding interview** in plain language (not a fixed
+   questionnaire):
    - "Чем вы занимаетесь? Какая у вас должность и обязанности?"
+   - "Какие задачи вы обычно решаете в течение недели/месяца? Что является
+     результатом вашей работы?"
+   - "Совмещаете ли вы несколько ролей/зон ответственности?"
    - "Над какими проектами работаете? Какие задачи/зоны ответственности?"
    - "Кто ваш руководитель, с кем вы чаще всего работаете?"
    - "Какими рабочими системами пользуетесь?" (Outlook, Planograph,
@@ -160,19 +165,61 @@ decisions (§6).
    - "Что для вас в работе самое важное/что чаще всего забывается?"
    - Preferences: working hours/time zone, language, level of proactivity,
      what actions require confirmation (default: all external actions).
+   - The agent proposes hypotheses from the role, documents and connected
+     systems and asks the user to confirm/correct; gaps stay `(to confirm)`.
 3. **Guided tool connection**: for each tool the app proposes a simple flow
    ("Подключим Outlook? Сейчас откроется окно входа Microsoft" / "Укажите
    адрес Планографа и как вы в него входите — я разберусь дальше"). The system
    chooses the technical method (local desktop adapter, API skill, MCP, OAuth
    or user-provided token), handles errors, explains in plain words.
-4. **Profile and graph bootstrap**: the assistant builds the employee profile,
-   org links, projects, tools and preferences; asks only what it cannot find;
-   marks unknowns `(to confirm)` and updates as it learns.
+4. **Profile, goals and graph bootstrap**: the assistant builds the employee
+   profile, individual work goals/tasks, role(s), org links, projects, tools and
+   preferences; asks only what it cannot find; marks unknowns `(to confirm)`
+   and updates as it learns.
 5. **First value in the first session**: calendar/meeting brief, current
    tasks/plan, email/meeting summary, reminders, or a concrete work
    organization suggestion — not a blank chat.
 
-### 2.2. Daily work loop
+### 2.2. Work goals and continuous role discovery
+
+The author's clarification (2026-12-25): **work goals are the tasks an employee
+performs at their workplace.** A project manager can describe their goals
+personally; an accountant describes their own functions; every position has a
+recognizable scope of work, though it differs from person to person (roles may
+be combined — e.g. an HR employee also covering another role). The agent's job
+is to **interview the user at start and form the individual set of tasks and
+goals**, and then **keep discovering them continuously**: when the employee
+brings new tasks or questions, the agent notices that the scope may be
+expanding and may need to add functions/capabilities.
+
+Model:
+
+- **Role(s) / position** — the employee may hold one or several roles; role
+  templates are only starting hypotheses, never a substitute for the person's
+  answers.
+- **Individual work profile** — what this employee actually does: recurring
+  tasks/functions, deliverables, stakeholders, tools, constraints, preferences.
+  Built by adaptive interview + connected data + ongoing corrections; each item
+  carries source/date/confidence and `(to confirm)` where needed.
+- **Work goals** — concrete goals/tasks the employee is working toward now and
+  periodically: project goals/milestones, assigned tasks, commitments, ad-hoc
+  work requests, personal work goals. The agent maintains them with the user,
+  helps clarify/break down/track them, and proposes next actions.
+- **Functions/capabilities** — application-independent functions the agent can
+  perform to help with goals (ADR-0004); linked to tools via bindings.
+- **Continuous discovery loop**:
+  `observe (new request/task/tool/repeated manual work) → propose ("похоже, у
+  вас появилась новая задача/роль — добавить в профиль и научиться помогать?")
+  → user confirms/corrects → update work profile/goals/functions → optionally
+  learn tool binding/skill → deliver value → collect feedback`.
+- **Never assume silently:** the agent may infer and propose, but the employee
+  confirms scope/goal changes; the profile is editable and inspectable; private
+  scopes respected.
+
+This makes onboarding a **continuous process**, not a one-time wizard: the
+agent's model of the employee's work evolves with the employee's real work.
+
+### 2.3. Daily work loop
 
 ```
 Signals & tools (Outlook, Planograph, mail, messengers, recordings, documents)
@@ -190,7 +237,7 @@ Human confirms → act (publish to Outlook/Planograph, send, update)
 Capture outcome (transcript, decisions, commitments) → follow up
 ```
 
-### 2.3. What the assistant does in the first product slice (draft)
+### 2.4. What the assistant does in the first product slice (draft)
 
 1. **Personal profile & gradually growing org context**: who the user is,
    position, responsibilities, manager, team, projects, tools, preferences;
@@ -572,8 +619,10 @@ project management):
   applications (Outlook desktop, Planograph, files, etc.) + evals/fixtures;
 - thin desktop app shell with assistant/chat + minimal work surfaces
   (onboarding, approvals; calendar/projects/meetings surfaces as needed);
-- plain-language onboarding interview + employee profile + starter org/project
-  graph;
+- adaptive plain-language onboarding interview + individual work profile
+  (roles, recurring tasks/functions, deliverables, tools) + work goals/tasks +
+  starter org/project graph + continuous discovery loop (propose → confirm →
+  update);
 - Microsoft Outlook desktop connection: read calendar/mail (or first calendar),
   pre-meeting brief, draft invitation/message → user approval → publish;
 - Planograph connection via unknown-system learning: read projects/tasks/
@@ -598,7 +647,8 @@ systems, 1C/Bitrix/Yandex); broader roles; company/on-prem mode.
 
 1. What does "help organize my work" mean concretely in the author's day/week
    (morning routine, meetings cycle, project reporting, task control)? What
-   should the assistant do first?
+   should the assistant do first? Which recurring tasks/functions should the
+   onboarding capture for a project manager?
 2. What Planograph data/actions matter first: projects/tasks/milestones,
    dependencies, resource load, status reports, updates? What does the author
    do in Planograph today?

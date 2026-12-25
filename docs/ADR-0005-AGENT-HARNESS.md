@@ -60,18 +60,25 @@ When the agent starts/lands in a harness, it receives a standard manifest
 - harness id, mode (`personal` v1; future team/company), version, locale,
   timezone;
 - company/organization info and org scope;
-- user profile: role/position, responsibilities, manager/colleagues, projects,
-  working preferences, goals;
+- user profile: role(s)/position (roles may be combined), responsibilities,
+  manager/colleagues, projects, working preferences;
+- **individual work profile and goals**: recurring tasks/functions,
+  deliverables, stakeholders, current work goals/tasks/commitments, scope
+  confidence/sources, scope changes awaiting confirmation (work goals are
+  discovered adaptively and updated continuously, not from a fixed role
+  dictionary);
 - connected tools and **function→tool bindings** (Outlook desktop, Planograph,
   files, etc.), availability/health;
 - permissions/approval policy (read-only, drafts, approval-required actions),
   privacy scopes, retention settings;
 - memory scopes and pointers to current Project Vector/plans/commitments;
-- onboarding state: what is known, what is missing, what to ask next.
+- onboarding/continuous-discovery state: what is known, what is missing, what
+  to ask next, recent proposals awaiting user confirmation.
 
 If fields are missing (fresh harness), the agent asks plain-language onboarding
 questions and updates the manifest over time. The manifest is the basis for
-"understanding roughly which harness it is in".
+"understanding roughly which harness it is in". The agent never silently
+assumes role/goal changes: it proposes updates and the employee confirms.
 
 ### 2.3. Agent–harness contract
 
@@ -126,6 +133,12 @@ questions and updates the manifest over time. The manifest is the basis for
   author's project work?
 - What should the agent do when the harness is mostly empty vs partially
   filled (which questions first, what first value)?
+- What interview questions and adaptive hypotheses best elicit the employee's
+  work goals/tasks and combined roles without turning onboarding into a long
+  questionnaire?
+- How should the continuous discovery loop work in practice (when to ask,
+  how to avoid being annoying, how to surface proposed scope/function
+  changes)?
 - Which harness fields are essential for "I understand where I landed"?
 - What should be portable/migratable between computers, and what stays local?
 - Future provisioning: self-install only for v1; what company-managed
