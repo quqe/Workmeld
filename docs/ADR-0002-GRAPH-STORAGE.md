@@ -2,7 +2,7 @@
 
 **Status:** accepted (architect decision, delegated by the author), 2026-12-25
 **Related:** [`docs/STACK.md`](./STACK.md) (ADR-0001),
-[`docs/CONCEPT_V0.4_DRAFT.md`](./CONCEPT_V0.4_DRAFT.md)
+[`CONCEPT.MD`](../CONCEPT.MD)
 
 ---
 

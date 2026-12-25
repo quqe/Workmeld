@@ -2,7 +2,7 @@
 
 **Status:** accepted (concept/architecture direction), 2026-12-25
 **Related:** [`docs/WORK_RULES.md`](./WORK_RULES.md),
-[`docs/CONCEPT_V0.4_DRAFT.md`](./CONCEPT_V0.4_DRAFT.md),
+[`CONCEPT.MD`](../CONCEPT.MD),
 [`docs/ADR-0005-AGENT-HARNESS.md`](./ADR-0005-AGENT-HARNESS.md)
 
 ---

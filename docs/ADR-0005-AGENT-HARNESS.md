@@ -1,7 +1,7 @@
 # ADR-0005 — Ready-made work agent and standard harness contract
 
 **Status:** accepted (concept/architecture direction), 2026-12-25
-**Related:** [`docs/CONCEPT_V0.4_DRAFT.md`](./CONCEPT_V0.4_DRAFT.md),
+**Related:** [`CONCEPT.MD`](../CONCEPT.MD),
 [`docs/ADR-0004-AGENT-CORE.md`](./ADR-0004-AGENT-CORE.md),
 [`docs/ADR-0003-INTEGRATIONS.md`](./ADR-0003-INTEGRATIONS.md)
 

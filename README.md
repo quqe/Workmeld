@@ -6,7 +6,7 @@
 
 ProjAgent is an open-source, installable personal work assistant (work harness) for employees: a **ready-made work agent** that already knows how to help an employee organize work and achieve work goals, landing in a **standardized personal harness** on your computer. It starts empty, interviews you in plain language about your role, responsibilities, projects and tools, understands which harness context it is in, connects to your working systems (Microsoft Outlook desktop, Planograph, messengers, mail, project systems) via API skills, MCP, local desktop adapters and learned connectors, builds a graph-shaped memory of your work, and helps you organize your job — with human approval for external actions. First pilot: the author, project management as the first domain.
 
-> **Status:** concept / pre-MVP (December 2026). Walking skeleton exists; v0.4 direction is being developed in [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md). No new code is being written during the concept phase.
+> **Status:** concept / pre-MVP (December 2026). Walking skeleton exists; the single consolidated concept for independent review is [`CONCEPT.MD`](./CONCEPT.MD). No new code is being written during the concept phase.
 
 ## The problem
 
@@ -38,14 +38,13 @@ ProjAgent is a **personal work harness** — an installable desktop app (local-f
 - Not a construction kit requiring the employee to configure OAuth/MCP/scripts.
 - Not locked to a model, cloud or vendor.
 
-## Draft first slice (v0.4, to be refined)
+## Draft first slice (to be refined)
 
-Start from the agent core (rules/skills + capability-to-tool bindings), then validate in a local-first desktop assistant for the author alone: plain-language onboarding interview + employee profile/org basics → connect Microsoft Outlook desktop (calendar/mail read; pre-meeting brief; draft invite/message → approve → publish) → learn Planograph via its API (read projects/tasks/milestones; connector skill validated read-only; writes later via approval) → memory graph + transcript ingestion → decisions/commitments/risks → reminders and work-organization suggestions. See [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md) §9.
+Start from the agent core (rules/skills + capability-to-tool bindings), then validate in a local-first desktop assistant for the author alone: plain-language onboarding interview + employee profile/org basics → connect Microsoft Outlook desktop (calendar/mail read; pre-meeting brief; draft invite/message → approve → publish) → learn Planograph via its API (read projects/tasks/milestones; connector skill validated read-only; writes later via approval) → memory graph + transcript ingestion → decisions/commitments/risks → reminders and work-organization suggestions. See [`CONCEPT.MD`](./CONCEPT.MD).
 
 ## Docs
 
-- [`CONCEPT.MD`](./CONCEPT.MD) — concept v0.2 historical baseline (conflicting parts superseded by v0.4 decisions).
-- [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md) — working v0.4 concept: personal work assistant / work harness, agent core (functions → tools), onboarding, learned connectors, memory graph, market, rationality, draft slices.
+- [`CONCEPT.MD`](./CONCEPT.MD) — single canonical consolidated concept for independent review.
 - [`AGENT.MD`](./AGENT.MD) — working notes, invariants and decisions for AI agents and maintainers.
 - [`docs/STACK.md`](./docs/STACK.md) — technical stack and architecture decisions (ADR-0001).
 - [`docs/ADR-0002-GRAPH-STORAGE.md`](./docs/ADR-0002-GRAPH-STORAGE.md) — graph-shaped model on SQLite (ADR-0002).

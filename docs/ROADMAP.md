@@ -1,7 +1,7 @@
 # ProjAgent — Short Roadmap (one page)
 
 **Updated:** 2026-12-25 · **Status:** concept phase, no new code yet
-**Concept:** [`docs/CONCEPT_V0.4_DRAFT.md`](./CONCEPT_V0.4_DRAFT.md) · **ADRs:** 0002–0005
+**Concept:** [`CONCEPT.MD`](../CONCEPT.MD) · **ADRs:** 0002–0005
 
 ## Principle
 

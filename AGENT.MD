@@ -10,8 +10,8 @@
 
 - **ProjAgent** — an open-source, installable **personal work assistant (work harness) for employees**. It starts empty, interviews the user in plain language, learns their role, organization, projects and tools, connects to corporate systems (API skills, MCP, local desktop adapters, learned connectors), and helps organize work within the employee's job responsibilities.
 - Essence: a work harness above existing applications (Outlook desktop, Planograph, messengers, project systems, mail) — not a clone of them; graph memory + agent-first planning views + human-controlled actions. First pilot: the author, project management as the first domain.
-- **Status:** concept; walking skeleton exists; v0.4 direction being developed (no new code yet).
-- **Documents:** `README.md` (overview), `CONCEPT.MD` (concept v0.2 — conflicting parts superseded by v0.4 decisions), `docs/CONCEPT_V0.4_DRAFT.md` (working v0.4 concept: personal work assistant / work harness, agent core (task→function→tool), onboarding, learned connectors, memory, market, draft slices), `docs/STACK.md` (ADR-0001: stack/architecture), `docs/ADR-0002-GRAPH-STORAGE.md` (graph-shaped model on SQLite), `docs/ADR-0003-INTEGRATIONS.md` (tool integrations, plain-language onboarding, learned connectors), `docs/ADR-0004-AGENT-CORE.md` (agent rules/skills and function-to-tool delegation), `docs/ADR-0005-AGENT-HARNESS.md` (ready-made work agent + standard harness contract/context manifest), `docs/ROADMAP.md` (one-page short roadmap), `docs/BACKLOG.md` (task backlog).
+- **Status:** concept phase; walking skeleton exists; consolidated concept in `CONCEPT.MD` (no new code yet; concept phase).
+- **Documents:** `README.md` (overview), `CONCEPT.MD` (single canonical consolidated concept for independent review: vision, paradigm, decisions, requirements, assumptions, risks, open questions, glossary), `docs/STACK.md` (ADR-0001: stack/architecture), `docs/ADR-0002-GRAPH-STORAGE.md` (graph-shaped model on SQLite), `docs/ADR-0003-INTEGRATIONS.md` (tool integrations, plain-language onboarding, learned connectors), `docs/ADR-0004-AGENT-CORE.md` (agent rules/skills and function-to-tool delegation), `docs/ADR-0005-AGENT-HARNESS.md` (ready-made work agent + standard harness contract/context manifest), `docs/ADR-0006-WORK-RULES.md` + `docs/WORK_RULES.md`, `docs/TRUST_AND_RESPONSIBILITY.md`, `docs/ROADMAP.md` (one-page short roadmap), `docs/BACKLOG.md` (task backlog).
 - **Author's goals:** a useful open tool + professional recognition; not monetization.
 - **Audience:** employees broadly — **not IT-only** and not PM-only; project managers / project work are the first design scenario and pilot. Geography — worldwide, English-first.
 - **Adoption model:** individual-first: the author installs the desktop app and starts alone; future connected team/company harnesses come later.
@@ -83,7 +83,7 @@
 | 2026-12-25 | Deferred calendar sync = **calendar safety mechanism** (agent proposes → user confirms → publish to Outlook/Google), not the system-wide operating model | accepted |
 | 2026-12-25 | Storage: **graph-shaped model on SQLite** for local-first MVP + repository abstraction; PostgreSQL/server mode later — `docs/ADR-0002-GRAPH-STORAGE.md` | accepted (architect decision delegated) |
 | 2026-12-25 | Integration backbone: **API skills + MCP**; local-first app; Microsoft Outlook first; project harness for plugging new systems | accepted |
-| 2026-12-25 | Start with a **thin vertical slice** and test whether building the product is rational; concept evolves iteratively (rationality assessment in `docs/CONCEPT_V0.4_DRAFT.md` §8) | accepted |
+| 2026-12-25 | Start with a **thin vertical slice** and test whether building the product is rational; concept evolves iteratively (rationality assessment in `CONCEPT.MD` §8) | accepted |
 | 2026-12-25 | **Product refocus (v0.4): first version = personal employee work assistant (work harness)**, installable desktop app today; single user (author pilot), project management first domain; not a global network layer | accepted |
 | 2026-12-25 | **Tools:** Microsoft Outlook desktop and Planograph (internal corporate PM system with own API) first; integrations via MCP + API + skills + desktop adapters + learned connectors; harness must learn unknown/self-built/agent-built systems (long tail; often only MCP/API available) | accepted |
 | 2026-12-25 | **Plain-language employee UX:** onboarding asks who you are/role/tools; system handles technical integration/auth details; employees never asked about OAuth/MCP/API keys/scopes | accepted |
@@ -122,7 +122,7 @@
 - [x] MVP stack and repository structure fixed in `docs/STACK.md`.
 - [x] Storage schema and workspace layout implemented (`apps/server/migrations/0001_init.sql`; raw/events/views/artifacts conventions in code and concept ch. 3).
 - [x] Skill framework + docs (`skills/*/SKILL.md`), runner, and two built-in skills: `meeting-minutes`, `project-vector`.
-- [ ] Resolve v0.4 open product questions in `docs/CONCEPT_V0.4_DRAFT.md` §10 (what "organize my work" means concretely, Planograph/Outlook priorities, onboarding interview content and continuous discovery loop, proactivity level, Slice A scope and go/no-go criteria).
+- [ ] Resolve v0.4 open product questions in `CONCEPT.MD` §10 (what "organize my work" means concretely, Planograph/Outlook priorities, onboarding interview content and continuous discovery loop, proactivity level, Slice A scope and go/no-go criteria).
 - [ ] Follow `docs/ROADMAP.md` (Stage 0: work-profile/goal model, Harness Context Manifest v0, rulebook/capability catalog v0, onboarding script, Slice A scope).
 - [ ] Run the thin Slice A (personal work assistant for the author) on real projects to test rationality/value before building later slices.
 - [ ] Decide the contested management-analytics/consent question before any merged company profile layer (what employee sees/hides/opts out; aggregated vs individual; no performance scoring).
@@ -180,7 +180,7 @@
 
 ## 6. Agent conventions
 
-- Before making changes, read `README.md`, `CONCEPT.MD`, `docs/CONCEPT_V0.4_DRAFT.md`, `docs/STACK.md`, `docs/ADR-0002-GRAPH-STORAGE.md`, `docs/ADR-0003-INTEGRATIONS.md`, `docs/ADR-0004-AGENT-CORE.md`, `docs/ADR-0005-AGENT-HARNESS.md`, and `docs/BACKLOG.md`; check the invariants in section 2. Where `CONCEPT.MD` v0.2 conflicts with the confirmed v0.4 decisions, v0.4 wins.
+- Before making changes, read `README.md`, `CONCEPT.MD`, `docs/STACK.md`, `docs/ADR-0002-GRAPH-STORAGE.md`, `docs/ADR-0003-INTEGRATIONS.md`, `docs/ADR-0004-AGENT-CORE.md`, `docs/ADR-0005-AGENT-HARNESS.md`, `docs/ADR-0006-WORK-RULES.md`, `docs/WORK_RULES.md`, `docs/TRUST_AND_RESPONSIBILITY.md`, `docs/ROADMAP.md`, and `docs/BACKLOG.md`; check the invariants in section 2. `CONCEPT.MD` is canonical where other documents conflict.
 - Do not add features outside the MVP without explicit agreement; depth of one loop first, breadth later.
 - Every new skill comes with a contract, tests/evals, and source references.
 - Every fact in artifacts carries a source; mark gaps as `(to confirm)` and never invent them.
@@ -200,4 +200,4 @@
 - Numal project-manager-skills — the closest open analogue (prompts without a harness): https://github.com/numal-ai/project-manager-skills
 - Plane (self-hosted agents): https://github.com/makeplane/plane
 - OpenProject (MCP + AI): https://openproject.org/ai
-- Full list of sources — in `CONCEPT.MD`, section 15.
+- See `CONCEPT.MD` §15 (note for independent reviewer) and supporting ADR/work-rules/trust docs for details.

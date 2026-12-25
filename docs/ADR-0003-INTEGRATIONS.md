@@ -1,7 +1,7 @@
 # ADR-0003 — Tool integration and plain-language onboarding (API skills, MCP, local desktop adapters, learned connectors)
 
 **Status:** accepted (concept/architecture direction), 2026-12-25
-**Related:** [`docs/CONCEPT_V0.4_DRAFT.md`](./CONCEPT_V0.4_DRAFT.md),
+**Related:** [`CONCEPT.MD`](../CONCEPT.MD),
 [`docs/STACK.md`](./STACK.md), [`docs/ADR-0002-GRAPH-STORAGE.md`](./ADR-0002-GRAPH-STORAGE.md)
 
 ---

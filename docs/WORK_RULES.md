@@ -1,7 +1,7 @@
 # Employee Work Rules ("How I work with you") — Concept
 
 **Status:** working concept, 2026-12-25
-**Related:** [`docs/CONCEPT_V0.4_DRAFT.md`](./CONCEPT_V0.4_DRAFT.md),
+**Related:** [`CONCEPT.MD`](../CONCEPT.MD),
 [`docs/ADR-0006-WORK-RULES.md`](./ADR-0006-WORK-RULES.md),
 [`docs/ADR-0005-AGENT-HARNESS.md`](./ADR-0005-AGENT-HARNESS.md)
 

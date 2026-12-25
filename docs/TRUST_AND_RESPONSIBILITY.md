@@ -1,7 +1,7 @@
 # Trust in the AI model, data flows and user responsibility — Concept & Notice
 
 **Status:** working concept, 2026-12-25 (D25)
-**Related:** [`docs/CONCEPT_V0.4_DRAFT.md`](./CONCEPT_V0.4_DRAFT.md),
+**Related:** [`CONCEPT.MD`](../CONCEPT.MD),
 [`docs/WORK_RULES.md`](./WORK_RULES.md),
 [`docs/ADR-0006-WORK-RULES.md`](./ADR-0006-WORK-RULES.md)
 

@@ -8,7 +8,7 @@
 ## P0 — before public alpha
 
 - [ ] **v0.4 concept refinement (personal work assistant / work harness; concept phase, no code yet):**
-  - [x] Concept v0.4 draft recorded (`docs/CONCEPT_V0.4_DRAFT.md`); decisions in `AGENT.MD`; ADR-0002 (graph on SQLite), ADR-0003 (integrations/learned connectors), ADR-0004 (agent rules/skills + function-to-tool delegation), ADR-0005 (ready-made work agent + standard harness contract/context manifest); one-page roadmap (`docs/ROADMAP.md`).
+  - [x] Concept v0.4 draft recorded (`CONCEPT.MD`); decisions in `AGENT.MD`; ADR-0002 (graph on SQLite), ADR-0003 (integrations/learned connectors), ADR-0004 (agent rules/skills + function-to-tool delegation), ADR-0005 (ready-made work agent + standard harness contract/context manifest); one-page roadmap (`docs/ROADMAP.md`).
   - [x] Work goals + continuous role discovery recorded (concept §2.2; manifest fields in ADR-0005).
   - [x] Continuous work-context awareness as first-class permanent agent responsibility (D11; concept, ADR-0005, AGENT.MD).
   - [x] Agent self-identity + harness-environment assessment + universal tool control (D12; concept §3.6, ADR-0003/0005, AGENT.MD).
@@ -29,7 +29,7 @@
   - [x] Market/strategy assessment recorded: regulations+onboarding category exists (Yandex 360/GigaChat/Glean/Sana/Guru/etc.); killer features = combination; personal pilot now, monetization later after pilot proof.
   - [ ] Define pilot metrics v0 (regulation answer time, meeting-prep time, time-to-first-independent-task, errors prevented, weekly use) for the personal/company pilot.
   - [ ] Stage 0 artifacts: work-profile/goal model, Harness Context Manifest v0, agent rulebook/skills + capability catalog v0 (functions, schemas, approval classes), onboarding interview script, tool-binding map (Outlook desktop, Planograph).
-  - [ ] Define Slice A scope and go/no-go criteria (`docs/CONCEPT_V0.4_DRAFT.md` §10, `docs/ROADMAP.md` Stage 1).
+  - [ ] Define Slice A scope and go/no-go criteria (`CONCEPT.MD` §10, `docs/ROADMAP.md` Stage 1).
   - [ ] Collect Planograph/Outlook integration details from the author at implementation time (not needed for concept).
   - [ ] Update existing walking-skeleton backlog/roadmap to align with v0.4 after Slice A scope is agreed.
 - [ ] **PUBLIC ALPHA LAUNCH — make the repository public at the first working vertical slice** (do not wait for the full MVP!).

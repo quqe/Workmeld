@@ -1,1623 +1,1082 @@
-# ProjAgent — Concept
+# ProjAgent — Consolidated Product & System Concept
 
-> **Status:** v0.2 (December 18, 2026) — **historical baseline, superseded on
-> December 25, 2026 by v0.4 author decisions.** The product is now an
-> **open-source personal work assistant (work harness) for employees**: an
-> installable desktop app that starts empty, interviews the user in plain
-> language, learns role/org/projects/tools, connects to corporate systems via
-> API skills, MCP, local desktop adapters and learned connectors, and helps
-> organize work. First pilot: the author, project management first; calendar/
-> projects/meetings/people remain work surfaces. Where this document conflicts
-> with [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md) and the
-> decisions in [`AGENT.MD`](./AGENT.MD) (especially chat-first, "not a tracker",
-> "calendar connector later", and project-management-only positioning),
-> **v0.4 wins**; affected passages below are marked as revised.
->
-> This document remains the historical/system baseline: implementation and
-> detailed specs follow iteratively; whenever code and concept diverge, the
-> difference is discussed and resolved explicitly.
->
-> Related documents: [`README.md`](./README.md), [`AGENT.MD`](./AGENT.MD),
-> [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md),
-> [`docs/STACK.md`](./docs/STACK.md) (ADR-0001),
-> [`docs/ADR-0002-GRAPH-STORAGE.md`](./docs/ADR-0002-GRAPH-STORAGE.md),
-> [`docs/ADR-0003-INTEGRATIONS.md`](./docs/ADR-0003-INTEGRATIONS.md),
-> [`docs/BACKLOG.md`](./docs/BACKLOG.md).
+> **Status:** consolidated concept, December 25, 2026 — concept phase, no new
+> code yet. This is the **single canonical concept document** for independent
+> review. It supersedes all earlier drafts and contains the full current
+> picture: vision, decisions, requirements, assumptions, ideas for the future,
+> risks and open questions. It is intentionally self-contained; every term is
+> explained in plain language in §14.
 
 ---
 
-## The concept in four questions (start here)
+## 1. Executive summary
 
-### What is it?
+**ProjAgent is an installable personal work assistant — a "work harness" for an
+employee.** It is a ready-made work agent with rules, skills, knowledge and a
+clear purpose: help a specific employee at their workplace do their job, achieve
+their work goals and avoid mistakes. It lands in a standard personal harness on
+the employee's computer (local-first desktop app), learns who the employee is,
+what they do, which goals/tasks they solve, which tools they use, and what
+company regulations apply, and then works **together** with the employee across
+information systems.
 
-ProjAgent is an open-source, **installable personal work assistant (work
-harness) for employees** (v0.4 direction; originally framed as a PM assistant).
-It starts empty and "green", interviews you in plain language about your role,
-responsibilities, projects and tools, learns your corporate context and
-connects to the systems you already use — Microsoft Outlook desktop, Planograph
-(internal corporate PM system), messengers, mail, project systems, documents —
-through API skills, MCP, local desktop adapters and learned connectors. It
-remembers your work as a graph, keeps a living **Project Vector**, tracks
-**decisions** and **commitments**, prepares you for meetings, helps organize
-work, and produces **minutes, briefs and status reports** with links to
-sources. It sits above your existing tools and does not clone Outlook or
-MS Project.
+First pilot: **the author alone** (a project manager in IT infrastructure
+projects). First domain: **project management**. The product is not limited to
+IT or project managers: other employees and roles are future users, and roles
+may be combined.
 
-### Why does it exist?
+The product is **not a chatbot**, **not a smart regulations reference** and
+**not a one-time question-answering bot**. Its paradigm is different:
 
-Project managers in large companies lose context across meetings, notes, email,
-documents and trackers: meeting nuances fade, minutes and reports take hours,
-responsibilities blur, and promises made in meetings are forgotten ("I said I
-would do it and forgot"). Existing tools solve pieces of the problem:
+- a chatbot: "I hit a problem at work → I go and ask the bot how to solve it";
+- ProjAgent: "while I am working on a task, the application immediately tells
+  me how to do it correctly, remembers the regulations, helps me not make a
+  mistake, and works with me on actions in different systems."
 
-- note-takers remember meetings, but not the project;
-- trackers hold tasks, but not decisions, context and commitments;
-- native AI agents live inside one vendor's silo;
-- enterprise PMO tools are expensive, heavy and cloud-only.
+Core killer features (only meaningful as a combination):
 
-ProjAgent closes this gap: **one project memory across tools, proactive
-reminders, trustworthy outputs, open source, local-first, own model.** The target
-user is a project manager at a large company (not necessarily in IT), worldwide.
-The author's goal is a useful open tool and professional recognition, not
-monetization.
+1. **Transparent employee work rules + rule-cited action fuse** — the employee
+   can read and edit plain-language "how I work with you" rules, ask "why did
+   you do that?", and before every decision/action the agent checks and cites
+   the applicable rule.
+2. **Continuous individual work profile and goals** — the agent does not wait
+   to be asked; it continuously understands what the employee is doing and
+   which goals/tasks they are solving, and adapts.
+3. **Regulations as active operating knowledge** — company regulations are
+   used in the context of current work (duties, approvals, forms, deadlines,
+   checks, reminders), with exact clause citations, not as passive Q&A.
+4. **Function-first delegation to tools, including learning internal/proprietary
+   systems** — the agent understands the essence of a task, decomposes it into
+   functions, and delegates execution through whatever application the employee
+   uses (Outlook desktop, Planograph, MCP/API/browser/GUI), including unknown
+   or self-built systems.
+5. **Employee-owned, local-first, open-source harness with a trusted-model
+   choice** — the employee connects an LLM they trust (e.g. a company-approved
+   internal model) or bears responsibility for that choice.
+6. **New-employee adaptation goal** — the product should help a new hire
+   become productive much faster: the target/aspiration is to reduce immersion
+   in company context from ~3–6 months to ~2–4 weeks. This is a **goal the
+   product must strive toward, not a marketing promise** and not a claim that
+   needs to imitate vendor "proof".
+7. **Human decides, agent organizes** — the agent works with the human like a
+   colleague, never acts unbeknownst to them; risky actions require clear
+   confirmation; responsibility always rests with the employee using the app.
 
-### How do you use it?
-
-1. **Start ProjAgent** on your laptop, choose a workspace folder, connect a model
-   (OpenAI, DeepSeek or local Ollama) and optionally a Telegram bot.
-2. **Create a project** and select it in the chat (or mention it with
-   `@project`).
-3. **Capture a meeting**: record audio, upload an audio/video file, paste a
-   transcript or notes. Confirm recording consent and assign the project.
-4. **Get the result**: minutes with decisions, commitments, risks, questions and
-   timestamps; the Project Vector updates; a result card appears in chat. Gaps are
-   marked `(to confirm)`.
-5. **Review and correct in chat**: "the due date moved to Friday", "I own this",
-   "move this to Later". Corrections update memory and the vector.
-6. **Talk to the project**: ask "Who owns X?", "What did we decide about Y?",
-   "What matters now and what can wait?" — answers come with source citations.
-7. **Let it work proactively**: receive a morning brief, reminders about promises
-   (in-app and Telegram), a one-pager before the next meeting, and a status
-   report for the team or leadership.
-8. **Approve external actions**: anything that leaves ProjAgent (send a message,
-   create a task elsewhere) waits in the approval queue until you confirm it.
-
-A typical week: Monday's sync is captured in one click and turned into minutes;
-during the week ProjAgent reminds you about two promises you made; on Thursday
-you ask it to prepare you for a steering meeting and get a one-pager with open
-questions and mutual promises; on Friday it drafts the status report from the
-project memory and evidence.
-
-### How does it work?
-
-- **The cockpit is the control surface; the agent and skills are the engine.**
-  The primary surface is a calendar-first cockpit (calendar, projects,
-  meetings, people) with an embedded copilot/chat. A skill is a versioned
-  package with a contract, deterministic scripts where possible, LLM steps where
-  needed, and tests. External systems connect via API skills or MCP servers.
-  Every step is recorded and validated.
-- **Memory has three layers.** Raw sources (audio, transcripts, documents) are
-  kept verbatim; an append-only event log stores atomic facts (decisions,
-  commitments, risks, updates); views (Project Vector, ledgers, briefs, reports)
-  are derived from events and keep history snapshots.
-- **The Project Vector is the signature feature.** A living one-page state of the
-  project: goal, focus (Now / Next / Later / Not now), decisions, commitments,
-  people, risks, open questions, what changed since the last meeting, and items
-  that need confirmation. It is always injected into the chat context.
-- **Commitments are tracked end to end.** Every promise keeps owner, due date,
-  source quote and status; missing data stays empty and marked `(to confirm)`;
-  reminders are scheduled by the daemon and delivered through Telegram or in-app
-  notifications.
-- **Trust is built in.** Every fact has a source citation (quote, timestamp,
-  file); extracted facts start as `proposed`; no external action happens without
-  approval; an audit log records significant actions; private notes are isolated.
-- **Local-first and model-agnostic.** Data lives in a local workspace (SQLite +
-  files); models are OpenAI-compatible presets (OpenAI, DeepSeek, Ollama);
-  transcription runs locally via the ASR worker or optionally in the cloud.
-- **Own agent-first planner, not an enterprise PPM replacement (revised
-  2026-12-25).** The product includes an internal MS Project/Gantt-like planner
-  (activities, dependencies, milestones, resources) that the agent maintains;
-  the PM mostly views Gantt↔Kanban/resources and rarely edits manually. It has
-  an internal calendar synchronized with Outlook/Google, where publication of
-  events/invitations is confirmed by the user (calendar safety mechanism). It
-  is not a replacement for enterprise trackers or MS Project; integrations come
-  via API skills and MCP.
-
-The detailed answers are in the chapters below: product and principles
-(chapters 1 and 5), memory (chapter 3), skills (chapter 4), system mechanisms
-(chapter 6), interface (chapter 7), NFR (chapter 8), architecture (chapter 9),
-future team and on-prem mode (chapter 10).
+Primary goal now: **build a product useful to the author in his own work and
+able to compete.** Monetization is **not** a current goal; if the idea works,
+further development/monetization may be considered later.
 
 ---
 
-## Document map (TL;DR)
+## 2. Problem and motivation
 
-| Chapter | What it covers |
+### 2.1. The author's pain
+
+The author uses an existing coding-oriented agent harness (OpenCode) at work.
+It is a "bare tool": it knows nothing about the author's work, company, role,
+documents, regulations, calendar, mail or internal systems. Teaching it to use
+the calendar, mail, messenger, etc. takes hours. It has no idea that the user
+is an employee of a company, what position they hold, who their manager is,
+what projects they work on. It does not help organize work or follow company
+rules. Today it is not an assistant — it is a tool the user must customize for
+hours.
+
+### 2.2. What the author wants
+
+A **ready-to-use assistant**: you install it, it starts empty and "green",
+asks simple questions about who you are, what you do and which tools you use,
+learns the environment, connects to working systems, and becomes an assistant
+that helps organize work within the employee's job responsibilities. The
+assistant must not be tied to one specific architecture or harness; it must
+understand which harness it is in, assess the environment and adapt.
+
+### 2.3. Goal and current focus
+
+- Build a working product for the author's own project-management work first,
+  in the author's company.
+- Make it genuinely useful and competitive; help the employee not make
+  mistakes, find answers in work context, follow regulations.
+- Adaptation of a new employee from ~3–6 months to ~2–4 weeks — aspirational
+  target the product design should drive toward (not a guarantee, not a
+  vendor-style claim).
+- Monetization is not a current goal; possible later development if the idea
+  proves valuable.
+
+---
+
+## 3. Product definition and positioning
+
+### 3.1. What ProjAgent is
+
+- An **open-source, installable personal work assistant (work harness)** for an
+  employee, local-first, single-user in the first version.
+- A **ready-made work agent** (purpose, knowledge, rules, skills, playbooks,
+  values) delivered together with a **standard personal harness** (profile,
+  org/project memory, tool bindings, approvals/audit, scheduler, work surfaces).
+- A **permanent working tool**: it works alongside the employee continuously,
+  across information systems, participates in work on tasks and actions
+  collaboratively, proactively surfaces what matters (regulations, deadlines,
+  approvals, risks, context).
+- A **project harness / work harness above applications**: it uses Outlook
+  desktop, Planograph (internal corporate project-management system), mail,
+  messengers, documents, etc. as tools; it does **not** clone them.
+
+### 3.2. What ProjAgent is not
+
+- **Not a chatbot / not just a smart regulations reference.** It is not used
+  only when the employee comes with a question; it works in the flow of work.
+  A Q&A bot is a different paradigm; ProjAgent aims at joint work and proactive
+  guidance in task context.
+- **Not a clone of Microsoft Outlook, MS Project or Planograph.** It stays
+  above them and orchestrates them; internal calendar/planning state exists
+  only as agent-readable state and read-mostly views, not as a replacement app.
+- **Not a company-wide platform / global network in v1.** First version is a
+  single-user desktop app; team/company/server features and connected harnesses
+  are future vision.
+- **Not an autonomous agent making decisions for people.** It does not assign
+  work to real people, does not decide for the employee, does not contact a
+  manager/colleague on its own. It suggests and prepares; humans decide and
+  approve.
+- **Not IT-only or PM-only.** Project management is the first pilot domain;
+  the product targets employees broadly.
+- **Not a construction kit** that asks employees about OAuth, MCP, API keys,
+  endpoints or scopes. It uses plain language and handles technical choices
+  itself.
+- **Not a system for cleaning up company regulations / performing HR
+  governance.** See prerequisites (§11.2): reasonably clean data and a trusted
+  LLM are preconditions; fixing contradictory/outdated/unowned regulations is
+  an organizational problem solved by other products, not by ProjAgent.
+- **Not a monetization-first startup project right now.**
+
+### 3.3. Paradigm difference (why not a chatbot)
+
+| Chatbot / regulations Q&A | ProjAgent |
 |---|---|
-| Start here | The concept in four questions: what, why, how to use, how it works |
-| 1 | Purpose, target user, principles, core loop, terms |
-| 2 | Domain model: entities, scope, relationships, lifecycle rules |
-| 3 | Memory and knowledge model: raw sources, events, views, retrieval |
-| 4 | Skills: contracts, lifecycle, MVP skill set, templates, quality bar |
-| 5 | Core user scenarios and processes |
-| 6 | System mechanisms: scheduler, reminders, approvals, audit, providers, security |
-| 7 | Interfaces and UX vision |
-| 8 | Non-functional requirements (MVP vs target) |
-| 9 | Architecture and stack mapping |
-| 10 | Future: team collaboration and on-prem deployment (container server + standard ProjAgent app client) |
-| 11 | Market and competitive context |
-| 12 | Open-source strategy and licensing |
-| 13 | Risks and open questions |
-| 14 | Roadmap and MVP scope |
-| 15 | Sources |
+| Employee hits a problem and goes to ask a bot | Assistant works with the employee continuously in the flow of work |
+| Answers a question when asked | Proactively reminds of regulations/rules/deadlines/approvals while working on a task |
+| Usually one system / one knowledge base | Joint actions across different information systems (Outlook, Planograph, files, etc.) |
+| Generic answers, often marketing-level claims | Knows the employee's role, work profile, goals, tools, rules; cites regulation clauses; checks actions against rules |
+| "Here is a document" | "In this task, according to clause X, do Y, get approval from Z, use form F; I prepared the draft — confirm" |
+| No ownership of work context | Continuous work-context awareness, adaptive profile/goals, rule-cited safety fuse |
+
+### 3.4. Market context — cautious view
+
+There are many tools in adjacent spaces: enterprise search/assistants
+(Glean), employee-policy/knowledge assistants (Guru, Moveworks/Leena AI,
+Workday Sana, Cohere North), onboarding/learning platforms (Sana),
+cowork/computer-use agents (Microsoft Copilot Cowork, Anthropic Claude Cowork,
+OpenAI ChatGPT agents/workspace agents, Gemini agents), RAG compliance
+copilots, Russian ecosystem assistants (Yandex 360 Alice AI for Business,
+GigaChat Business/Enterprise), and open-source local-first assistants/RAG
+platforms (Onyx, AnythingLLM, OpenCode-based agents, etc.).
+
+Important caution from the author: **do not rely on vendor marketing materials**
+(especially large Russian ecosystems and big vendors — they often overstate
+value; in practice their solutions may be simple Q&A/tasks). Many tools are
+chatbots/smart reference tools, not a permanent collaborative work assistant.
+The market is active and competitive, but the proposed **paradigm and
+combination** (proactive in-work guidance + regulations/rules fuse + continuous
+work profile/goals + cross-system joint actions + function→tool learning of
+internal systems + employee-owned local/open trusted-model harness) is the
+hypothesis to validate, not a generic "yet another regulations bot".
 
 ---
 
-## 1. Purpose and core concepts
+## 4. Core principles and invariants
 
-**Working name:** **ProjAgent** (`project + agent`; also reads as "pro agent").
+1. **Cockpit/assistant-first, not chat-only.** Chat/copilot is a surface, not
+   the whole product. Work surfaces include calendar, meetings/transcripts,
+   projects, people/org, work rules, approvals.
+2. **Not a clicker — collaborative task-solving.** The agent helps solve tasks
+   as a whole: discusses/clarifies with the human, agrees, gets confirmation,
+   then acts (e.g. sends an email after the human agrees). API/MCP/browser/GUI
+   clicks are only technical execution channels, not the product identity.
+3. **Human decides, agent organizes.** The agent never acts unbeknownst to the
+   employee. It suggests, prepares drafts, explains; the employee confirms.
+4. **Action risk classes.** Actions are classified `safe` / `risky` /
+   `extremely dangerous`. Risky and dangerous actions require explicit
+   confirmation with a clear explanation of what will change and why, plus
+   safeguards where possible (preview/dry-run, limits, safe stop, audit).
+5. **Responsibility on the employee ("tractor principle").** If a tractor
+   driver hits a pole, the tractor is not guilty. Responsibility for work and
+   its consequences always rests with the employee using the application; the
+   product provides transparency, confirmations, safeguards and audit, not
+   liability transfer.
+6. **Transparent work rules + rule-cited safety fuse.** The employee has a
+   visible, plain-language, editable "how I work with you" rules page; can ask
+   "why did you do that?" and get an answer based on rules; before acting the
+   agent checks and cites applicable rules. Hard safety/consent rules are
+   separate from editable personal preferences.
+7. **Continuous work-context awareness is a first-class permanent agent
+   responsibility.** The agent continuously assesses what the employee is doing
+   and which goals/tasks they solve, and adapts. This is assistance context,
+   **not performance scoring or surveillance**, not reporting to managers
+   (merged employee-profile analytics for management is a contested future
+   idea, see §13); uses granted access only; visible/correctable/pausable;
+   profile changes are user-confirmed.
+8. **Trusted-model paradigm.** The employee connects an LLM they trust (e.g.
+   the company's approved internal model, allowed for any work documents) or
+   bears responsibility for the model choice. A prominent plain-language
+   ("red letters") notice at first launch and model change states which
+   model/provider receives data, what may leave the computer, the
+   responsibility statement and company-approved flag; explicit consent is
+   recorded. No hidden routing to other models. Untrusted external tools are a
+   separate sandboxed class.
+9. **Clean-data prerequisite.** Requirements: (1) a trusted LLM; (2)
+   reasonably clean/actual company regulations and data. A product cannot fix
+   an organization where regulations contradict each other, half are outdated
+   or nobody owns them — that is the company's organizational problem and
+   other products' job. ProjAgent assumes reasonably clean data; it does not
+   promise to sanitize/own the corporate knowledge base.
+10. **Function-first, tool-agnostic delegation.** The agent receives the
+    essence of a work task, understands needed functions/capabilities, and
+    delegates through the application the employee uses for that function.
+    Application names are interchangeable bindings, not hardcoded product
+    knowledge.
+11. **Harness above apps, not clones.** Outlook desktop, Planograph, internal
+    systems, mail/messengers are external tools. Internal calendar/planner
+    state is agent-readable state with read-mostly views, not a replacement of
+    Outlook/MS Project/Planograph.
+12. **No assumption of reliable integrations; universal tool control.** The
+    agent chooses how to control each application itself — API, MCP, browser
+    automation, GUI/computer use (screen clicks/typing) where needed — and on
+    incidents (API/UI changed, tool broke) discovers new docs/interfaces and
+    updates its skills instead of refusing. External actions still require
+    approvals.
+13. **Unknown systems / long tail are the norm.** Many future corporate tools
+    will be unknown, self-built or agent-built; often their only interface may
+    be an MCP server (or a small API/CLI). No dependency on a prebuilt
+    connector catalog; integration-by-learning is core.
+14. **Rules/regulations/trust are visible and honest.** Sources and citations
+    everywhere; gaps `(to confirm)`; no invented owners/dates/decisions/legal
+    conclusions; regulations show exact clauses and source/version/effective
+    date/owner; conflicts/ambiguity are shown, not silently resolved; official
+    regulations are not editable by the employee (can flag outdated/wrong).
+15. **Local-first, open source (Apache-2.0), BYO model, employee-owned.**
+    Data/workspace local by default; no telemetry; employee can use local or
+    cloud/company-approved models; profile/memory/rules are portable/exportable
+    and belong to the employee.
+16. **Plain-language UX.** Non-technical employees are never asked about
+    OAuth, MCP, API keys, scopes; the system asks simple work questions, guides
+    sign-in/connection, chooses technical methods itself.
+17. **Ironclad skills and evidence.** Versioned skills with contracts, schemas,
+    deterministic steps where possible, tests/evals, citations, approvals,
+    audit.
+18. **No monetization goal now.** Primary goal: useful product for the author
+    now and a competitive product. Later possible development is open.
+19. **No global network/platform in v1.** Connected harnesses, team/company
+    server, SSO/RBAC/admin console, agent registry, on-prem are future vision
+    (see §12); conceptually reserved, not built now.
 
-**Tagline:** *The open-source project management agent.*
+---
 
-**One-liner (revised 2026-12-25):** a calendar-first project cockpit and project
-harness: it remembers the project as a graph, maintains an agent-first internal
-plan and calendar, prepares you for meetings, and connects external systems via
-skills and MCP.
+## 5. The employee experience and core scenarios
 
-### 1.1. What ProjAgent is
+### 5.1. First launch ("empty and green")
 
-ProjAgent is an open-source, **calendar-first project cockpit and project harness
-for project managers** — agent-native in the spirit of OpenCode for developers: a
-model-agnostic runtime with "ironclad" skills, graph memory, permissions and
-triggers, applied to project management.
+1. The employee installs the desktop app (local workspace, local-first; model
+   provider chosen/confirmed in simple terms with the trusted-model notice).
+2. **Adaptive onboarding interview** in plain language, not a fixed
+   questionnaire:
+   - What do you do? What is your position and responsibilities?
+   - Which tasks do you usually solve during a week/month? What is the result
+     of your work?
+   - Do you combine several roles/areas of responsibility?
+   - Which projects do you work on? What are your tasks/areas?
+   - Who is your manager, who do you work with most often?
+   - Which working systems do you use? (Outlook, Planograph, messenger, mail,
+     files, other internal systems)
+   - What is most important in your work / what is most often forgotten?
+   - Preferences: working hours/time zone, language, proactivity level, what
+     actions require confirmation (default: all external actions).
+   - The agent proposes hypotheses from role/documents/connected systems and
+     asks the employee to confirm/correct; gaps stay `(to confirm)`.
+3. **Guided tool connection**: for each tool the app proposes a simple flow in
+   plain language ("Let's connect Outlook? A Microsoft sign-in will open" /
+   "Specify Planograph address and how you log in — I'll figure out the rest").
+   The system chooses the technical method (local desktop adapter, API skill,
+   MCP, guided sign-in/token), handles errors, stores credentials securely.
+4. **Profile, goals, rules and graph bootstrap**: the agent builds the
+   employee profile, individual work goals/tasks, role(s), org links, projects,
+   tools, preferences, first work rules; asks only what it cannot find.
+5. **First value in the first session**: calendar/meeting brief, current
+   tasks/plan, regulation-based guidance for a real task, email/meeting
+   summary, reminders, or a concrete work-organization suggestion — not a blank
+   chat.
+6. **Regulations acquisition**: if the agent has no access to company
+   regulations, it asks the employee for the documents or searches corporate
+   directories (shared files, portals) within granted permissions; future
+   corporate/MCP source. If the employee does not have them at hand, the agent
+   asks for the minimum needed for the current tasks.
 
-It is built around a simple idea: a project manager should not have to remember
-everything, assemble reports by hand, or chase their own promises. The cockpit
-puts the calendar, projects, meetings and people first, with an embedded agent:
-
-- gives the PM a **calendar-first cockpit** with an internal planning calendar
-  and controlled publishing to Outlook/Google (agent proposes → user confirms);
-- maintains an **agent-first internal planner** (MS Project/Gantt-like:
-  activities, dependencies, milestones, resources) with Gantt↔Kanban views the
-  PM mostly reads and rarely edits manually;
-- captures meetings (online or in person) and turns them into structured memory;
-- keeps a **living project memory** as a graph without forcing any document format;
-- maintains the **Project Vector** — where the project is heading, what matters now,
-  and what can wait;
-- tracks **commitments** (promises made in meetings) and reminds about them;
-- prepares **minutes, briefs, agendas, status reports and recap messages** in the
-  user's templates;
-- answers questions about the project with **source citations**, never inventing
-  facts;
-- asks for **human approval** before any external action;
-- connects external systems (Outlook first, plus other information systems) via
-  **API skills and MCP**.
-
-### 1.2. What ProjAgent is not
-
-- **Not an enterprise PPM or tracker replacement (revised 2026-12-25).** It has
-  its own agent-first lightweight planner (activities, dependencies, milestones,
-  resources, Gantt↔Kanban views), but does not aim to replicate full MS Project
-  scheduling/EVM or replace corporate trackers; integrations are via API skills
-  and MCP.
-- **Not chat-only (revised 2026-12-25).** Chat/copilot is embedded across the
-  calendar-first cockpit, not the sole control surface.
-- **Not just a meeting note-taker.** Meetings are one input; the product is the
-  project's memory and operating layer.
-- **Not a methodology.** It does not force PMBOK, PRINCE2 or Agile rituals; it
-  adapts to how the project actually runs.
-- **Not a rigid format.** The harness stores information in whatever way is
-  convenient for it; the user receives output in whatever format is convenient
-  for them.
-- **Not an autonomous agent.** It never sends messages, creates tasks or changes
-  external systems without explicit human approval.
-- **Not cloud-locked.** Local-first, self-hosted, bring-your-own-model; no
-  mandatory account or telemetry.
-
-### 1.3. Target user and adoption model
-
-- **Primary user:** a project manager at a large company (not necessarily in IT):
-  construction, manufacturing, finance, pharma, consulting, retail, and so on.
-- **Geography:** worldwide. Public docs, UI and product are English-first; Russian
-  and other languages are supported.
-- **Adoption model:** **individual-first.** A single PM can start using ProjAgent
-  without a company-wide rollout: personal memory, minutes, promises and reminders
-  are immediately useful. Team collaboration and on-prem deployment are future
-  features described in chapter 10.
-
-### 1.4. Core loop and design principles
+### 5.2. Daily work loop
 
 ```
-Capture → Structure → Remember → Plan → Prepare / Publish → Follow-up
+Signals & tools (Outlook desktop, Planograph, mail, messengers, recordings,
+                 documents, regulations, calendar)
+        ↓
+Remember & structure (graph: employee/org, projects, activities, meetings,
+                      decisions, commitments, risks, artifacts, regulations, tools)
+        ↓
+Organize (work profile/goals, plan awareness, calendar planning,
+          commitments, reminders, rules)
+        ↓
+Proactively guide / prepare (regulation clause for current task, meeting brief,
+          agenda, invite draft, report, resource-request suggestion, warning)
+        ↓
+Human confirms → act (publish to Outlook/Planograph, send, update)
+        ↓
+Capture outcome (transcript, decisions, commitments, risks) → follow up,
+adapt profile/goals, update rules if needed
 ```
 
-1. **Cockpit-first, proactivity is the value (revised 2026-12-25).** The PM's
-   home is the calendar-first cockpit; the agent works inside it and proactively
-   prepares briefs, plans and reminders. The pain of "I forgot what I promised"
-   is not solved by a chat you must remember to open; background scheduling,
-   reminders and briefs are first-class.
-2. **Unified project memory without imposed formats.** Raw sources → append-only
-   events → derived views. The user never maintains structure; corrections happen
-   through chat.
-3. **Ironclad skills.** Every skill is a versioned package: contract, schemas,
-   deterministic steps where possible, tests and evals.
-4. **Project Vector is the signature feature.** A living one-page picture of the
-   project, always injected into the chat context.
-5. **Commitments are first-class objects** alongside decisions.
-6. **Local-first and BYO model.** Local models or any API; self-hosted; no
-   mandatory cloud.
-7. **Trust and verifiability.** Every fact links to a source; gaps are marked
-   `(to confirm)`; external actions require approval; read-only by default.
-8. **Simplicity for non-technical users.** The primary interface is a local web
-   or desktop app, never a terminal.
-9. **Individual value before team value.**
-10. **Openness and extensibility.** Open code, MCP server, skill SDK, community
-    contributions.
+### 5.3. In-work proactive guidance (key paradigm example)
 
-### 1.5. Terms and conventions
+While the employee is working on a task (e.g. preparing a purchase approval,
+planning a meeting, updating a project plan), ProjAgent does not wait to be
+asked. It recognizes the situation, finds the relevant company regulation
+clause and the employee's rules/goals, and tells the employee how to do it
+correctly right now: required steps, approval chain, form/template, deadline,
+responsible people, risks of a mistake, and offers to prepare the draft
+message/form/update. If the regulation is ambiguous/contradictory or missing,
+it shows the conflict/gap and suggests asking the owner (the company is
+responsible for data cleanliness, §11.2).
 
-| Term | Meaning |
-|---|---|
-| **Workspace** | A local ProjAgent data directory belonging to one user. Contains projects, raw sources, the SQLite database, artifacts, settings and logs. |
-| **Project** | A scoped unit of work the user discusses with ProjAgent. All memory, chats and artifacts belong to a project (or to the workspace-level inbox). |
-| **Raw source** | An original input kept verbatim: audio/video recording, transcript, notes, email, document, spreadsheet. |
-| **Meeting** | A raw source representing a meeting: metadata, participants, optional audio, transcript, processing status. |
-| **Event** | An atomic, append-only memory record extracted from sources or created by a human: decision, commitment, risk, issue, dependency, question, update, role, milestone, focus change, summary, note. |
-| **View** | A derived representation built from events: Project Vector, commitments ledger, decision list, open questions, briefs. Views are reproducible and versioned. |
-| **Project Vector** | A living one-page state of the project: goal, focus (Now / Next / Later / Not now), decisions, people, risks, changes since the last meeting, stale items. |
-| **Commitment** | A promise captured from a source: who promised what, to whom, by when, with source and status. |
-| **Artifact** | A rendered output: minutes, brief, status report, recap email, agenda. Stored as a file and versioned. |
-| **Skill** | A versioned capability package: `SKILL.md`, input/output schemas, deterministic scripts, prompts, permissions and evals. |
-| **Skill run** | One execution of a skill with recorded inputs, outputs, citations, errors, model info and duration. |
-| **Trigger** | A rule that starts a skill run: after meeting ingestion, schedule (cron), pre-meeting (calendar, later), manual request, chat request, or an event. |
-| **Job** | A scheduled or queued unit of work persisted in SQLite; survives restarts. |
-| **Approval queue** | A queue of external actions (send message, create task) waiting for human confirmation. |
-| **Audit log** | An append-only record of significant actions taken by humans and skills. |
-| **Inbox** | Unprocessed sources and transcripts not yet assigned to a project. |
-| **Private scope** | An isolated memory scope (for example, 1:1 notes) excluded from shared Project Vector, briefs and reports. |
-| **Ironclad skill** | A skill that meets the quality bar: citations, schema validation, deterministic rendering, tests/evals, no invented facts, explicit failures. |
-| **PM-Bench** | The open evaluation dataset and metrics suite for PM agents. |
+### 5.4. Calendar and meetings
 
-All operations are designed as local HTTP API calls and can be performed through
-the UI. Button names are illustrative; clicking a button means invoking an
-operation on an object identifier.
+- **Calendar**: internal planning calendar as the planning surface; external
+  Microsoft Outlook calendar is the commitment surface. Calendar safety: the
+  agent proposes changes/draft meetings internally; only after employee
+  confirmation does it publish events/create invitations in Outlook; it does
+  not send invitations without approval.
+- **Meeting preparation**: short pre-meeting brief — what to discuss, open
+  items, previous decisions/commitments, people context, suggested agenda,
+  regulation/rule reminders if relevant.
+- **Meeting rationality advice**: not just find a free slot — advise whether/
+  when holding a meeting is rational (objective/readiness, required vs
+  optional participants, time zones/availability, deadlines, alternatives such
+  as async update), with explanations; employee decides.
+- **Meeting capture**: record/import video/audio/transcript (external
+  transcription tool, §9.5); produce minutes, decisions, commitments, risks,
+  questions; meeting archive with transcripts and citations; follow-up
+  reminders/commitments.
+- **Past meetings**: searchable archive with transcripts, summaries, decisions/
+  commitments/risks and source links.
 
----
+### 5.5. Projects and work organization
 
-## 2. Domain model
+- **Project plan awareness**: read projects, activities/tasks, milestones from
+  Planograph (internal corporate PM system, MS Project-like, own API); an
+  internal agent-readable plan state may be maintained with read-mostly
+  Gantt↔Kanban/resource views; the employee mostly views and rarely edits
+  manually; updates in Planograph are prepared as drafts/diffs and written only
+  after confirmation.
+- **Work organization**: commitments ledger and reminders ("you promised X by
+  Friday"), status reports/briefs/recaps in the employee's templates,
+  proactive suggestions on next steps, resource requests ("here we need to
+  request resources for this person" — a suggestion to the employee, not an
+  automatic action/contact with anyone).
+- **Project/initiation wizards (future)**: guided help for project initiation
+  and joining an ongoing project; project handover later.
 
-### 2.1. Workspace and project scoping
+### 5.6. Regulations in work context
 
-- A workspace belongs to a single user in the MVP (no accounts, no login).
-- **Project is the primary isolation and context boundary.** Every chat session,
-  source, event, view, artifact, skill run, job and reminder is bound to a project
-  or to the workspace-level inbox.
-- A chat session talks about one project at a time. Cross-project ("global") chat
-  arrives later (see roadmap); the data model must not prevent it.
-- Projects are archived via **soft delete** (`archived_at`): data, history and
-  links remain, but archived projects drop out of default lists and triggers.
+- Company regulations/instructions/policies/standards are a first-class
+  knowledge source. The agent ingests them, extracts structured company rule
+  blocks (obligations, approval chains, forms/templates, deadlines,
+  responsible people/units, mandatory vs advisory, exceptions, scope) linked to
+  roles, functions, projects and tasks, with **exact clause citations + source
+  version/effective date/owner**.
+- Uses them to answer "what should I do in situation X?" with steps + clause
+  citation; proactively guide during tasks; check drafts/actions; remind of
+  obligations/deadlines; help a new hire learn company rules.
+- Official regulations are company-owned, not employee-editable; employee can
+  flag "outdated/wrong"; conflicts/ambiguity are shown; the agent does not
+  invent legal/compliance conclusions.
+- Clean/current regulations and a data owner are a prerequisite (§11.2); the
+  product does not replace corporate knowledge governance.
 
-### 2.2. Entity overview
+### 5.7. Work rules ("how I work with you")
 
-| Entity | Scope | Purpose |
-|---|---|---|
-| `workspace` | workspace | Local data root, settings, provider presets, backup info. |
-| `project` | workspace | Main scope: name, description, status, timezone, created/archived timestamps. |
-| `person` | workspace / project links | Anyone mentioned in sources: colleagues, stakeholders, customers, the user. |
-| `person_alias` | person | Alternative names and speaker labels mapped to a person. |
-| `meeting` | project | Meeting metadata, participants, status, links to raw files and transcript. |
-| `source` | project or inbox | Any raw input (audio, transcript, notes, email, document) with metadata and content hash. |
-| `transcript` / `segment` | meeting/source | Timestamped speaker segments; segments are citation targets. |
-| `event` | project (or private scope) | Append-only atomic memory record with provenance and status. |
-| `commitment` | project | Projection of commitment events with owner, due date, status and reminder state. |
-| `decision` | project | Projection of decision events with statement, rationale, decider, supersession. |
-| `risk_item` | project | Risk / issue / dependency / question records with optional owner and status. |
-| `project_vector` / `vector_snapshot` | project | Current living view and immutable historical snapshots. |
-| `artifact` | project | Rendered output (minutes, brief, report, email) with type, format, version and sources. |
-| `template` | workspace or project | User-editable output template for a skill. |
-| `skill` / `skill_run` | workspace | Installed skill packages and execution records. |
-| `job` | workspace / project | Scheduled or queued work: briefing, reminders, overdue checks. |
-| `notification` | workspace / project | An outgoing self-notification (Telegram, in-app) with delivery state. |
-| `approval` | project | Proposed external action awaiting human decision. |
-| `audit_entry` | workspace | Append-only audit record of actions. |
-| `chat_session` / `chat_message` | project (or workspace) | Conversation history bound to a project. |
-| `model_provider` | workspace | Provider configuration reference (OpenAI, DeepSeek, Ollama, custom). |
-| `connector` | workspace / project | Optional integration configuration (calendar, email, trackers, MCP). |
+- A plain-language, visible, editable settings document. The employee can open
+  it when an agent action does not match expectations, understand why the
+  agent acted that way, and correct the rule. Can also ask the agent directly
+  "why did you do that?" and get an answer based on the applicable rules +
+  data/sources.
+- Categories: role/work profile, communication style, proactivity, tool
+  preferences (which application for which function), approvals/risk, memory/
+  privacy, output formats, escalation/ask-first cases.
+- **Rule-cited safety fuse**: before executing a decision/action, the agent
+  finds applicable rule(s), checks compliance/risk class, cites the rule in
+  plain language in the proposal/confirmation, asks if rules conflict/are
+  ambiguous, and records rule(s) + confirmation + result in the audit log. If
+  no rule applies, it says so/asks instead of guessing.
+- **Hard safety/consent rules** (visible, cannot be silently disabled: no
+  external action without confirmation where required, no surveillance/
+  performance reporting, no hidden access, responsibility on employee, no
+  secrets in logs) vs **soft preferences** (tone, proactivity, format, tool
+  choice, hours, memory scope, reminders).
+- **Composable blocks ("puzzle pieces")**, since work differs by position and
+  roles may combine: core blocks (all employees), role packs (PM, accountant,
+  HR...), tool blocks, personal blocks, future project/context blocks.
+  Precedence: hard safety/legal > company regulations/admin policy > role/tool
+  > personal preferences; conflicts are shown, never resolved silently.
+- The employee should **not** have to invent rules from scratch: the employee
+  describes how they work and what help they expect; the assistant drafts the
+  rules; the employee reviews/corrects. Role templates are only hypotheses.
+- Draft PM starter rule blocks (based on the author's workflow: calendar as
+  main tool; meetings/prep/invitations/rational timing/calendar safety; email/
+  messengers/Outlook desktop; Planograph project plan/tasks/milestones;
+  meeting recordings/transcription; commitments/reminders; status reports;
+  resource-request suggestions; communication style; privacy/memory:
+  - Role PM: meetings, plan/milestones/tasks, commitments, reports,
+    stakeholders, resource requests.
+  - Meetings: pre-brief, agenda, minutes, decisions/commitments/risks, archive.
+  - Calendar: plan internally, publish/invite only after confirmation,
+    rational-meeting advice.
+  - Project plan: read Planograph, internal plan/views, write only via
+    confirmation/diff.
+  - Commitments/reminders, reports/artifacts, people/org (suggest resource
+    requests; no auto-contact/no performance scoring), tool blocks (Outlook,
+    Planograph, transcription), communication style (concise, Russian,
+    structured, cite sources, ask when uncertain, explain "why"), privacy/
+    memory (local, private notes isolated, no telemetry, retention).
 
-### 2.3. Projects, people, meetings and sources
+### 5.8. New-employee adaptation (goal / future scenario)
 
-**Project.** Fields: `id`, `name`, `description` (optional), `status`
-(`active` / `archived`), `timezone` (IANA, default from workspace), `created_at`,
-`archived_at`, optional `color`/`icon`. Project settings include default template
-set, reminder preferences and private-scope defaults.
+A new hire (e.g. a project manager unfamiliar with the company's PM specifics)
+uses ProjAgent to get oriented in company context fast: company regulations,
+people/roles, projects, documents, meetings/rituals, tools, real practices.
+Target/aspiration: reduce immersion from ~3–6 months to ~2–4 weeks. This is a
+**goal** the product should lead employees toward, not a promise; regulations
+alone are not sufficient — people, context and practice matter; the agent can
+help learn rules, answer questions in context, generate checklists/questions
+for the new hire, and remind/guide during real tasks. A future adaptation mode
+to design (knowledge sources, mentor involvement, stale/incorrect knowledge
+handling, measurement).
 
-**Person.** `id`, `full_name`, `aliases[]`, optional `email`, `organization`,
-`notes`. People are created automatically from meeting participants and extracted
-names, then merged/resolved by the user. Merging moves aliases and references,
-never duplicates history.
+### 5.9. Future connected harnesses and manager/resource interactions (conceptual only)
 
-**Meeting.** `id`, `project_id?` (null until assigned), `title`, `started_at`,
-`ended_at?`, `participants[]` (person ids or unresolved speaker labels),
-`language?`, `source_ids[]`, `status` (`uploaded` → `transcribing` →
-`transcribed` → `analyzed` → `needs_review` / `ready` / `failed`), `consent`
-(`confirmed_at`, `confirmed_by`). A meeting is created by upload, recording,
-transcript paste or import.
-
-**Source.** `id`, `project_id?`, `kind` (`audio`, `video`, `transcript`, `notes`,
-`email`, `document`, `spreadsheet`, `import`), `origin` (manual upload, recording,
-connector), `original_name`, `mime_type`, `size`, `sha256`, `storage_path`,
-`created_at`, `sensitivity` (`normal` / `private`), `consent_confirmed_at?`.
-`sha256` provides idempotency: re-uploading the same content returns the existing
-source instead of creating a duplicate.
-
-**Transcript and segments.** A transcript is stored as JSON (segments with
-`speaker_label`, optional `person_id`, `start_ms`, `end_ms`, `text`,
-confidence/language metadata) and rendered as readable text. Every segment is a
-valid citation target. Diarization labels are mapped to people with user
-assistance; unresolved labels remain visible as `Speaker 1`, etc.
-
-### 2.4. Memory events, decisions, commitments, RAID items
-
-**Event** is the single append-only source of truth for project memory. Fields:
-`id` (UUIDv7), `project_id`, `scope` (`project` / `private`), `type`,
-`occurred_at`, `recorded_at`, `source_refs[]` (source/meeting/segment ids, quote,
-timestamps), `payload` (type-specific JSON), `confidence` (`high` / `medium` /
-`low`), `status` (`proposed` / `confirmed` / `superseded`), `extracted_by`
-(skill id, version, model id), `supersedes_id?`, `created_by` (`human` / `skill`),
-`tags[]?`.
-
-**Event types (MVP):**
-
-| Type | Payload (essential fields) |
-|---|---|
-| `decision` | `title`, `statement`, `rationale?`, `decided_by[]`, `decided_at?` |
-| `commitment` | `text`, `owner_person_id?`, `owed_to_person_id?`, `due_date?`, `due_date_text?` |
-| `risk` | `text`, `owner_person_id?`, `severity?`, `likelihood?`, `mitigation?` |
-| `issue` | `text`, `owner_person_id?`, `severity?`, `blocker?` |
-| `dependency` | `text`, `depends_on?`, `owner_person_id?` |
-| `question` | `text`, `owner_person_id?` |
-| `update` | `text`, `area?` (what moved, slipped, completed) |
-| `person_role` | `person_id?`, `name`, `role`, `responsibility` |
-| `milestone` | `title`, `target_date?`, `status?` |
-| `focus_change` | `item`, `bucket` (`now` / `next` / `later` / `not_now`) |
-| `meeting_summary` | `summary`, `agenda[]`, `next_steps[]` |
-| `note` | `text` (human corrections and context) |
-
-**Decision** projection: `id`, `project_id`, `title`, `statement`, `rationale`,
-`decided_by[]`, `decided_at`, `status` (`active` / `superseded`), `source_refs[]`,
-`event_id`. Superseding a decision creates a new decision event referencing the old
-one; the old decision stays in history with `status: superseded`.
-
-**Commitment** projection: `id`, `project_id`, `text`, `owner_person_id?`,
-`owner_label?` (if unresolved), `owed_to_person_id?`, `due_date?` (date-only or
-date-time), `due_date_text?` (verbatim phrase, e.g. "by Friday"),
-`due_date_resolved_how?` (explicit date vs relative-to-meeting resolution),
-`status` (`proposed` / `open` / `done` / `overdue` / `cancelled` /
-`rescheduled`), `source_refs[]`, `event_id`, `supersedes_id?`, `reminders[]`
-(planning metadata), `completed_at?`, `confirmed_at?`. Rules:
-
-- If the owner or due date was not stated or is ambiguous, the field stays empty
-  and the UI shows `(to confirm)`; relative dates ("by Friday") resolve against
-  the source meeting date and timezone and keep both the resolved date and the
-  verbatim phrase.
-- `overdue` is derived: `due_date < today` and status is `open` (user timezone).
-- Status transitions are append-only events; the original promise is never erased.
-
-**Risk items** (`risk`, `issue`, `dependency`, `question`): `id`, `project_id`,
-`kind`, `text`, `owner_person_id?`, `status` (`open` / `mitigated` / `closed`),
-`severity?`, `source_refs[]`, `event_id`. Shown in the Project Vector and on
-request ("what risks are open?").
-
-### 2.5. Project Vector and artifacts
-
-**Project Vector** is a *derived view*, not an independent source of truth. It is
-rebuilt from events and always cites them. Current snapshot plus immutable
-snapshots after every substantive update (`vector_snapshot`: `id`, `version`,
-`created_at`, `trigger_event_ids[]`, `markdown`, `structured_json`). Rollback to a
-previous snapshot creates a new snapshot; history is never deleted.
-
-**Artifact**: `id`, `project_id`, `type` (`meeting_minutes`, `pre_meeting_brief`,
-`morning_brief`, `status_report`, `recap_message`, `agenda`, ...), `template_id?`,
-`format` (`md`, later `docx`, `pdf`, `email_text`), `title`, `content` (file path
-or DB text), `status` (`draft` / `approved` / `final`), `source_refs[]`,
-`skill_run_id`, `version`, `created_at`, `updated_at`. Regenerating creates a new
-version; previous versions remain available.
-
-**Template**: `id`, `scope` (workspace or project), `skill_id`, `name`, `body`
-(Markdown with placeholders and sections), `format_targets[]`, `is_default`.
-User-editable; built-in defaults ship with the app.
-
-### 2.6. Skills, runs, jobs, triggers, notifications, approvals, audit
-
-**Skill**: `id`, `name`, `version`, `description`, `entrypoint`,
-`input_schema`, `output_schema`, `permissions[]` (`read_memory`, `write_events`,
-`render_artifact`, `notify_self`, `request_external_action`), `triggers_allowed[]`,
-`evals_path`, `status` (`builtin` / `installed` / `disabled`).
-
-**Skill run**: `id`, `skill_id`, `skill_version`, `project_id`, `trigger`
-(`manual`, `chat`, `after_meeting`, `schedule`, `pre_meeting`, `event`), `inputs`,
-`outputs` (summary + artifact ids + event ids), `status` (`queued`, `running`,
-`succeeded`, `needs_review`, `failed`), `error?`, `model_usage` (provider/model,
-tokens), `started_at`, `finished_at`, `citations_count`.
-
-**Job**: `id`, `type` (`morning_brief`, `weekly_status`, `commitment_check`,
-`pre_meeting_brief`, `ingest`, `custom`), `project_id?`, `schedule` / `run_at`,
-`timezone`, `status` (`scheduled`, `running`, `done`, `failed`, `skipped`),
-`last_run_at`, `next_run_at`, `payload`, `retry_count`. Jobs live in SQLite and
-survive restarts. Missed jobs run on next start and are marked `late`.
-
-**Notification**: `id`, `channel` (`in_app`, `telegram`, later `email`,
-`desktop`), `recipient` (self), `kind` (`reminder`, `brief`, `report`,
-`system`), `payload` (title, body, buttons/links), `related_entity` (commitment,
-artifact, ...), `status` (`pending`, `sent`, `failed`, `acknowledged`),
-`sent_at`, `error?`. Self-notifications do not need approval; they are configured
-by the user.
-
-**Approval**: `id`, `project_id`, `action_type` (`send_message`, `create_task`,
-`update_external_doc`, ...), `target`, `payload_preview`, `requested_by_skill_run`,
-`status` (`pending`, `approved`, `rejected`, `executed`, `failed`), `decided_at`,
-`executed_at`, `audit_entry_id`. Nothing external is executed while `pending`.
-
-**Audit entry**: `id`, `timestamp`, `actor` (`human` / `skill` / `system`),
-`actor_ref`, `action`, `entity_refs[]`, `summary`, `metadata` (no secrets or
-transcript bodies). Append-only; never editable via UI.
-
-### 2.7. Model providers, connectors, chat
-
-**Model provider**: `id`, `preset` (`openai`, `deepseek`, `ollama`, `custom`),
-`base_url`, `model`, `roles[]` (`chat`, `extraction`, `embedding`), `api_key_ref`
-(OS keychain reference, never the key itself), `status`. All presets use the
-OpenAI-compatible protocol; model routing is configurable per role.
-
-**Connector** (later): `id`, `type` (`calendar`, `email`, `transcript_import`,
-`tracker`, `mcp`), `config`, `status`, `last_sync_at`. Credentials live in the OS
-keychain. Connectors are optional; the product works without any.
-
-**Chat session**: `id`, `project_id?` (null for future global/inbox chats),
-`title`, `created_at`, `updated_at`, `pinned`. **Chat message**: `id`,
-`session_id`, `role` (`user` / `assistant` / `system`), `content`, `citations[]`
-(source/segment/event refs), `skill_run_ids[]`, `artifact_ids[]`, `created_at`.
+- A connected network of harnesses inside a company: a decision made by one
+  person (e.g. a PM assigns an employee to work) is reflected as a request in
+  another employee's harness; the other person decides (accept/clarify/
+  decline). No agent decides for a human; agents do not contact managers/
+  colleagues on their own.
+- Resource/manager suggestions: the assistant suggests to the employee "here
+  we need to request resources for this person / coordinate with their
+  manager"; future internal approval/resource workflow could be triggered
+  after the person's decision. "Highlight to the manager" means the assistant
+  helps organize the worker's request/visibility, not autonomous escalation or
+  surveillance.
+- Protocol direction: A2A (Agent2Agent) alongside MCP for future connected
+  harnesses; agent identity/delegated permissions/audit would be required.
+  Not built in v1.
 
 ---
 
-## 3. Memory and knowledge model
+## 6. Workspace, surfaces and interface (concept)
 
-### 3.1. Three layers
-
-```
-RAW SOURCES  →  EVENTS (append-only)  →  VIEWS (derived)
-audio, docs,     decisions, commitments,   Project Vector, commitments ledger,
-transcripts      risks, updates, ...       decisions, briefs, reports
-```
-
-- **Raw sources** are stored verbatim and never modified. They are the ultimate
-  evidence behind every citation.
-- **Events** normalize what was said/decided/promised into atomic records with
-  provenance. Only append operations and status transitions are allowed.
-- **Views** are generated from events: Project Vector, commitments ledger,
-  decision list, open risks/questions, morning/pre-meeting briefs, status
-  reports. Views can be regenerated at any time; snapshots preserve history.
-
-### 3.2. Ingestion pipeline
-
-1. **Receive source**: upload audio/video, browser recording, pasted transcript or
-   notes, imported file. Compute `sha256`; if the same content already exists,
-   return the existing source.
-2. **Assign project**: auto-suggest from title/participants/content or leave in
-   the inbox for manual assignment.
-3. **Transcribe** (if audio/video): extract audio (FFmpeg), run the ASR worker
-   (local faster-whisper/GigaAM or optional cloud), produce segments with
-   timestamps and speaker labels; progress events are streamed to the UI; job is
-   resumable.
-4. **Segment and normalize**: build the transcript text and citation targets;
-   detect language; keep speaker labels.
-5. **Extract candidates**: run the relevant skill (e.g. `meeting-minutes`) with
-   structured output schemas: decisions, commitments, risks, questions, updates,
-   roles, milestones, focus changes, summary.
-6. **Validate**: every extracted item must have at least one source reference and
-   a quote; validate types and dates; resolve relative dates against the meeting
-   date/timezone; missing owner/date stays empty and is flagged `(to confirm)`;
-   confidence is assigned.
-7. **Deduplicate and merge**: compare with existing events from the same meeting
-   or overlapping sources; avoid duplicate commitments/decisions on re-runs.
-8. **Write events** (`proposed` by default; user can confirm them in bulk or via
-   chat), update projections, rebuild the Project Vector snapshot and store a new
-   snapshot version.
-9. **Mark meeting** `needs_review` (if there are gaps or low-confidence items) or
-   `ready`, surface the result card in UI/Telegram, and notify the user if the
-   job was initiated by a trigger.
-
-### 3.3. Provenance, confidence, confirmation
-
-- Every fact shown to the user is traceable: `event → source_refs → source /
-  transcript segment / quote / timestamps`. The UI shows citation chips that open
-  the source fragment.
-- **Facts vs inferences:** events created directly from a quote are marked as
-  sourced; inferred or summarized statements are labeled accordingly and never
-  presented as direct quotes.
-- **Confidence** (`high` / `medium` / `low`) is stored per event and visible in
-  review views. Low-confidence items and missing fields are marked `(to confirm)`.
-- **Status**: extracted events start as `proposed`. Confirming can happen
-  explicitly (review screen, chat command) or implicitly when the user acts on
-  them; `confirmed` events are the default input to briefs and reports. The
-  concept of "proposed vs confirmed" is deliberately simple to avoid friction.
-- **No invention rule:** if the source does not state an owner, date, reason, or
-  decision, the field stays empty; the model must not fill gaps with guesses.
-
-### 3.4. Corrections and superseding
-
-- Users correct memory through chat ("that's not a commitment anymore", "the due
-  date moved to Friday", "I'm the owner", "merge these two people", "move this
-  project") or through UI actions.
-- A correction creates a new event (`note` or a new version of the affected
-  event) with `supersedes_id` pointing to the old record and the user's message
-  as source. Old records remain in history with `status: superseded`; views use
-  the latest valid state.
-- Regenerating a skill on the same source creates a new run and new events; old
-  events from the same run are linked and marked superseded when appropriate to
-  avoid duplicates.
-
-### 3.5. Retrieval and context assembly for chat
-
-Chat context is assembled deterministically:
-
-1. System instructions (grounding, citation format, honesty, safety rules).
-2. Current Project Vector snapshot (compact form) + recent changes since the last
-   meeting.
-3. Relevant memory: hybrid retrieval over events, transcripts, sources and
-   artifacts — FTS5 keyword search first (MVP), vector embeddings optional/later;
-   filtered by project and scope; top-K with provenance.
-4. Recent chat messages in the current session (windowed; summarization later).
-5. The user's message.
-
-Rules: answers cite sources; when evidence is insufficient, the assistant says so
-and may ask a clarifying question or offer to inspect the inbox; the assistant
-never fabricates facts; actions requested in chat are executed via skill runs with
-the same approval rules as elsewhere.
-
-### 3.6. Privacy scopes and isolation
-
-- **Project scope** is the default: shared within the project's views and
-  artifacts.
-- **Private scope** (for example, 1:1 notes): stored with `scope: private`,
-  excluded from the Project Vector, briefs, reports and retrieval in shared
-  sessions; accessible only from the private session/source where it was created.
-  Promoting a redacted summary into project memory is a later feature and must be
-  explicit.
-- **Inbox scope**: sources not yet linked to a project.
-- No cross-project retrieval in MVP; the data model allows adding explicit global
-  queries later.
-
-### 3.7. Storage layout and key records
-
-The workspace is a user-visible directory; the SQLite database is the operational
-store, while raw files and rendered views/artifacts stay as plain files.
-
-```
-workspace/
-  projagent.db                 # SQLite (WAL): entities, events, sessions, jobs, FTS5 index
-  projects/
-    <project_id>/
-      project.json             # human-readable project metadata
-      raw/
-        meetings/<meeting_id>/ original audio/video
-        transcripts/<meeting_id>.json
-        sources/<source_id>.<ext>
-      views/
-        project-vector.md      # current view (mirrored from DB)
-        snapshots/<version>.md
-      artifacts/
-        meeting-minutes/2026-12-17-weekly-sync-v1.md
-        briefs/...
-        reports/...
-  backups/                     # local automatic and manual backups
-  logs/                        # structured local logs (no transcript bodies by default)
-```
-
-**Example event (JSON):**
-
-```json
-{
-  "id": "0190f3c4-8a2b-7c1d-9e4f-1a2b3c4d5e6f",
-  "project_id": "prj_alpha",
-  "scope": "project",
-  "type": "commitment",
-  "occurred_at": "2026-12-17T10:15:00Z",
-  "recorded_at": "2026-12-17T10:42:10Z",
-  "source_refs": [
-    {
-      "source_id": "src_123",
-      "meeting_id": "mtg_456",
-      "segment_id": "seg_789",
-      "start_ms": 762000,
-      "end_ms": 774500,
-      "quote": "I'll send the updated budget by Friday."
-    }
-  ],
-  "payload": {
-    "text": "Send the updated budget",
-    "owner_person_id": "per_anna",
-    "owed_to_person_id": "per_ivan",
-    "due_date": "2026-12-19",
-    "due_date_text": "by Friday"
-  },
-  "confidence": "high",
-  "status": "proposed",
-  "extracted_by": { "skill": "meeting-minutes", "version": "0.1.0", "model": "provider/model" },
-  "supersedes_id": null,
-  "created_by": "skill"
-}
-```
-
-**Project Vector sections (Markdown skeleton):**
-
-```markdown
-# Project Vector — <Project name> (v<N>, <date>)
-
-## Goal and success criteria
-## Current phase and milestones
-## Focus
-### Now
-### Next
-### Later
-### Not now
-## Decisions (active)
-## Commitments and open actions
-## People and responsibilities
-## Risks, issues, dependencies, open questions
-## What changed since the last meeting
-## Needs confirmation (stale or unconfirmed items)
-```
-
-Every line item in the view carries an event/source reference. The structured JSON
-mirror of the same snapshot is used by chat context, briefs and reports.
-
-### 3.8. Backup, export, retention
-
-- **Backup:** automatic local backup of the database and metadata (default daily,
-  keep last 7) plus manual export of a project/workspace as a zip archive
-  (database + raw files + views + artifacts). Restore/import is supported.
-- **Retention:** user controls whether raw audio is kept after transcription
-  (default: keep; configurable per workspace/project). Transcripts and artifacts
-  remain unless deleted.
-- **Deletion:** deleting a source/meeting removes derived events only after
-  explicit confirmation and records the deletion in the audit log; project
-  archive is soft delete; hard delete/export is a user-triggered operation.
+- **Assistant / copilot** — embedded across work surfaces; dialogue like with
+  a colleague; asks/clarifies, prepares drafts, explains, cites rules/sources.
+- **Onboarding** — adaptive interview, tool connection guidance, profile/goals/
+  rules setup, first value; continuous updates later.
+- **Work rules settings** ("how I work with you") — readable/editable plain-
+  language blocks; one-click rule access from explanations/approvals; "why did
+  you do that?" answers.
+- **Calendar** — day/week/month; internal planning items + external Outlook
+  events; sync state badges (planned/confirmed/published/conflict); meeting
+  brief; new meeting/invitation draft; publish/approve; drag-and-drop minimal.
+- **Meetings** — upcoming with prep briefs; past archive with transcripts,
+  summaries, decisions/commitments/risks; search/filter by project/person.
+- **Projects** — project workspace with agent-maintained plan and read-mostly
+  Gantt↔Kanban views (same activities), milestones, dependencies, resources;
+  Planograph links; status/briefs.
+- **People / org / resources** — people search/org links (positions, managers,
+  colleagues as available), project involvement, workload/availability where
+  data exists; privacy-aware.
+- **Inbox / signals** — incoming documents/recordings/emails/etc. awaiting
+  linking/extraction (scope grows later).
+- **Approvals & audit** — external actions queue with preview/edit/confirm/
+  reject; audit log including rules referenced; "why" trace.
+- **Memory / settings** — connectors/tools, model provider (trusted-model
+  notice), privacy/scopes/retention, backup/export, language (EN/RU), rules,
+  memory browser/corrections.
+- Plain language everywhere; non-technical employee never sees OAuth/MCP/API
+  jargon; desktop app target (macOS Apple Silicon + Windows 11 without admin
+  rights/portable; Linux via Docker for dev); local-first.
 
 ---
 
-## 4. Skills
+## 7. Agent, harness, rules and tooling
 
-### 4.1. Skill package contract
+### 7.1. Agent and harness model
 
-```
-skills/<skill-name>/
-  SKILL.md          # purpose, when to use, step-by-step instructions, limitations
-  schema.ts / schema.json   # input and output schemas (zod / JSON Schema)
-  scripts/          # deterministic tools (parsing, rendering, scheduling)
-  prompts/          # LLM prompt templates (if any)
-  evals/            # fixtures, golden transcripts, expected outputs, metrics
-  CHANGELOG.md
-```
+- **Agent** — ready-made work assistant: self-identity/purpose ("I help an
+  employee at their workplace; I learn what they do and help reach work
+  goals"); versioned rulebook/skills/playbooks/knowledge of how to help;
+  values/policies (honesty, citations, `(to confirm)`, no decisions for human,
+  approval before external actions, privacy); goal orientation and continuous
+  work-context awareness; portable across harness instances.
+- **Harness** — standardized personal environment on the employee's computer:
+  profile/org/projects/work profile/goals; memory graph; tool bindings/
+  connectors; approvals/audit; scheduler; model config; work surfaces.
+- **Harness context manifest** — stable context the agent reads when it lands:
+  harness id/mode/version/locale/timezone; company/org; user profile/role(s)/
+  responsibilities/manager/colleagues/projects/preferences; individual work
+  profile and goals (recurring tasks/functions, deliverables, stakeholders,
+  current work goals/tasks/commitments, sources/confidence, pending scope
+  changes); connected tools and function→tool bindings + control channels +
+  availability; harness environment assessment (capabilities, limitations,
+  missing critical tools, unreachable functions); permissions/approval policy,
+  privacy scopes, retention; memory scopes/pointers (Project Vector, plans,
+  commitments); onboarding/continuous-discovery state (known, missing, what to
+  ask next, pending proposals); work-context freshness (recent signals, active
+  goals/tasks/deadlines, changes, last assessment, pause/opt-out).
+- The agent assesses the harness environment first, reports gaps in plain
+  language and proposes how to close them; if context is missing ("green"
+  harness), it runs onboarding and updates the manifest over time. It never
+  silently assumes role/goal changes: proposes, employee confirms.
+- **Agent–harness contract**: harness provides context manifest, capability
+  catalog/tool execution, memory read/write with provenance/status, approval
+  queue/audit, scheduler, model provider, work-surface events, skill/connector
+  registry. Agent provides goal understanding, task→function decomposition,
+  versioned rules/skills/playbooks, explanations/proposed actions, memory
+  proposals, onboarding dialogue/questions. Evolve independently; versioned.
+- **Portability/continuity**: agent profile, rules/skills version, memory and
+  settings belong to the employee; export/import/migration between computers/
+  harness instances is a requirement. No agent acts on another person's
+  computer/harness without explicit authorization.
+- **Harness implementation now**: do not build a custom harness now. Use
+  **OpenCode** (already works, extensible via plugins/open-source libraries)
+  as the first experimental base to start testing/analysis/experiments.
+  OpenCode is dev-centric; record what does not fit. The agent detects the
+  harness and honestly warns the employee about limitations/functions that
+  will be hard or need extra setup (e.g. Docker). Later migrate learnings to
+  our own harness certified for the product; not every harness fits, and the
+  agent must know/adapt to the current one. Own harness development is
+  postponed until existing harness gaps/limitations are understood.
+- **"Comes to the computer"**: v1 — employee installs the app locally, agent
+  starts in a fresh harness and bootstraps via onboarding. Future — company/IT
+  may provision harness+agent to an employee's computer with transparency,
+  consent and policies (team/company mode).
 
-A skill declares: version, input schema, output schema, permissions
-(`read_memory`, `write_events`, `render_artifact`, `notify_self`,
-`request_external_action`), allowed triggers, required model roles, and eval
-coverage. Skills are versioned; runs record the exact skill version and model.
+### 7.2. Function-first delegation and tool control
 
-### 4.2. Skill run lifecycle
+- The agent receives the **essence of a work task**; understands needed
+  **functions/capabilities** (read calendar, prepare meeting, create calendar
+  event/publish invite, read/draft mail, find document, list/read project plan,
+  update activity/milestone, request resource, capture meeting, get
+  transcript, prepare brief, summarize meeting, update memory, remind
+  commitment, etc.); delegates execution through the application the employee
+  uses for that function. No hardcoded product knowledge ("MS Project = these
+  screens"); tools are interchangeable bindings.
+- **Integration channels**: API skills (versioned skill packages: `SKILL.md`,
+  input/output schemas, deterministic scripts, tests/evals); MCP client (and
+  later MCP server); local desktop adapters (e.g. Outlook desktop COM on
+  Windows / AppleScript/Graph fallback on macOS); cloud APIs (Microsoft Graph,
+  Google APIs later); learned connectors for unknown/proprietary systems;
+  browser automation/GUI computer use where API/MCP absent.
+- **First tools**: Microsoft Outlook desktop (calendar read; pre-meeting
+  brief; draft invitations/messages; publish/send after approval; mail read/
+  search); Planograph — internal corporate PM system developed in-house,
+  MS Project-like, own API (learn via docs/API discovery; read projects/tasks/
+  milestones/resources; prepare updates; writes later via approval). Public
+  research about Planograph is not needed; it is internal.
+- **No assumption of reliable integrations**: APIs change, internal systems
+  have no MCP, UIs change. Agent chooses channel per tool/context and on
+  incidents discovers new docs/UI/interface, updates/regenerates its skill/
+  binding, validates read-only first, reports change and continues; it does
+  not just say "I can't do that". It does not constantly poll docs.
+  Computer-use actions follow risk classes/approvals/audit; especially guarded
+  (confirmation for external/destructive steps, visible trace, safe stop).
+- **Long-tail systems**: future corporate tools may be unknown/self-built/
+  agent-built, often only MCP or small API/CLI. No connector-catalog
+  dependency; prebuilt connectors are accelerators. Integration-by-learning is
+  core. MCP is the most likely universal socket; API skills, desktop adapters,
+  CLI/files, browser/GUI are equal fallbacks.
+- **Plain-language guided connection**: user says which systems they use / what
+  they need; system chooses method, guides sign-in/consent/token input, stores
+  secrets in OS keychain, explains plainly; never asks the employee about
+  OAuth/MCP/scopes/endpoints.
 
-1. **Request** from chat, UI button, schedule, trigger or another skill.
-2. **Validate inputs** against the schema; fail fast with a clear message.
-3. **Plan and execute**: combine deterministic scripts (parsing, date
-   normalization, rendering, scheduling) with grounded LLM steps using structured
-   output.
-4. **Validate outputs**: schemas, citations, no invented fields, date/timezone
-   checks.
-5. **Persist**: write events, views, artifacts; create approval requests if the
-   skill asks for an external action; write the skill run record and audit
-   entries.
-6. **Report**: return artifact cards, citations, gaps `(to confirm)`, and the run
-   status (`succeeded`, `needs_review`, `failed`).
+### 7.3. External tools catalog (scope now and future idea)
 
-### 4.3. Ironclad guarantees
+- **Scope now = meeting transcription only.** Transcription is the main,
+  hardest, most compute/infrastructure-heavy external tool for a PM (meeting
+  recordings → transcripts; recordings/transcripts are sensitive).
+- **Sandboxed external-tool class**: all external tools/plugins must run
+  isolated in a safe sandbox (author's idea: built-in Docker-like sandbox
+  isolated with the harness) with strong data-protection/security guarantees;
+  data stays local/controlled; egress off by default; only required inputs
+  (audio/files) accessible; consent for recording; retention controls; local/
+  on-prem options. Critique: Docker Desktop on Windows requires admin/
+  virtualization and conflicts with the portable no-admin v1 target → use a
+  sandbox abstraction: native isolated ASR sidecar (e.g. whisper.cpp/ONNX) for
+  personal v1; container/on-prem sandbox optional/enterprise. Transcription is
+  a background job with progress/resource limits/pause.
+- **Agent-native capabilities, not catalog plugins**: translation, web search,
+  checking technical specialists' claims/standards via web/model — the agent
+  can do these itself.
+- **Employer-provided systems**: email and messenger (~90% provided by
+  employer) are integrations/connectors to corporate systems, not catalog
+  plugins.
+- **Future plugins/marketplace idea (for consideration, not now)**: shared
+  catalog of external solutions where anyone can write plugins, agents can
+  browse/read plugin descriptions, employee chooses what/how to use; possible
+  develop/sell/customize model. Open risks to resolve before building:
+  supply-chain/code security, sandboxing/permissions, quality/trust/tests,
+  prompt injection via plugin descriptions, discovery overload, licensing/
+  billing/support/governance. Start curated, not an open marketplace.
 
-- Every extracted fact has at least one source citation (quote + timestamp/file).
-- No invented owners, dates, reasons or decisions; missing data stays empty and
-  is rendered as `(to confirm)`.
-- Deterministic rendering, formatting, date resolution and scheduling are done in
-  code, not by the LLM; schemas validate every LLM output.
-- Idempotent ingestion and deduplication on re-runs.
-- Resumable long-running jobs (transcription, analysis); explicit failure states.
-- No external action without approval.
-- Every skill has eval fixtures and regression checks; quality is measured with
-  PM-Bench and per-skill metrics.
-- "Ironclad" does not mean the LLM is infallible; it means errors are bounded,
-  visible, grounded, and reversible.
+### 7.4. Company regulations (first-class knowledge)
 
-### 4.4. MVP skills
+- Large companies run on regulations/instructions/policies/standards. It is
+  hard for a human to know all of them; the agent can ingest them, extract
+  what matters and use it in work context.
+- At start, if the agent has no access, it asks the employee for the
+  regulations/documents needed or searches corporate directories within
+  granted permissions; future corporate MCP/company system source. Fallback:
+  employee uploads files.
+- Processing: parse PDF/DOCX/MD/HTML; extract structured company rule blocks
+  (role obligations, approval chains, forms/templates, deadlines, responsible
+  people/units, mandatory vs advisory, exceptions, scope); link to roles,
+  functions, projects, tasks; keep exact clause citations + source version/
+  effective date/owner.
+- Use: answer "what should I do in situation X?" with steps + clause
+  citation + contacts; proactively guide during work; check drafts/actions;
+  remind obligations/deadlines; help new hires.
+- Boundaries: official regulations are company-owned, not employee-editable
+  (employee can flag outdated/wrong); conflicts/ambiguity shown, not silently
+  resolved; no invented legal/compliance conclusions; the agent shows the
+  source clause; internal documents follow trusted-model/data policy.
+- **Prerequisite**: reasonably clean/current regulations and data owner.
+  Outdated/contradictory/unmaintained regulations are an organizational
+  problem solved by other products, not ProjAgent; the product does not
+  promise to fix the company's data governance. It can highlight a
+  conflict/gap and route to the owner.
 
-| Skill | Purpose | Inputs | Outputs |
-|---|---|---|---|
-| `capture` | Ingest and transcribe a meeting/source | audio/video/transcript/notes, project id | source, meeting, transcript segments, status |
-| `meeting-minutes` | Turn a transcript into minutes and extract memory | meeting/transcript, template | minutes artifact, summary, decisions, commitments, risks, questions, roles, updates |
-| `commitments` | Maintain the commitments ledger and reminders | extracted commitments / chat corrections | commitment records, reminder jobs, follow-up drafts |
-| `project-vector` | Build and update the living Project Vector | events, snapshots, user corrections | new vector snapshot, change summary, stale flags |
-| `project-chat` | Answer questions about a project with citations | user question, Project Vector, retrieved memory | grounded answer with citations, optional proposed actions |
-| `morning-brief` | Daily digest | open commitments, calendar (later), changes | brief artifact, in-app/Telegram notification |
-| `pre-meeting-brief` | One-pager before a meeting | project/person/meeting context | one-pager artifact with agenda, context, mutual promises, open questions |
-| `status-report` | Status update for team or leadership | events, period, template, audience | report artifact with evidence, RAG status, risks, next steps |
+### 7.5. Trusted model, data flows, responsibility
 
-**Skill notes:**
-
-- **`meeting-minutes`** runs automatically after transcription (trigger
-  `after_meeting`) or on demand. It produces an editable minutes artifact and
-  updates memory; the user sees gaps and low-confidence items before treating
-  them as final.
-- **`commitments`** resolves relative dates against the meeting date/timezone,
-  keeps the original phrase, and schedules reminders (default: 1 day before, on
-  the due date, and when overdue). Reminders are sent only if the user enabled a
-  channel; the default is in-app + Telegram if configured.
-- **`project-vector`** runs after ingestion or on demand; it updates only what
-  changed, keeps `Now / Next / Later / Not now` explicit, flags stale items
-  (e.g., overdue commitments or unconfirmed high-impact decisions), and stores a
-  new snapshot.
-- **`morning-brief`** default schedule: 08:30 local time (configurable). Content:
-  promises due today/overdue, decisions waiting for the user, today's meetings
-  with prep links (the calendar is a core surface in the v0.4 direction), what
-  changed since yesterday.
-- **`pre-meeting-brief`** is available manually in MVP ("prepare me for a meeting
-  with X / about Y"); automatic trigger from the calendar connector is later.
-- **`status-report`** has built-in team and leadership templates; RAG status must
-  be justified by evidence (moved/slipped/at risk), not just a color.
-
-**Later skills (not MVP):** meeting agenda from open items, project charter,
-RACI matrix, stakeholder map, RAID report, change request with impact analysis,
-retrospective, lessons learned, one-on-ones, task sync to a tracker, docx/pdf
-export, translation.
-
-### 4.5. Templates and output rendering
-
-- Default templates ship with the app; users can override them per project or
-  workspace.
-- Templates are Markdown with named placeholders (`{{project.name}}`,
-  `{{meeting.title}}`, repeating sections for decisions/commitments); rendering
-  is deterministic and validates required sections.
-- Primary output format in MVP: Markdown (`.md`) and copy-ready message text.
-  `docx`, email and PDF export arrive later without changing the skill contract.
-- Every rendered item keeps a link to its source event/source refs; the UI shows
-  citations as chips, and exported files include a source appendix or footnotes.
-
----
-
-## 5. Core scenarios and processes
-
-### 5.1. First run and setup
-
-1. User installs/starts ProjAgent (Docker/dev now; portable Tauri app later).
-2. Chooses a workspace directory (data stays local).
-3. Configures an LLM provider: OpenAI, DeepSeek, Ollama, or a custom
-   OpenAI-compatible endpoint. Keys go to the OS keychain/environment, never to
-   the repository.
-4. Optional: connects the Telegram bot (token from BotFather; linking via a
-   one-time code/deep link).
-5. Creates the first project or imports a demo project.
-6. Sees the main shell: projects, a chat, a "Meeting" capture button, and the
-   inbox.
-
-### 5.2. Meeting ingestion and minutes
-
-1. User records audio in the app (microphone/system audio later), uploads an
-   audio/video file, pastes a transcript, or imports notes. Recording consent is
-   confirmed in the UI and stored.
-2. Project is selected or suggested; unassigned sources go to the inbox.
-3. Transcription runs with progress; the meeting page shows the status and the
-   transcript as it becomes ready.
-4. `meeting-minutes` runs automatically (or on request): minutes artifact with
-   topics, decisions, commitments, open questions/risks, next steps, and source
-   citations; events are written as `proposed`.
-5. `project-vector` updates the living view; the user receives a result card and
-   a notification if desired.
-6. User reviews gaps and low-confidence items, confirms or corrects them in chat
-   ("due date moved to Friday"), and shares/exports the minutes.
-
-### 5.3. Commitments and reminders
-
-1. Commitments are captured from minutes or any source; owner and due date are
-   extracted when stated.
-2. Gaps are marked `(to confirm)`; the user can confirm/correct in chat or UI.
-3. The scheduler creates reminder jobs: one day before, on the due date morning,
-   and when overdue (configurable per workspace/project).
-4. At the due time, ProjAgent sends a self-notification (in-app, Telegram)
-   listing the promise and its source.
-5. The user marks it done or reschedules in chat/UI ("done", "moved to Friday");
-   the commitment and Project Vector update. Overdue items stay visible in the
-   morning brief until resolved.
-6. Before a meeting with the same person, the pre-meeting brief shows promises in
-   both directions.
-
-### 5.4. Chat with a project
-
-1. The user selects a project in the chat (or uses `@project`); the session is
-   bound to that project.
-2. The user asks a question ("Who owns the integration?", "What did we decide
-   about the vendor?", "What matters now and what can wait?").
-3. ProjAgent assembles context (Project Vector + retrieved memory + recent chat)
-   and answers with citation chips.
-4. If the answer is not in the sources, it says so and offers next steps (e.g.,
-   check the inbox, ingest a missing document, confirm with a person).
-5. The user can ask to create artifacts, add/update commitments, or edit the
-   Project Vector; such actions run as skill runs and are recorded.
-6. Chat history is persisted per project; no cross-project access in MVP.
-
-### 5.5. Morning brief and pre-meeting brief
-
-- The scheduler runs `morning-brief` at the configured local time (default
-  08:30) and stores a brief artifact plus an optional notification.
-- The brief stays short: what needs the user today (decisions, unblocking),
-  promises due/overdue, meetings and prep links, changes since yesterday. It
-  links to details rather than dumping the whole memory.
-- `pre-meeting-brief` can be requested for a person, project or meeting. It
-  includes the goal, where the project stands, what changed since the last
-  interaction with these people, mutual promises, open questions, decisions
-  needed, and what can wait.
-
-### 5.6. Status report
-
-1. User requests a status report (or a schedule runs `status-report`).
-2. Chooses period, audience (team / leadership) and template.
-3. The skill assembles evidence from confirmed events in the period: what moved,
-   what slipped, risks/blockers, decisions needed, next steps; assigns a RAG
-   status with explicit justification.
-4. The report is saved as an artifact; the user edits via chat or UI and exports
-   Markdown (docx later).
-
-### 5.7. Project Vector maintenance and corrections
-
-- After each ingestion the vector is rebuilt by merging new events; unchanged
-  sections stay stable; a "what changed" section lists updates.
-- Users can change focus buckets ("move X to Not now"), correct facts or roles,
-  and mark items resolved via chat; each correction produces an event and a new
-  snapshot.
-- Stale items (e.g., a commitment overdue by more than N days, or a high-impact
-  decision marked unconfirmed) appear in "Needs confirmation" and in the morning
-  brief.
-- Snapshots can be inspected and restored; restoring creates a new snapshot.
-
-### 5.8. Private notes and 1:1
-
-- A source or chat session can be marked private. Private data is stored in an
-  isolated scope, excluded from Project Vector, briefs, status reports and
-  project chat retrieval.
-- The user can keep private 1:1 notes without leaking them into team artifacts.
-- Recording consent applies to all recordings; private scopes do not bypass
-  consent.
-
-### 5.9. Archive, export, delete
-
-- Project archive = soft delete (hidden from default lists, history preserved).
-- Project/workspace export = zip archive with database, raw files, views and
-  artifacts for portability and backup.
-- Deleting a source/meeting or hard-deleting a project requires explicit
-  confirmation and audit logging.
-
-### 5.10. Approval flow for external actions
-
-- When a skill proposes an action outside the user's own memory/notifications
-  (send an email/message to other people, create/update a task in a tracker,
-  edit a shared document), it creates an `approval` record with a preview and
-  target.
-- The user sees the pending action in the approval queue, can edit or reject it.
-- Only after approval is the action executed; the result and the decision are
-  recorded in the audit log.
-- Scheduled self-notifications (reminders, briefs) are not external actions and
-  do not require per-message approval; the user opts in by configuring the
-  channel.
+- Employee connects a model they trust — e.g. the company's own approved model
+  (the author's company has one; employees are allowed to use it with any work
+  documents) — or bears responsibility for the chosen model/account.
+- **Red-letter notice & consent**: at first launch and every model/provider/
+  account change, show a prominent plain-language warning: which model/
+  provider will receive data, what data may leave the computer (mail,
+  calendar, regulations, transcripts, memory, project data), what is not sent
+  anywhere, responsibility statement (employee trusts the model/is responsible
+  for the choice; product provides transparency/approvals/audit, not liability
+  transfer), company-approved model flag if configured; explicit consent
+  recorded/audited. No hidden routing; local-only mode clearly labelled.
+- Trust in the model does not cancel source citations, exact regulation
+  clauses, `(to confirm)`, risk-classified approvals, audit trail, no invented
+  legal conclusions, and responsibility on the employee.
+- Untrusted external tools/plugins remain a separate sandboxed class (§7.3).
 
 ---
 
-## 6. System mechanisms
+## 8. Work goals, work profile and continuous work-context awareness
 
-### 6.1. Scheduler, jobs and triggers
-
-- Jobs live in SQLite (`jobs` table) and survive restarts.
-- Trigger types: `after_meeting` (on ingestion completion), `schedule` (cron-like
-  local time with timezone), `pre_meeting` (calendar connector, later), `manual`
-  (UI/chat/CLI), `event` (e.g., commitment marked done — later).
-- On startup, missed jobs are executed once in catch-up mode and marked `late`;
-  duplicate runs are prevented by idempotency keys.
-- Quiet hours and reminder batching can be configured per workspace; defaults
-  keep reminders within reasonable daytime hours.
-- In MVP, the daemon must be running for reminders to be delivered: the Tauri app
-  autostarts and lives in the tray; missed reminders are delivered on next launch
-  marked "overdue". An optional always-on mode (remote server) is a later item.
-
-### 6.2. Reminder delivery and Telegram bot
-
-- Default first external channel: **Telegram** (grammY, long polling; no public
-  webhook required).
-- Setup: user creates a bot via BotFather, pastes the token in Settings (stored
-  in the OS keychain), links their chat via a one-time code.
-- MVP messages: reminders, morning briefs, "report ready" notifications with
-  links/commands; optional inline buttons for "Done" / "Postpone" are a target
-  improvement if not in the first slice.
-- Fallback channels: in-app notification feed; later desktop notifications and
-  email.
-- Delivery failures are retried with backoff and recorded; the user sees failed
-  notifications in the UI.
-
-### 6.3. Approvals and audit
-
-- Approvals are required for external actions (see 5.10). Read-only external
-  reads (optional connectors) do not require approval but are logged.
-- Every significant action — ingestion, skill run, event status change,
-  correction, approval decision, execution, settings change (without secrets) —
-  is written to the append-only audit log.
-- Audit entries contain machine-readable action keys and entity refs, not secret
-  values or full transcript bodies. A local audit view is available in Settings.
-
-### 6.4. Model providers and routing
-
-- All supported presets speak the OpenAI-compatible protocol: **OpenAI**,
-  **DeepSeek**, **Ollama** (local), and custom base URLs.
-- Roles: `chat` (conversation, Q&A), `extraction` (structured extraction skills),
-  `embedding` (optional vector search, local via Ollama or provider API).
-- Defaults are user-selectable in Settings; a single provider/model can serve all
-  roles. The app never silently switches to a cloud provider when a local one is
-  selected.
-- Calls use structured outputs (JSON schemas/zod), timeouts, retries with
-  backoff, and clear user-facing errors. Token usage and costs are recorded per
-  skill run locally (no telemetry).
-- Cloud providers require an explicit choice; the UI warns when data will leave
-  the machine.
-
-### 6.5. Chat engine
-
-- Sessions are project-scoped; messages persist with citations and references to
-  skill runs/artifacts.
-- Streaming responses (SSE) with visible progress for tool/skill steps.
-- The assistant can call skills as tools; results become artifacts/events;
-  actions requiring external effects go through the approval queue.
-- The assistant does not have unrestricted access to the file system or shell;
-  its capabilities are the declared skills and local APIs.
-- Session titles are generated automatically; pinning/renaming is supported.
-
-### 6.6. Connectors and MCP (target)
-
-- Optional connectors, in order: calendar (meeting prep triggers and reminders),
-  transcript import (Teams/Zoom/Meet), email, trackers (Jira/Kaiten/Yandex
-  Tracker/Bitrix24/Plane/OpenProject), Slack/Teams notifications, MCP clients.
-- MCP server exposes project memory and tools to other agents (read-only by
-  default; write requires explicit configuration).
-- Connectors are configuration records + code adapters; credentials live in the
-  OS keychain; all calls are async jobs; failures never block core flows.
-
-### 6.7. Error handling, retries, observability
-
-- All background work goes through jobs with explicit states, retries with
-  backoff, and user-visible errors.
-- Structured local logs (`pino` or equivalent), request IDs, `/health` endpoint,
-  skill run traces. No telemetry; diagnostics export is redacted and manual.
-- Partial failures degrade gracefully: e.g., minutes can be produced from a
-  partial transcript with a clear warning; failed ASR can be retried without
-  duplicating events.
-
-### 6.8. Security and privacy mechanisms
-
-- Local-first: server binds to `127.0.0.1` by default; no accounts in MVP.
-- API keys and bot tokens in the OS keychain (macOS Keychain, Windows Credential
-  Manager) or environment variables in Docker; never stored in SQLite, logs, or
-  the repository.
-- No telemetry; network calls only to the chosen LLM provider, Telegram (if
-  enabled), and explicitly connected services.
-- Private scopes excluded from shared views/retrieval; recording consent stored
-  per meeting/source; sensitive content not written to logs by default.
-- UI sanitizes rendered Markdown/HTML; exported files are plain text/docx; skill
-  scripts are trusted built-ins in MVP (third-party skill sandboxing is a target
-  requirement).
-
-### 6.9. Localization and timezones
-
-- All user-facing strings live in i18n resources; English is the default and
-  Russian is the first additional language.
-- Timestamps are stored in UTC; display uses the workspace/project timezone.
-- Date-only commitments are interpreted in the project timezone; relative dates
-  are resolved against the source event date and keep the original phrase.
+- **Work goals = tasks an employee performs at their workplace.** A project
+  manager can describe their goals personally; an accountant describes their
+  own functions; every position has a recognizable scope of work, but it
+  differs from person to person and roles may be combined (e.g. HR employee
+  also covering another role).
+- The agent interviews the user at start to form the individual set of tasks/
+  goals and **continuously** refines it: when the employee brings new tasks/
+  questions, the agent may notice scope expansion and propose adding to the
+  profile/functions/capabilities (employee confirms).
+- Layers:
+  - **Role(s)/position** — starting hypotheses only, never a fixed dictionary.
+  - **Individual work profile** — recurring tasks/functions, deliverables,
+    stakeholders, tools, constraints, preferences; items carry source/date/
+    confidence/`(to confirm)`.
+  - **Work goals** — concrete current goals/tasks: project goals/milestones,
+    assigned tasks, commitments, ad-hoc work requests, personal work goals;
+    agent helps clarify/break down/track and suggests next actions.
+  - **Functions/capabilities** — application-independent functions linked to
+    tools via bindings.
+- **Continuous work-context awareness (first-class, permanent agent
+  responsibility, not just onboarding)**:
+  - keeps current work context fresh (active projects/tasks/goals/deadlines/
+    commitments/meetings/new work/tools);
+  - notices changes/signals (new task/project/role, repeated manual work,
+    missed/overdue commitments, scope expansion, new tool/source);
+  - adapts what it offers (priorities in briefs, suggested next actions and
+    functions, proposed profile/goal updates, proposed new skill/tool binding,
+    reminders, proactivity level);
+  - safety boundaries: uses only granted access; visible/correctable/pausable;
+    assistance context — **not performance scoring or surveillance**, no
+    manager performance reporting; profile/goal changes user-confirmed.
+- **Loop**: observe → propose ("it seems you have a new task/role — add to
+  profile and learn to help?") → user confirms/corrects → update profile/
+  goals/functions → optionally learn tool binding/skill → deliver value →
+  feedback. Avoid being annoying: ask at natural moments, batch proposals,
+  never silently assume.
+- **Contested future idea (not a feature, flagged for discussion)**: merging
+  employees' local work profiles into a unified company base as "management
+  analytics" of roles/real tasks. Author sees it as valuable analytics, not
+  surveillance; it conflicts with the no-manager-reporting/performance-scoring
+  boundary and privacy/consent concerns. Resolution (consent, visibility, what
+  employee can hide/opt out, aggregation) must be decided before any company
+  layer; not accepted as a feature now.
 
 ---
 
-## 7. Interfaces and UX
+## 9. Memory, domain model and data
 
-### 7.1. UX vision
+### 9.1. Graph-shaped knowledge model
 
-UI is the face of ProjAgent. For a project manager, the product starts with how
-it feels: opening the app should feel calm, obvious, and fast, not like enterprise
-software from 2010. The interface should be designed from the user's daily
-journeys — "what does a PM do on Monday morning?", "what do they need before a
-meeting?", "how do they capture a meeting in one click?" — and minimize clicks
-and navigation depth. Every action gives immediate feedback; long-running work
-(transcription, report generation) shows meaningful progress without blocking
-the user. Individuality stays subtle; recognizability and intuitive patterns come
-first. Visual language: clean, modern, light and dark themes, generous spacing,
-one accent color, no visual noise. **Revised 2026-12-25:** the calendar-first
-cockpit is the center (calendar home, projects Gantt↔Kanban, meetings, people/
-resources); the copilot/chat is embedded across views, and artifacts/Project
-Vector are first-class destinations. See `docs/CONCEPT_V0.4_DRAFT.md` §7.
+- Entities/nodes: Employee/Person, Position/OrgUnit, manager relation,
+  Project, Activity/Task, Milestone, Meeting, CalendarEvent, Artifact/Document,
+  Transcript/Segment, Decision, Commitment, Risk/Issue/Dependency/Question,
+  MessageThread/Email, Regulation/RegulationClause/CompanyRule, Tool/Connector,
+  Signal, Rule (employee work rule), WorkProfile/WorkGoal.
+- Typed directed edges with temporal validity (`valid_from`/`valid_to`),
+  provenance, confidence, status (`proposed`/`confirmed`/`superseded`):
+  works_on, reports_to, member_of, owns, assigned_to, participates_in, part_of,
+  depends_on, decided_in, made_by, owed_by/owed_to, evidenced_by, supersedes,
+  related_to, scheduled_as, uses_tool, applies_to_role/function, etc.
+- **Layers**: raw sources (verbatim, hashed, access-controlled) → graph facts/
+  relations → derived views (Project Vector, plans, briefs, reports, org
+  views, resource views) → agent memory (preferences, routines, checkpoints,
+  GrayMatter-like facts/retrieval).
+- **Trust rules**: every extracted fact cites its source (quote/timestamp/
+  segment/file); gaps `(to confirm)`; corrections append new versions with
+  `supersedes`; old state remains auditable; no invention; private scopes;
+  memory browser/corrections; export/portability.
+- **GrayMatter-like memory**: atomic facts/relations, confirmation/
+  supersession, validity intervals, confidence, pin/decay/forget, session
+  checkpoints, hybrid retrieval (graph + keyword/FTS + vectors later), scoped
+  by project/permissions; MCP-compatible; employee-owned/portable.
 
-### 7.2. Main shell and information architecture
+### 9.2. Storage decision (architecture rationale)
 
-> **Revised 2026-12-25:** the v0.2 chat-centric shell is superseded by the
-> calendar-first cockpit IA in `docs/CONCEPT_V0.4_DRAFT.md` §7.
+- Local-first MVP: **graph-shaped domain model on SQLite** (WAL, JSON
+  attributes, FTS5, `sqlite-vec` later) behind a repository/service abstraction
+  — keeps the existing Bun/Drizzle/SQLite stack, single-file workspace, backup/
+  export, offline, Apache-2.0; enough for single-user volumes.
+- No separate graph DB engine now. Alternatives rejected for now: SurrealDB
+  embedded (multi-model but BSL license/newer risk), server graph DBs (Neo4j/
+  Memgraph/FalkorDB/Postgres+AGE — for future team/on-prem server), Kùzu
+  (archived October 2025, unmaintained).
+- Future team/on-prem server mode: PostgreSQL (+ recursive CTEs/Apache AGE if
+  native graph queries needed) + job queue; revisit engine triggers: latency,
+  traversal depth, dataset size, multi-user concurrency, Cypher/GraphRAG need.
 
-- **Sidebar:** projects list (with unread/review indicators), calendar,
-  meetings archive, people/resources, signals inbox, approvals; global actions
-  (new project, capture meeting).
-- **Primary workspace:** calendar home with internal planning items, external
-  events and sync states; project workspace with Gantt↔Kanban toggle and
-  resources; embedded copilot panel available from any view.
-- **Top bar:** project switcher (`@project`), quick "Meeting" capture button,
-  search across project memory, notifications/reminders badge, settings.
-- **Projects and planner (revised 2026-12-25):** projects have Gantt↔Kanban
-  views on the same agent-maintained activities (dependencies, milestones,
-  resources), plus a people/resources view and meeting archive with transcripts.
+### 9.3. Privacy scopes and retention
 
-### 7.3. Key screens
-
-1. **Onboarding:** workspace folder, model provider preset (OpenAI/DeepSeek/
-   Ollama) with connection test, optional Telegram setup, first project.
-2. **Home / chat:** project selector, streaming chat, citation chips, suggested
-   prompts ("What matters now?", "Prepare me for the next meeting", "Draft a
-   status report"), artifact cards inline.
-3. **Meeting capture:** drag-and-drop audio/video, record from microphone, paste
-   transcript/notes; project selection or Inbox; recording consent confirmation;
-   progress state and processing pipeline view.
-4. **Meeting page:** metadata, participants, audio player + transcript with
-   timestamps, linked minutes artifact, extracted decisions/commitments/risks
-   with `(to confirm)` flags and citation links.
-5. **Project Vector:** living one-page view with Now / Next / Later / Not now,
-   decisions, commitments, people, risks, open questions, changes since last
-   meeting, needs confirmation; item click opens source; edit/correct via chat or
-   inline actions; snapshot history.
-6. **Commitments:** ledger filterable by owner/status/due date; overdue
-   highlighted; mark done/reschedule; reminder settings.
-7. **Briefs & reports:** generated artifacts list, templates, regenerate, export
-   Markdown; later docx/email.
-8. **Inbox:** unassigned sources with suggested project matching; quick actions
-   to assign, transcribe, discard.
-9. **Approvals & audit:** pending external actions with preview, approve/reject;
-   audit log view with filters.
-10. **Settings:** providers and models per role, Telegram, reminder schedules and
-    quiet hours, private scope defaults, consent/policy text, workspace path,
-    backups/export, language (EN/RU), about/version.
-
-### 7.4. Interaction principles
-
-- **Streaming and progress:** chat streams tokens; skill runs show step status
-  (queued → transcribing → extracting → updating vector → done) and never block
-  navigation.
-- **Grounding is visible:** citation chips `[1]`, `[2]` open the exact quote and
-  timestamp/file; `(to confirm)` chips open a one-click confirmation/correction.
-- **Draft-first:** generated minutes/reports are editable drafts; user edits via
-  chat or inline editing; "Finalize" stores an immutable version.
-- **One primary action per screen** (e.g., "Capture meeting", "Review minutes",
-  "Approve action"); keyboard shortcuts for power users (capture, search, send).
-- **Empty states teach:** each empty screen explains the next step in one line
-  with a concrete action.
-- **Errors are actionable:** explain what failed, what data is safe, and the next
-  action (retry, switch provider, check transcription).
-- **Accessibility:** keyboard navigation, focus states, sufficient contrast,
-  reduced-motion support, semantic labels on controls.
-
-### 7.5. Desktop (Tauri) behavior
-
-- The same local web UI wrapped in Tauri 2; core daemon and ASR sidecar run
-  locally.
-- Tray icon, autostart on login (optional), native notifications, per-user
-  installer / portable zip on Windows (no admin rights), `.dmg`/`.app` on Apple
-  Silicon macOS.
-- System audio capture and microphone recording are desktop features; the browser
-  MVP supports uploads and microphone recording via standard browser APIs.
-- Missed reminders are delivered on next launch with an "overdue" label.
-
-### 7.6. Language and formatting
-
-- English-first UI; Russian as the first additional UI language; i18n keys for
-  every user-facing string.
-- Dates/times/durations localized; `(to confirm)` markers localized; all source
-  quotes remain in their original language.
+- Project scope default; private scope (e.g. 1:1/personal notes) excluded from
+  shared views/briefs/reports/retrieval; inbox/unassigned; employee-owned
+  local workspace; no telemetry; credentials/tokens in OS keychain; secrets
+  never in DB/logs/git; internal documents follow trusted-model/data policy;
+  consent for recording; retention controls; audit log.
 
 ---
 
-## 8. Non-functional requirements
+## 10. Architecture (concept level)
 
-Legend: **MVP** — required for the first release; **Target** — planned evolution.
+Existing skeleton (Bun + Hono + zod + Drizzle/SQLite, React + Vite, Python ASR
+worker, Tauri target, OpenAI/DeepSeek/Ollama provider layer, skills runner,
+approvals, scheduler) is reusable. Concept components:
 
-### 8.1. Performance
-
-| Area | MVP | Target |
-|---|---|---|
-| Local API/UI operations (list, open project, search) | p95 ≤ 300 ms on a reference laptop | same at larger data volumes |
-| Memory search (FTS5, 50k events) | p95 ≤ 500 ms | hybrid vector retrieval with similar latency |
-| Server startup | ≤ 2 s | ≤ 1 s |
-| Chat response | streams; time-to-first-token limited by provider | parallel context assembly, cached embeddings |
-| Transcription | background job; target ≤ 10 min per 1 hour of audio on reference hardware (RTX 4060 8GB measured ~3–8 min); UI remains responsive | faster engines, parallel workers, optional GPU tuning |
-| Brief/report generation | background job; user sees progress; typical under 60 s with cloud model | streaming artifact generation |
-
-### 8.2. Capacity and scalability
-
-- **MVP:** one user, one workspace, local SQLite; support at least 20 active
-  projects, 500 meetings, 50,000 events, 200,000 transcript segments, audio files
-  up to 4 GB per upload; single ASR worker; one server process.
-- **Target:** multiple projects/workspace sizes up to hundreds of meetings;
-  optional team/self-hosted mode with shared server, concurrent jobs, job queue,
-  and multi-user access control; horizontal scaling considerations (external
-  storage, stateless API) are not implemented in MVP.
-
-### 8.3. Reliability, backup, data integrity
-
-- **MVP:** SQLite WAL; crash-safe writes; resumable ingestion/transcription;
-  idempotent source ingestion by hash; jobs survive restart; missed jobs catch
-  up; automatic local backup (daily, keep 7) + manual export/import; RPO ≤ 24 h,
-  RTO ≤ 15 min for local restore; data never silently deleted.
-- **Target:** continuous backups, versioned workspace snapshots, integrity checks
-  and restore tests, optional cloud/remote backup with encryption.
-
-### 8.4. Security and privacy
-
-- **MVP:** localhost-only server; API keys/tokens in OS keychain or env; no
-  telemetry; private scopes; recording consent; audit log; approval queue;
-  Markdown/HTML sanitization; logs exclude secrets and transcript bodies by
-  default; dependency scanning in CI; least-privilege skill permissions.
-- **Target:** encryption at rest (workspace), keychain integrations on Linux,
-  skill sandboxing for third-party skills, signed releases, security policy and
-  coordinated disclosure, penetration test before team/server mode.
-
-### 8.5. Legal and compliance
-
-- **MVP:** recording consent confirmation and notice; data minimization;
-  local-first storage; per-project export and deletion; documentation of what is
-  sent to cloud providers; user remains in control of their data; no claims of
-  formal certification.
-- **Target:** GDPR/152-FZ readiness for team mode (DPA, data subject requests,
-  audit export, data residency options), configurable retention policies.
-
-### 8.6. Observability
-
-- **MVP:** structured local logs, request IDs, `/health`, skill run history with
-  errors and token usage, job status view; redacted diagnostics export manually.
-- **Target:** local metrics dashboard, tracing for skill runs, alerting on failed
-  jobs/reminders.
-
-### 8.7. Accessibility and internationalization
-
-- **MVP:** English and Russian UI; keyboard navigable key flows; visible focus;
-  color contrast; reduced-motion support; screen-reader labels for primary
-  controls.
-- **Target:** full WCAG 2.1 AA audit, additional languages, localized templates.
-
-### 8.8. Portability and offline
-
-- **MVP:** runs on macOS (Apple Silicon only) and Windows 11 without admin rights
-  (target portable app), Linux via Docker; core memory, Project Vector, artifacts
-  and search work offline; LLM/Telegram/cloud ASR require network unless local
-  Ollama/local ASR are used.
-- **Target:** full offline mode with local models (Ollama + local ASR), Tauri
-  installers, migration between machines via export/import.
+- **Agent core**: ready-made work agent — self-identity/purpose; versioned
+  rulebook/skills/playbooks; values/policies; goal orientation and continuous
+  work-context awareness; task→function→tool planner; onboarding behavior;
+  portable across harness instances via context manifest + agent–harness
+  contract.
+- **Harness core**: standardized personal runtime — context manifest;
+  capability catalog + tool-binding registry; memory/graph service; skills
+  runner; MCP client/server; connector registry; approval queue; audit log;
+  scheduler/triggers; model provider abstraction; work surfaces.
+- **Onboarding & work-context service**: adaptive plain-language interview;
+  employee profile/roles/recurring tasks/work goals/org links; tool discovery/
+  connection guidance; onboarding state/checkpoints; continuous work-context
+  assessment loop (fresh context, change signals, proposals, confirmation,
+  pause/opt-out).
+- **Work rules service**: plain-language rule storage/versioning/precedence/
+  conflicts; hard vs soft rules; rule blocks (core/role/tool/personal/project);
+  rule-cited action gate; "why did you do that?" explanations; audit of rule
+  changes/usage.
+- **Regulations/knowledge service**: ingestion (files/corporate dirs later
+  MCP); parsing; structured company rule blocks; clause citations/version/
+  effective date/owner; conflict/stale flags; retrieval for work context;
+  role/function linkage; permissions.
+- **Calendar service**: internal planning calendar + calendar safety/publish
+  workflow (agent proposes → user confirms → publish to Outlook) + external
+  sync adapter (Outlook desktop/Graph/ICS) + conflict handling.
+- **Planning service**: agent-first internal plan state (activities/
+  dependencies/milestones/resources) with read-mostly Gantt↔Kanban/resource
+  views; minimal manual edits; Planograph/MS Project import/export/sync as
+  external tools (not replacements).
+- **Meeting orchestrator**: pre-meeting brief, agenda, invite drafts, meeting
+  rationality advice, transcript capture, outcomes.
+- **Connector framework**: API skills, MCP, local desktop adapters, learned
+  connectors, browser/GUI computer use channel; scoped credentials in OS
+  keychain; validation/tests; incident-driven re-learning; background jobs;
+  mock/demo adapters/fallbacks.
+- **External sandbox service**: isolated execution for external tools
+  (transcription first); permissions/egress/data guarantees; sandbox
+  abstraction (native isolated sidecar v1; container/on-prem optional).
+- **ASR worker**: local transcription pipeline (faster-whisper/GigaAM/
+  diarization/FFmpeg); portable sidecar spike; existing meet-scribe adapter.
+- **UI (desktop/local web)**: assistant/copilot + work surfaces (§6); plain
+  language; EN/RU.
+- **Future conceptual components (not v1)**: A2A connected harnesses; team/
+  company server (SSO/OIDC, RBAC, admin/agent registry, shared memory/
+  artifacts, audit/compliance); on-prem container deployment; plugin catalog.
 
 ---
 
-## 9. Architecture and stack mapping
+## 11. Goals, requirements, assumptions and constraints
 
-The authoritative technical decisions live in [`docs/STACK.md`](./docs/STACK.md)
-(ADR-0001). This chapter maps the concept to that architecture.
+### 11.1. Goals and success criteria
 
-### 9.1. High-level architecture
+- Primary: a product genuinely useful to the author now in his project work
+  (calendar/meetings, Planograph, Outlook desktop, regulations, work rules,
+  memory, proactive guidance) and competitive in concept.
+- Goal/aspiration: new-employee adaptation 3–6 months → 2–4 weeks; the product
+  must be designed to lead employees toward this outcome. It is a goal, not a
+  marketing promise; independent review should judge plausibility and
+  whether the concept supports it.
+- Not a goal now: monetization/income; enterprise/company platform; open
+  marketplace; own harness; replacing Outlook/Project.
+- Practical pilot indicators (learning/validation, not marketing claims):
+  weekly use without forcing; time saved on meeting prep/regulation lookup/
+  reporting; mistakes/forgotten commitments prevented; trust in approvals;
+  for a new hire — time to first independent task; usefulness recognized by
+  colleagues/PMs.
 
-```
-UI (React web app / later Tauri desktop) ──HTTP + SSE──▶ apps/server (Bun + Hono)
-                                                             │
-                ┌────────────────────────────────────────────┼─────────────────────┐
-                ▼                                            ▼                     ▼
-        SQLite + files                               skills runner         scheduler → Telegram
-  (events, views, index, audits)                    (LLM + scripts)        (jobs, reminders)
-                                                             │
-                                                             ▼
-                                              workers/asr (Python HTTP service)
-                                              faster-whisper / GigaAM + diarization
-```
+### 11.2. Requirements and prerequisites (explicit)
 
-- **Core:** TypeScript on Bun, Hono HTTP API, zod schemas, Drizzle ORM over
-  `bun:sqlite`, SSE streaming.
-- **UI:** React + Vite + TypeScript + Tailwind + shadcn/ui; served locally by the
-  daemon; later wrapped in Tauri 2.
-- **ASR worker:** Python 3.12 + uv + FastAPI; faster-whisper/GigaAM + diarization
-  + FFmpeg; stable HTTP contract so the engine can be swapped for a portable
-  sidecar later.
-- **LLM:** Vercel AI SDK with OpenAI-compatible presets for OpenAI, DeepSeek,
-  Ollama (and custom base URLs).
-- **Storage:** SQLite (WAL, FTS5, later sqlite-vec) + files in a user workspace;
-  artifact/vector snapshots stored with version history.
-- **Integrations:** Telegram bot (grammY, long polling) in MVP; MCP server and
-  optional connectors later.
-- **Dev/self-host:** `docker compose` (server + ASR) and local `bun dev`; CI on
-  GitHub Actions for Linux/macOS/Windows.
+1. **Trusted LLM** — the company/employee connects a model they trust (in the
+   author's company: internal approved model, allowed for any work documents)
+   or bears responsibility for the choice; red-letter notice/consent (§7.5).
+2. **Reasonably clean/current company regulations/data** — the product relies
+   on them; contradictory/outdated/unmaintained regulations and lack of document
+   owners are an organizational problem solved by other products, not
+   ProjAgent. ProjAgent does not promise to clean/govern corporate data; it
+   can show conflicts/gaps and route to the owner.
+3. **Access to tools** — Outlook desktop/calendar, Planograph/api, documents,
+   meeting recordings; where access is absent, employee-provided files/
+   fallbacks or guided connections; future corporate/MCP source.
+4. **Local-first environment** — macOS Apple Silicon + Windows 11 without
+   admin rights (portable target); Linux/Docker for dev; external sandbox
+   abstraction respects no-admin constraint.
+5. **Plain-language UX** — employee never asked technical auth/MCP/API
+   questions.
 
-### 9.2. Repository layout
+### 11.3. Explicit non-goals / out of scope for v1
 
-```
-apps/server/      # daemon: API, chat, skills, scheduler, Telegram, MCP (later)
-apps/web/         # React UI
-apps/desktop/     # Tauri 2 wrapper (planned)
-workers/asr/      # Python ASR worker
-packages/shared/  # zod schemas, shared types, contracts (to be created)
-skills/           # built-in skill packages
-evals/            # PM-Bench, fixtures, metrics
-docs/             # CONCEPT, STACK, BACKLOG, specifications
-```
-
-### 9.3. Deployment modes
-
-- **Development / self-host:** `docker compose up` or `bun dev`; data in a local
-  volume/folder.
-- **MVP user-facing:** local web app opened from the daemon (browser).
-- **Target user-facing:** portable Tauri app for macOS (Apple Silicon) and
-  Windows 11 (per-user install or portable zip, no admin rights), with embedded
-  core and portable ASR sidecar.
-- **Optional remote/self-host for teams:** later; local-first remains the
-  default. The target model is an on-prem container server accessed through the
-  standard ProjAgent app — see chapter 10.
-
-### 9.4. Extensibility
-
-- Skill packages (versioned, schema-driven, eval-backed) are the primary
-  extension point.
-- MCP server exposes project memory and tools to external agents; MCP client
-  consumes external tools/connectors.
-- Connector adapters for calendar, email, transcript import, trackers.
-- PM-Bench and eval runner are open and reusable by the community.
+- Company-wide platform/multi-user/SSO/RBAC/admin console/agent registry;
+  connected harness network/A2A; manager approval workflows; on-prem team
+  server (future vision).
+- Chatbot/regulations Q&A as the product; standalone smart reference.
+- Clone of Microsoft Outlook/MS Project/Planograph; full email/messenger
+  client; full MS Project scheduling/EVM engine; resource leveling.
+- Open plugin marketplace; monetization; own harness (OpenCode experimental
+  base first); mobile app; cleaning/owning company regulations; surveillance/
+  performance scoring/manager reporting; merged employee-profile analytics
+  (contested future idea).
+- Automatic actions toward other people/managers without user decision/
+  approval.
 
 ---
 
-## 10. Future: team collaboration and on-prem deployment
+## 12. Future ideas and roadmap (short)
 
-> This chapter describes the target evolution beyond the single-user MVP. It is
-> **not part of the MVP scope** (chapter 14), but the MVP data model and
-> mechanisms are designed so that the transition is additive rather than a
-> rewrite.
-
-### 10.1. Vision
-
-Single-user local-first remains the default mode: one PM, one local workspace,
-data on their machine. In the future ProjAgent can also run as a **shared team
-and PMO product inside a company's own infrastructure**: the server runs on-prem
-in a container, and people access it through the **standard ProjAgent app**
-(desktop client) or a browser. The same app, skills and UX serve both modes —
-the connection setting chooses between "Local workspace" and a team server URL.
-
-### 10.2. Deployment model
-
-- **Server in a container:** Docker image(s) / `docker compose` (API server, ASR
-  worker, database, optional reverse proxy with TLS); persistent volumes for
-  database, raw files and backups; an optional Kubernetes/Helm chart later.
-- **On-prem / self-hosted / air-gapped:** runs in the company network or private
-  cloud; no mandatory vendor cloud; local LLM gateway (Ollama/vLLM or a corporate
-  OpenAI-compatible endpoint) and local ASR can be used; outbound internet is not
-  required when local models are used.
-- **Standard ProjAgent app as the client:** the same desktop app (Tauri) gets a
-  **"Connect to server"** mode in addition to "Local workspace": enter the server
-  URL, sign in via SSO/OIDC or an API token, and work with team projects through
-  the same interface. The server also serves the web UI for browser access.
-- **Migration path:** export a local workspace and import it into a team server;
-  projects can be personal or team-owned; users may keep local workspaces and
-  connect to one or more servers.
-- **Operations:** admin-managed upgrades, backups and health checks; no telemetry
-  to the project maintainers; audit export.
-
-### 10.3. Team features
-
-#### Organization, users and access
-
-- Organization/workspace, user accounts, teams and groups.
-- Authentication via SSO/OIDC (Microsoft Entra ID, Google Workspace, Keycloak)
-  and optional local accounts; directory sync (SCIM/LDAP) later.
-- Roles: Organization Admin, Project Manager (project owner), Contributor/Member,
-  Viewer/Guest; project-level membership and role assignment; permissions on
-  sources, events, views, artifacts, approvals and settings.
-- Private scopes remain per-user; admin policies cover retention, recording
-  consent, allowed model providers and integrations.
-- Service accounts and API tokens for integrations and automation; every action
-  has an audit actor.
-
-#### Shared project memory
-
-- Multiple members ingest meetings and sources into the same project; people are
-  linked to user accounts; duplicates and aliases are resolved; the event log
-  records the actor and timestamp.
-- Shared Project Vector plus optional personal focus/notes per user; conflicts
-  are resolved by append-only events and explicit corrections/supersede rules;
-  "what changed" tracks who changed what.
-- Shared commitments: the owner can be a user or an external person; each owner
-  receives personal reminders (Telegram/email/Slack/Teams) and can mark a
-  commitment done or reschedule; the PM sees the team ledger and overdue
-  escalations.
-- Shared artifacts: organization and project template libraries; minutes and
-  reports move through `draft → review → approved/final`; comments, mentions,
-  review/approval workflow, version history, publishing/export.
-- Discussions: comments on decisions, commitments, risks, artifacts and sources;
-  activity feed; per-user notification preferences.
-
-#### Portfolio, PMO and integrations
-
-- Global cross-project chat and portfolio briefs: overdue commitments, risks,
-  status rollups, cross-project dependencies; read-only portfolio roles for
-  PMO and leadership.
-- Integrations: calendar (Outlook/Google), email, transcript import
-  (Teams/Zoom/Meet), trackers (Jira/Kaiten/Yandex Tracker/Bitrix24/Plane/
-  OpenProject), Slack/Teams notifications, MCP.
-- Role-based approvals: external actions may require approval by a project
-  manager or admin according to policy; the audit log records the approver.
-- Agent behavior in team mode: skills run on behalf of a user or the system;
-  retrieval respects the caller's permissions; private data never leaks into
-  shared views or retrieval; a shared model gateway can be configured.
-
-#### Administration, security and compliance
-
-- Central audit log, retention policies, backup/restore, encryption at rest,
-  secrets in a secret manager/vault, TLS/reverse proxy, SSO/SCIM, quotas and rate
-  limits.
-- Compliance readiness: GDPR/152-FZ, DPA, data residency on-prem, data subject
-  export/delete, recording consent policies.
-- Admin observability: health, job queue, metrics, audit export; no telemetry to
-  the project maintainers.
-
-### 10.4. Architecture implications (concept level)
-
-- Concurrent multi-user access needs a server-grade database (for example,
-  PostgreSQL) and a background job queue/worker; SQLite remains for local mode
-  and possibly very small teams (to be decided).
-- Shared raw storage (volume or object storage), per-project ACL checks in every
-  API and retrieval path, a session/auth service, and a central audit ledger.
-- The desktop app becomes a client that can talk either to a local daemon or to a
-  remote server; local cache/offline sync in team mode can be considered later.
-- Container packaging: server, ASR worker, database, reverse proxy; configuration
-  via env/secret manager; persistent volumes; backup jobs.
-- MVP groundwork already compatible with this future: project-scoped entities,
-  event actors, private scopes, approval queue, audit log, import/export.
-
-### 10.5. Open questions (team mode)
-
-1. Small-team storage: is a single-container SQLite deployment enough, or is
-   PostgreSQL required from the first team release?
-2. Authentication for the first team release: OIDC (Entra ID/Google/Keycloak)
-   only, or local accounts too?
-3. Role granularity: fixed roles or custom permission sets?
-4. Should the desktop client cache project memory offline in team mode?
-5. Minimum team-size target and deployment format: `docker compose`
-   (recommended) and/or Helm chart?
-6. Should overdue commitments escalate to the PM after N days — configurable?
+- **Now / Stage 0 (concept):** this consolidated concept; independent review;
+  agent rulebook/capability catalog v0; work-profile/goals model; manifest v0;
+  work rules + PM starter blocks; regulations ingestion/citation concept;
+  trusted-model notice; OpenCode base experiment plan/gaps list; sandbox/
+  transcription approach; success/pilot criteria.
+- **Stage 1 — personal assistant alpha (author alone, PM):** prototype on
+  OpenCode/experimental harness + agent rules/skills; adaptive onboarding/
+  work profile/goals + continuous work-context awareness; employee work rules
+  page + "why?" + rule-cited action gate; trusted-model notice/consent;
+  Outlook desktop read + meeting brief + draft invite/message → approval →
+  publish; Planograph learned connector read; regulations ingestion/citations;
+  SQLite graph memory + transcript/document ingestion → decisions/commitments/
+  risks; reminders; minimal UI (assistant, onboarding, rules, approvals,
+  calendar/meetings as needed); transcription sidecar approach.
+- **Stage 2 — daily work loop:** Planograph updates via approval; calendar
+  safety publish/invites; transcripts → commitments follow-up; work-goal
+  tracking/continuous discovery; read-mostly Gantt↔Kanban/resources; more
+  functions/skills; regulations active guidance; OpenCode gaps list → decision
+  on own certified harness; open-source alpha readiness.
+- **Stage 3 — expansion:** more tools via learned connectors/MCP; project
+  initiation/join wizards; new-employee adaptation mode; portability/export;
+  first connected-harness requests (human decides; A2A direction); optional
+  team/on-prem server; other roles; plugin catalog/marketplace later.
+- **New-employee adaptation accelerator:** future role/scenario (§5.8).
+- **External plugins catalog/marketplace:** future idea (§7.3), security/trust
+  open.
+- **Connected harnesses/manager/resource workflows:** conceptual only
+  (§5.9).
+- **Contested analytics:** merged employee-profile analytics (§8) — open, not
+  a feature.
 
 ---
 
-## 11. Market and competitive context
+## 13. Risks, critique and open questions
 
-### 11.1. Who is already in the market (as of December 2026)
+### 13.1. Key risks / critique to keep visible
 
-| Segment | Players | What they do | Weak spot |
-|---|---|---|---|
-| AI note-takers | Otter, Fireflies, Fathom, Granola, Circleback, tl;dv, Avoma, Sembly; built-in Zoom AI Companion, Teams Copilot, Gemini in Meet | Transcription, diarization, summaries, action items, meeting search | Transcript is a commodity; memory covers meetings only, not the project; no commitments ledger or reminders |
-| Trackers with native AI agents | Jira Rovo, Asana AI Teammates, ClickUp Super Agents, monday AI, Linear Agent, Plane Agents (self-hosted), OpenProject MCP + Text assistant, Microsoft Planner Agent in Copilot, Kaiten AI, Yandex Tracker, Bitrix24 | Agents with instructions, skills, memory, triggers, MCP; status reports, automatic task updates | Know only their own silo; self-hosted AI exists only in Plane/OpenProject and requires migrating to their tracker |
-| Enterprise PMO / PPM | Planview Anvi, ServiceNow Now Assist for SPM, Broadcom Clarity Vaia, Smartsheet; startup Coworked Harmony ($1.8M in May 2026, SOC2/ISO, works via email/chat/Project/Planner/Jira/Smartsheet/ServiceNow) | Portfolio, resources, risks, reporting, "AI-PM as an employee" | Expensive, heavy rollout, cloud-only; reporting-only AI delivers limited benefit |
-| AI-PM startups | Machinity, BotPM, Vertically, Numal, Cosmic AI PMO / Tura, Conductor | Autonomously chase updates, turn meetings into tasks, write reports, work through the PMBOK lifecycle | Young, closed SaaS, little ROI evidence, tied to a model/vendor |
-| Open source | Plane (~64k★), Huly (~28k★), OpenProject, Leantime, Taiga; Meetily, NexQ, HuiYi, Parrot, Meet2Notes, MeetingAgent; Numal skills (17 MIT skills for Claude/Codex, November 2026) | Trackers, meetings, prompt templates | No complete PM harness: a tracker without cross-tool memory, a note-taker, or just Markdown skills without a daemon, connectors, triggers, or permissions |
+- **Scope creep:** the vision pulls in calendar, planner, memory, regulations,
+  rules, integrations, GUI control, wizards, future network, plugin catalog.
+  Stage 1 must stay narrow. Depth in one personal assistant loop first.
+- **Paradigm vs incumbents:** big suites and cheap bots market similar pieces;
+  vendor marketing may overstate real capability, but competitors can still
+  bundle/improve. The concept's difference (proactive in-work guidance +
+  rules/fuse + continuous profile/goals + cross-system actions + internal-tool
+  learning + employee-owned local/trusted-model) must be demonstrably real,
+  not just wording. Regulation Q&A alone is not enough.
+- **OpenCode dependency:** dev-centric, may need hacks, updates/breaking
+  changes, UX/security assumptions; migration to own harness later costs; use
+  it for experiments, isolate agent/rules/memory/tools from harness internals.
+- **Computer use / browser / GUI:** technically hard, reliability/security
+  risks (wrong clicks, credentials, prompt injection, data leaks); must be
+  governed by risk classes/approvals/sandbox/safe stop/audit.
+- **Regulations/data quality:** product depends on reasonably clean/current
+  data; stale/conflicting/unowned regulations are organizational problems;
+  agent must show conflicts/citations and not invent; legal/compliance
+  responsibility remains with company/employee.
+- **Trusted-model assumption:** company-approved model exists in author's
+  company, not everywhere; behavior/quality varies by model; evals needed;
+  notice/consent/company allow-list concept.
+- **Adaptation goal ambitious:** 3–6 months → 2–4 weeks is an aspiration;
+  regulations/assistant alone may not overcome social/organizational factors;
+  needs real pilot evidence, not marketing claims.
+- **Rules/rules engine complexity:** rule explosion, hard vs soft boundary,
+  precedence with company policies/regulations, citations noisy; keep rules
+  small/plain, tests/evals.
+- **Memory accuracy/privacy:** sensitive mail/calendar/transcripts/regulations;
+  citations/`(to confirm)`/corrections/privacy scopes/audit; local-first.
+- **Contested surveillance/analytics:** merging work profiles for management
+  conflicts with no-surveillance/no-performance-reporting boundary; must be
+  resolved before any company layer.
+- **Solo maintainer/AI-assisted:** maintenance of integrations, desktop
+  packaging, security, evals; narrow slice + reuse standards/skeleton.
+- **Competition/open-source local assistants:** open-source computer-use/RAG/
+  personal assistants exist; differentiation must be proven.
+- **No monetization now:** free open-source local product; if later income is
+  desired, likely enterprise layer/services/plugins, not direct individual
+  sales; not a current goal.
 
-### 11.2. What is solved and what is left out
+### 13.2. Open questions / ideas to resolve
 
-**Solved:** transcription/diarization/summaries; meeting → tracker tasks; boards,
-Gantt, resources; status reports from a tracker's own data; template-based
-document generation as prompts; single-tool native agents.
-
-**Partially solved:** meeting prep from open loose ends (not cross-tool);
-closed-loop follow-up (remind → verify → escalate → update the plan); living
-lifecycle artifacts that stay consistent with reality; unified project memory
-across meetings, chats, email, docs and spreadsheets.
-
-**Left out (the gap):** project memory and follow-through across a heterogeneous
-corporate tool zoo, with controls and audit; open self-hosted execution;
-governance (on-prem, agent RBAC, audit trail, approval queue, recording consent,
-GDPR/152-FZ); Russian stack support (Kaiten/Yandex Tracker/Bitrix24 + local
-models); affordable portfolio/PMO cross-project visibility.
-
-### 11.3. Numbers and dynamics
-
-- **PMI:** 62% of project professionals used AI on their most recently completed
-  project; 96% of them reported faster and/or better decisions.
-- **PMI:** the industry needs ~25 million additional project managers by 2030.
-- **Gartner:** more than 40% of agentic AI projects will be canceled by the end
-  of 2027 due to escalating costs, unclear value, and inadequate risk controls.
-- **Platform AI monetization:** Asana AI Teammates — $10.99/user/month + 5
-  requests per user (cap 50), then $0.50/request; Jira Rovo — 25 credits/user,
-  overage $0.01/credit; Plane — Pro $6 / Business $13 per seat; ClickUp/monday —
-  AI credits. This creates an opening for BYO key / local model / no per-seat
-  credits.
-
-### 11.4. Niche and novelty
-
-The open quadrant: **cross-tool × open/self-hosted**. Closest analogues:
-Numal (open prompt skills + closed SaaS), Granola/Fireflies/Otter (meeting
-memory only), Coworked/Machinity/BotPM/Vertically (closed cloud AI-PMs),
-Jira/Plane/OpenProject agents (inside their own tracker), OpenCode/Claude
-Code/Codex + PM skills (DIY for technical users).
-
-**Assessment:** relevance/demand 9/10; novelty of the "AI PM" category 4/10;
-novelty of the "open-source vendor-agnostic PM harness" niche 7–8/10;
-community/portfolio attractiveness 8/10; business attractiveness without a
-wedge 4/10; implementation complexity 7/10.
-
----
-
-## 12. Open-source strategy and licensing
-
-- **Goal:** a useful open tool and professional recognition as a maintainer — not
-  monetization.
-- **License:** **Apache-2.0** (`LICENSE`, `NOTICE`); explicit patent grant and
-  contribution terms, enterprise-friendly.
-- **Language rule:** all repository docs, code comments, commit messages, PRs and
-  issues are in English; chat with the author is in Russian.
-- **English-first public product and docs:** worldwide audience (EU/US first),
-  Russian as a second language.
-- **Publication:** the repository stays private until the first working vertical
-  slice (alpha with demo); we do not open an empty repository and we do not wait
-  for the full MVP. The task is tracked in `docs/BACKLOG.md` (P0, "PUBLIC ALPHA
-  LAUNCH").
-- **Pre-public checklist:** LICENSE, README with demo, CONTRIBUTING, SECURITY,
-  git history scan for secrets/PII, reserved domain/packages/social handles,
-  description/topics, roadmap.
-- **Build in public:** short updates, 2–3 minute demo, deep-dive posts ("why PM
-  agents lie and how we fix it: sources, confidence, confirmation"), PM-Bench
-  results, architecture notes.
-- **Channels:** Hacker News, Product Hunt, LinkedIn, PMI communities/chapters,
-  r/projectmanagement, Habr, YouTube, relevant conferences and meetups.
-- **Success metrics:** stars, external contributors, skill usage, share of
-  accepted drafts, PM time saved, mentions and talks. Not money.
-- **Sustainability:** small core, community-driven skills; no enterprise SLA
-  promises.
+1. Agent rulebook/skills/capability catalog v0: first functions, schemas,
+   approval classes, eval scenarios ("behaves as a colleague of a specific
+   position", "checks/cites rules").
+2. Work-profile/goals model details and adaptive onboarding interview script
+   for a PM; continuous discovery loop UX (when/how to propose updates without
+   being annoying).
+3. Hard safety rule list vs editable preferences; exact rule blocks/blocks
+   precedence; default PM starter rule pack in plain language;
+   company regulations vs personal rules conflict UX.
+4. Regulations ingestion concept v0: source/version/effective date/owner,
+   exact clause citations, company rule blocks, stale/conflict handling,
+   permissions, which PM regulations first; how employee shares them.
+5. Trusted-model notice wording/screens; consent record; company-approved
+   model flag; model-change re-consent; per-data-category consent later.
+6. OpenCode experiments plan: what to test, gaps/limitations list, harness
+   detection/warnings; criteria for own certified harness later.
+7. Sandbox/transcription approach v0: native isolated ASR sidecar vs
+   container/on-prem; resource limits/progress/pause; data/consent/retention.
+8. Planograph/Outlook integration specifics (at implementation time; internal
+   system details from author); Outlook desktop OS (Windows COM vs macOS);
+   browser/GUI fallback rules.
+9. Meeting rationality criteria/factors; calendar publish flow; planner depth
+   (activities/milestones/dependencies/resources/Gantt↔Kanban views).
+10. Work surfaces priority/UX; first useful result after onboarding.
+11. Contested merged employee-profile analytics: decide consent/visibility/
+    opt-out/aggregation or drop.
+12. New-employee adaptation mode design and measurement; wizard content
+    (project initiation/join-in-progress); future plugins catalog governance;
+    connected harnesses/A2A/team/company layer.
+13. Pilot success criteria/timebox; independent review feedback.
 
 ---
 
-## 13. Risks and open questions
+## 14. Glossary (plain language)
 
-### 13.1. Risks
-
-| Risk | Mitigation |
-|---|---|
-| Hallucinations, loss of trust | Citations, `(to confirm)`, proposed/confirmed states, approvals, evals, PM-Bench |
-| Security, privacy, recording consent | Local-first, BYO model, consent record, private scopes, audit log, no telemetry |
-| Competition from free platform features | Focus on cross-tool memory and openness; not "yet another note-taker" |
-| Heavy connectors and maintenance | Start with file upload + Telegram; optional MCP connectors; 2–3 integrations at a time |
-| Distribution to PMs (not on GitHub) | Simple UX, demos, templates, Russian and international channels |
-| Scope creep | MVP contract and non-goals; "depth first, breadth later"; backlog discipline |
-| Solo maintainer burnout | Small scope, build in public, contributor help, explicit roadmap |
-| Local transcription/diarization quality | Combine engines, manual corrections, transcript import, optional cloud ASR |
-| Gartner 40% agentic AI cancellations | Measurable value, reliability, human-in-the-loop, no over-automation |
-| Reminders not delivered when the laptop is off | Autostart/tray, catch-up on next launch marked overdue; optional always-on mode later |
-
-### 13.2. Open questions for review
-
-1. **Transcription default in MVP:** local-first when available (Ollama/local
-   engine) with cloud opt-in, or cloud-first for speed? Proposal: local-first if
-   a local engine is installed; otherwise clearly ask the user to choose.
-2. **PM-Bench data:** synthetic transcripts, anonymized real transcripts, or
-   both? Proposal: start with synthetic + a few consented anonymized samples.
-3. **Portable ASR sidecar:** self-contained Python vs ONNX/sherpa-onnx/whisper.cpp
-   — decide by spike.
-4. **Always-on mode (remote server) for 24/7 reminders:** include in v1 or treat
-   as later?
-5. **Commitment confirmation model:** keep extracted commitments as `proposed`
-   until confirmed, or auto-confirm when quote + owner + date are explicit?
-   Proposal: auto-confirm high-confidence items with explicit quote/owner/date;
-   flag the rest `(to confirm)`.
-6. **Project Vector update timing:** update automatically after every ingestion
-   (with snapshot), or require a "review & apply" step? Proposal: auto-update +
-   review markers; user can undo via snapshots.
-7. **Pre-meeting brief trigger:** manual in MVP, calendar-triggered later —
-   confirm.
-8. **Telegram two-way actions (Done/Postpone buttons):** first slice or MVP+?
-9. **Audio retention default:** keep raw audio after transcription (configurable)
-   or delete by default? Proposal: keep, with a retention setting.
-10. **Templates format:** Markdown + placeholders first; docx/PDF export later —
-    confirm.
-
-### 13.3. Resolved decisions
-
-- Name: **ProjAgent**; license: **Apache-2.0**; repo `quqe/projagent`.
-- Positioning (revised 2026-12-25): open-source **calendar-first project cockpit
-  and project harness** for PMs; agent-first internal planner, graph memory,
-  skills/MCP integrations; not an enterprise tracker replacement or just a
-  note-taker.
-- Core loop and MVP vertical slice as defined in chapter 14.
-- Stack: TypeScript + Bun + Hono + zod + Drizzle/SQLite; React + Vite + Tailwind
-  + shadcn/ui; Python ASR worker; Vercel AI SDK; OpenAI/DeepSeek/Ollama presets;
-  Telegram bot first reminder channel; Tauri 2 later (see `docs/STACK.md`).
-- macOS Apple Silicon only; Windows 11 without admin rights; Docker for
-  dev/CI/self-host; portable app is the target.
-- All repository docs and commits in English; chat in Russian.
-- Public alpha at first working vertical slice; not at empty repo, not after full
-  MVP.
+- **Agent** — the ready-made work assistant (purpose, rules, skills,
+  playbooks, values, goal orientation) that lands in a harness and works with
+  the employee.
+- **Harness** — the standardized personal environment on the employee's
+  computer: profile, work goals, memory graph, tools/connections, approvals,
+  scheduler, interfaces.
+- **Harness context manifest** — the structured "where I landed / who the user
+  is" context the agent reads at startup (profile, roles, work profile/goals,
+  tools, permissions, memory, environment capabilities/limitations, freshness).
+- **Work profile** — the individual, evolving description of what this
+  employee actually does: recurring tasks/functions, deliverables,
+  stakeholders, tools, preferences.
+- **Work goals** — the concrete tasks/goals the employee performs/solves at
+  the workplace (project goals/milestones, assigned tasks, commitments,
+  ad-hoc requests, personal work goals).
+- **Continuous work-context awareness** — the agent's permanent duty to keep
+  assessing what the employee is doing and which goals/tasks they solve, and
+  adapt (assistance context, not surveillance/performance scoring).
+- **Work rules ("how I work with you")** — visible, plain-language, editable
+  employee settings that define how the assistant works with this person;
+  composable blocks by role/tool/person; assistant drafts, employee edits.
+- **Rule-cited safety fuse** — before an action/decision the agent finds
+  applicable rule(s), checks compliance/risk class, cites the rule, asks on
+  conflict/uncertainty, records rule(s) in audit.
+- **Company regulations** — official company instructions/policies/standards
+  ingested as structured company rule blocks with exact clause citations,
+  version/effective date/owner; company-owned, not employee-editable; rely on
+  reasonably clean data.
+- **Function / capability** — application-independent unit of work the agent
+  can perform (read calendar, prepare meeting, update plan, send message...).
+- **Tool binding** — mapping a function to a concrete operation in an
+  application (Outlook desktop, Planograph, MCP server, API, browser/GUI).
+- **Trusted model** — the LLM the employee/company connects and trusts (e.g.
+  company-approved internal model); employee bears responsibility for the
+  choice; prominent red-letter data-flow notice/consent.
+- **Risk classes** — safe / risky / extremely dangerous; risky/dangerous
+  require explicit confirmation with clear explanation and safeguards.
+- **Tractor principle** — responsibility for work always lies with the
+  employee using the app; the product provides transparency/safeguards/audit,
+  not liability transfer.
+- **Sandbox** — isolated environment for external tools (e.g. transcription)
+  with limited permissions/egress and data-protection guarantees.
+- **MCP** — open protocol for connecting agents to tools/data; the likely
+  universal "socket" for future/self-built systems.
+- **A2A** — open Agent-to-Agent protocol direction for future connected
+  harnesses (a person's decision becomes a request in another person's
+  harness; that person decides).
+- **OpenCode** — existing open-source agent harness used first as an
+  experimental base; dev-centric, limitations recorded; own certified harness
+  postponed.
+- **New-employee adaptation goal** — aspiration to reduce immersion from
+  ~3–6 months to ~2–4 weeks; goal, not promise.
 
 ---
 
-## 14. Roadmap and MVP scope
+## 15. Note for the independent reviewer
 
-> **Status (revised 2026-12-25):** this v0.2 roadmap/MVP scope is under revision.
-> The confirmed v0.4 direction (personal work assistant / work harness for
-> employees, agent rules/skills + function-to-tool delegation, learned
-> connectors, graph memory) is in
-> [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md) §8–§9. The scope
-> below is retained as the v0.2 baseline until the v0.4 plan is agreed.
+Please evaluate this concept independently and critically. Useful questions:
 
-### 14.1. MVP scope (in / out)
-
-**In scope:**
-
-- local web UI + Bun/Hono daemon + SQLite workspace; single user, no accounts;
-- transcription: local ASR worker (faster-whisper/GigaAM + diarization) and
-  transcript/notes input; uploads and browser microphone recording;
-- memory: raw sources, append-only events, views; citations and `(to confirm)`;
-  corrections via chat; snapshots;
-- skills: `capture`, `meeting-minutes`, `commitments`, `project-vector`,
-  `project-chat`, `morning-brief`, `pre-meeting-brief` (manual), `status-report`;
-- Project Vector (Now / Next / Later / Not now; changes; needs confirmation);
-- commitments ledger + reminder schedule + Telegram bot (outbound) + in-app
-  notifications;
-- templates (Markdown), Markdown artifact export;
-- model providers: OpenAI, DeepSeek, Ollama (OpenAI-compatible), configurable per
-  role;
-- approval queue + audit log; privacy scopes (project/private/inbox); backup and
-  export.
-
-**Out of scope for MVP (v0.2 baseline; revised by v0.4 direction):**
-
-- ~~own tracker/boards/Gantt; calendar connectors~~ → *superseded 2026-12-25:*
-  the v0.4 slice includes agent rules/skills + function-to-tool bindings,
-  Outlook desktop integration, learned Planograph connector and lightweight
-  internal planner/calendar state;
-- meeting bot joining calls; mobile app; multi-user collaboration/accounts;
-  email/tracker connectors (read-only ingestion is a later slice); automatic
-  pre-meeting triggers; global portfolio chat; docx/PDF export; third-party
-  skill marketplace; remote/team server; monetization/cloud hosting. Team
-  collaboration and the on-prem container server are future features described
-  in chapter 10.
-
-### 14.2. Roadmap
-
-- **Phase 0 (now):** concept, docs, stack decisions, backlog, naming, PM
-  interviews, draft storage/skill specs, PM-Bench seed.
-- **Phase 1a (vertical slice):** capture → minutes + commitments + Project
-  Vector → chat with citations → Telegram reminder; local web UI; local ASR;
-  tests/evals on demo data. **Public alpha launch trigger.**
-- **Phase 1b (MVP completion):** morning brief, pre-meeting brief, status-report
-  skill, templates/export, corrections flow, approval/audit surfaces, demo video.
-- **Phase 2:** Tauri 2 portable app (per-user/zip Windows, `.dmg` macOS Apple
-  Silicon), portable ASR sidecar, calendar connector and automatic pre-meeting
-  briefs, transcript import (Teams/Zoom/Meet), email export, MCP server, optional
-  docx export, Telegram inline actions.
-- **Phase 3:** skill SDK and community skills, public PM-Bench with results,
-  tracker connectors (Kaiten/Yandex Tracker/Bitrix24/Jira/Plane/OpenProject),
-  global portfolio chat, localization, optional always-on reminders, and the
-  team/on-prem server mode accessed through the standard ProjAgent app
-  (chapter 10).
-
----
-
-## 15. Sources
-
-- Plane: comparison of platforms with native AI agents (November 2026) — https://plane.so/blog/6-project-management-platforms-with-native-ai-agents-in-2026
-- Coworked Harmony: $1.8M round and AI-PM for enterprise PMO (May 2026) — https://coworked.ai/blog/coworked-raises-18m-to-bring-agentic-ai-to-enterprise-project-management
-- Numal: 17 free PM skills (MIT) — https://numal.ai/skills/project-manager-skills and https://github.com/numal-ai/project-manager-skills
-- OpenProject: AI and MCP server — https://openproject.org/ai
-- Microsoft Planner Agent in Copilot — https://support.microsoft.com/en-us/planner/what-can-you-do-with-planner-agent-in-copilot
-- PMI: AI and decision-making (62% / 96%) — https://pmi.org/blog/ai-decision-making-human-judgment
-- PMI: talent gap of ~25M project managers by 2030 — https://www.pmi.org/learning/careers/talent-gap-2021
-- Gartner: 40%+ of agentic AI projects will be canceled by the end of 2027 — https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027
-- GitHub: Plane (~64k★) — https://github.com/makeplane/plane, Huly (~28k★) — https://github.com/hcengineering/platform
-- MeetingAgent (open source, local project memory) — https://github.com/Anatoliy-Sysoev/MeetingAgent
+1. Is the product concept coherent and internally consistent? Are there
+   contradictions or hidden assumptions?
+2. Is the paradigm "permanent collaborative in-work assistant with proactive
+   regulation/rule guidance" meaningfully different from chatbots / smart
+   regulations references / cowork computer-use agents / enterprise search
+   assistants? Which parts are real differentiators and which are commodity?
+3. Which killer features are strongest/weakest? What should be cut or
+   sharpened for a first personal version (author alone, PM, local-first,
+   OpenCode base, Outlook desktop + Planograph + regulations)?
+4. Are the goals (useful to the author now; competitive; new-hire adaptation
+   goal 3–6 months → 2–4 weeks) plausible? What evidence would prove/disprove
+   them?
+5. Are the prerequisites (trusted LLM, reasonably clean regulations/data) and
+   boundaries (no surveillance, no manager reporting, responsibility on
+   employee, no monetization now) clear and realistic?
+6. Are the risks/constraints (OpenCode dependency, computer use, regulations
+   quality, rules complexity, scope, competition, data privacy) adequately
+   identified? What critical risk is missing?
+7. Is the proposed first stage / pilot narrow enough? What would you change
+   in prioritization, architecture, rules/regulations model, or workflow?
+8. What would make you say "this is worth building" or "this will not work"?

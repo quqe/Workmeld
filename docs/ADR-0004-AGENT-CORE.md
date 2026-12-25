@@ -1,7 +1,7 @@
 # ADR-0004 — Agent core: rules/skills and function-to-tool delegation
 
 **Status:** accepted (concept/architecture direction), 2026-12-25
-**Related:** [`docs/CONCEPT_V0.4_DRAFT.md`](./CONCEPT_V0.4_DRAFT.md),
+**Related:** [`CONCEPT.MD`](../CONCEPT.MD),
 [`docs/ADR-0003-INTEGRATIONS.md`](./ADR-0003-INTEGRATIONS.md),
 [`docs/STACK.md`](./STACK.md)
 
