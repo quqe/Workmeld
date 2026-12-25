@@ -25,6 +25,13 @@
   development suggestions. Prompt: `docs/REVIEW_PROMPT.md`. The reviewer never
   edits files; the main Agent verifies every finding and the Author decides
   product trade-offs.
+- **Consultant exception:** the Author has allowed one persistent read-only
+  consultant subagent on Kimi K3.1 Pro (variant `low` by default to save tokens;
+  one session reused within a topic). Prompt: `docs/CONSULTANT_PROMPT.md`. The
+  main Agent consults it at logical forks before asking the Author: give the
+  concrete question and minimal context, let the consultant ask clarifying
+  questions, agree a decision with it; if it cannot give an unambiguous answer
+  or says the Author is needed, involve the Author.
 
 ## 1. Roles: Author and Agent
 
@@ -58,6 +65,10 @@ the Author in plain language.
   trade-offs. Purely technical choices are made by the Agent.
 - Direct questions to the Author follow the question format in `AGENT.MD`:
   analyze, restate, give options with consequences, recommend one.
+- Before asking the Author at a logical fork, consult the consultant subagent
+  (`docs/CONSULTANT_PROMPT.md`): agree on the decision if it is clear; escalate
+  to the Author if the consultant cannot answer unambiguously or the question is
+  genuinely product-sensitive.
 - **"Let's think" = discuss first, do not write yet.** Offer 2–3 options with a
   recommendation and questions. A frequent outcome is to defer to
   `docs/BACKLOG.md` with a reason.
