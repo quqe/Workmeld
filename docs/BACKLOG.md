@@ -27,6 +27,20 @@ demonstrated personal value.
 
 ## P0 — Adaptive Agent Pack v0
 
+- [ ] **Goal-setting and persistent agent goals.** The agent always holds a
+      goals block; each launch is not only a reaction to an employee request.
+      Decompose the global goal "help the employee in their work" into persistent
+      operational goals:
+  - [ ] help with the employee's real work daily;
+  - [ ] fill gaps in work memory and nest files;
+  - [ ] periodically refresh and recheck information, resolve contradictions;
+  - [ ] keep `agent-backlog.md` non-empty — when tasks run low, find what to
+        ask or check next and replenish it;
+  - [ ] choose the next action from goals/backlog even when no new request
+        arrived;
+  - [ ] background/periodic processes use existing host triggers only; no new
+        runtime; start manually and add at most one trigger after useful manual
+        runs (CONCEPT invariant 20).
 - [ ] **Rework Agent Pack v0 alpha around the integration flow.** The flow
       emerges from dialogue with the employee; no predetermined toolkit or fixed
       occupation script.
