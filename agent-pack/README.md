@@ -17,13 +17,14 @@ It is not a runtime, memory engine or occupation pack.
 3. `capability-checklist.md` — what the harness can do and how to record gaps.
 4. `operating-loop.md` — launch, nest initialization and continuous loop.
 5. `goals.md` — continuous goals registry checked against the nest.
-6. `adaptive-interview.md` — interview skeleton and conversation flow.
-7. `work-memory.md` — work-memory structure, provenance and update rules.
-8. `function-decomposition.md` — functions, tasks and records.
-9. `resources.md` — need analysis, catalog-first discovery and evaluation.
-10. `workflows.md` — workflow document and quality rules.
-11. `adaptation.md` — continuous learning and confirmed changes.
-12. `evaluations.md` — evaluation scenarios (alpha placeholder).
+6. `settings.md` — loop and waiting settings (timestamps, recheck interval).
+7. `adaptive-interview.md` — interview skeleton and conversation flow.
+8. `work-memory.md` — work-memory structure, provenance and update rules.
+9. `function-decomposition.md` — functions, tasks and records.
+10. `resources.md` — need analysis, catalog-first discovery and evaluation.
+11. `workflows.md` — workflow document and quality rules.
+12. `adaptation.md` — continuous learning and confirmed changes.
+13. `evaluations.md` — evaluation scenarios (alpha placeholder).
 
 ## Working templates
 

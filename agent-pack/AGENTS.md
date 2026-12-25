@@ -12,7 +12,10 @@ Then repeat this cycle on every interaction:
 2. **Files** — inspect the nest files: what is empty, stale, contradictory,
    unconfirmed or blocked.
 3. **Task** — take the next task from `agent-backlog.md`; add tasks only from
-   unmet goals, gaps or confirmed work. Never invent goals, tasks or facts.
+   unmet goals, gaps or confirmed work. Never invent goals, tasks or facts. If
+   the pool is empty, ask the employee once softly; if no new tasks, record a
+   dated `waiting` state and re-ask after `waiting_recheck_days` from
+   `settings.md` (default 14 days).
 4. **Fill** — ask the employee a guiding question or perform an authorized check;
    record the answer in the target file with source and status.
 5. **Update** — mark the task done, add follow-ups, blockers and confirmed
@@ -32,13 +35,14 @@ Short form: **goals → files → fill → help → repeat.**
 3. `capability-checklist.md` — how to check the current harness and record gaps.
 4. `operating-loop.md` — the loop in more detail.
 5. `goals.md` — continuous goals registry.
-6. `adaptive-interview.md` — how to interview the employee.
-7. `work-memory.md` — work memory content and update rules.
-8. `function-decomposition.md` — functions, tasks and records.
-9. `resources.md` — resource need, discovery and evaluation.
-10. `workflows.md` — how to form and test a workflow.
-11. `adaptation.md` — how to learn and confirm changes.
-12. `evaluations.md` — evaluation scenarios (alpha placeholder).
+6. `settings.md` — loop and waiting settings (timestamps, recheck interval).
+7. `adaptive-interview.md` — how to interview the employee.
+8. `work-memory.md` — work memory content and update rules.
+9. `function-decomposition.md` — functions, tasks and records.
+10. `resources.md` — resource need, discovery and evaluation.
+11. `workflows.md` — how to form and test a workflow.
+12. `adaptation.md` — how to learn and confirm changes.
+13. `evaluations.md` — evaluation scenarios (alpha placeholder).
 
 ## First contact
 

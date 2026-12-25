@@ -9,4 +9,6 @@
 ## Notes
 
 - Missing access/tools are recorded here, not silently dropped.
-- Deferred items keep context and the tasks that need them.
+- Deferred items keep context and the tasks that need them, with a date set and
+  a follow-up date/condition (`settings.md`).
+- A declined access is not requested again until the employee reconsiders.

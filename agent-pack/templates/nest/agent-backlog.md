@@ -1,6 +1,6 @@
 # Agent Backlog
 
-> Last updated: `<date>`
+> Last updated: `<YYYY-MM-DD HH:MM>`
 > Anchor document for the agent's next actions. Tasks come from unmet goals in
 > `goals.md`, gaps in the nest, confirmed work and the employee — never invented.
 > Work top to bottom; update status as items complete and add follow-ups found
@@ -16,4 +16,15 @@
 | `T6` | `G4` | Record blockers and resource needs | `blockers.md`, `resources.md` | Know gaps and what to load | Record missing access/skills | `pending` |
 | `T7` | `G7` | Propose first useful help | `workflows/` | Move to a testable workflow | Confirm a task and form/test a workflow | `pending` |
 
-Status values: `pending`, `in-progress`, `done`, `blocked`.
+## Status values
+
+`pending`, `in-progress`, `done`, `blocked`, `waiting`.
+
+## Waiting state (when no real tasks remain)
+
+- `waiting_since: <YYYY-MM-DD HH:MM>`
+- `last_question: <what was asked once>`
+- `recheck_after: <YYYY-MM-DD HH:MM>` — derived from `settings.md`
+  (`waiting_recheck_days`, default 14 days)
+- On recheck: ask the employee again softly; if still none, update the date and
+  wait again. Never invent tasks to fill the table.

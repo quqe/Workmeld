@@ -35,7 +35,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
 - **Fix direction:** define a consistent way to store source, status and
   confirmation for every fact or semantic block.
 
-### R3 — major — open
+### R3 — major — fixed
 
 - **Where:** `agent-pack/goals.md` (G8),
   `agent-pack/operating-loop.md`, `CONCEPT.MD` (proactivity).
@@ -45,6 +45,11 @@ existing harness, human decides, read/draft first — are broadly consistent.
   non-empty, avoid invention and avoid useless questions.
 - **Fix direction:** allow an empty backlog as a rest state; create new tasks
   only from a real source.
+- **Resolution (2026-12-25):** Author chose soft one-time refill + dated waiting
+  pause. Empty backlog is allowed with `waiting` state (`waiting_since`,
+  `recheck_after`); agent asks once, softly, then re-asks after
+  `waiting_recheck_days` (default 14) from `settings.md`. Recorded in `goals.md`
+  G8, `operating-loop.md`, `settings.md`, `templates/nest/agent-backlog.md`.
 
 ### R4 — major — open
 
@@ -118,7 +123,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
 
 - [ ] R1 — define nest path and memory file map
 - [ ] R2 — per-fact provenance/status in nest templates
-- [ ] R3 — define rest state for empty backlog (needs Author decision)
+- [x] R3 — define rest state for empty backlog (Author chose dated waiting pause)
 - [ ] R4 — align interview minimum, order and stop criteria
 - [ ] R5 — add memory-environment plan to Agent Pack
 - [ ] R6 — add mandatory resource activation gates
