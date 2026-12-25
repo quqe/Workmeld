@@ -135,6 +135,9 @@ decisions (§6).
 | D13 | **Users and business model first:** the first users/buyers are **employees**, starting with the author automating his own work; most likely a **free open-source local product** for any employee who wants to use it locally. Enterprise layer is for future years (not designed now). |
 | D14 | **Human-in-the-loop dialogue, action risk classes and responsibility.** The agent always works together with the human and never acts unbeknownst to them; interaction is like talking with a colleague (asks, explains, answers). Actions are pre-classified by risk: **safe / risky / extremely dangerous**; risky and dangerous actions require explicit confirmation with a clear explanation and/or other safeguards. **Responsibility for the work always lies with the employee using the app** ("if a tractor driver hits a pole, the tractor is not guilty"). |
 | D15 | **Agent identity vs computer-use agents (working clarification, 2026-12-25):** the product is an **artificial assistant personality** with full understanding of its function and a clear/transparent work method with the human, strong orientation in any harness, broad tool horizon, and no tight coupling to a specific architecture. It is **not** defined by "clicking on screen" like cowork/computer-use agents that operate apps they do not understand. Open tension to resolve: earlier the author said the agent should click/use GUI when API/MCP are absent; working interpretation — computer use is only a low-level execution channel under the agent's function/tool understanding, not the agent's identity. |
+| D16 | **Not a clicker — collaborative task-solving.** "Clicking on the screen" is only a technical detail of how an action may be executed. The agent helps solve work tasks as a whole: it discusses the task with the human, clarifies, agrees, gets confirmation, and only then performs the action (e.g. sends an email with a subject/recipient/body after the human agrees). It does not mechanically translate a verbal command into screen clicks; the product is joint human–assistant work. Technical channel (API/MCP/browser/GUI) is secondary and chosen as needed. |
+| D17 | **Use an existing harness first (OpenCode as candidate); own harness postponed.** No separate custom harness is built now. Take OpenCode (or another existing agent harness) as the base if it can be extended to the product's goals. Postpone building our own harness until we understand what existing harnesses lack / what is hard to modify. Product focus = the agent's work method, knowledge, skills, memory/tool layer and onboarding; harness implementation is replaceable. |
+| D18 | **New-employee adaptation accelerator (future idea).** A new hire (e.g. a project manager who does not yet know the company's project-management specifics) should use the assistant to get oriented in company context fast: reduce immersion/adaptation time from ~3–6 months to ~2–4 weeks. The agent helps learn company rules, people, projects, documents, meetings/rituals and tools; this is a future role/scenario to design. |
 
 ### 1.4. What ProjAgent is not
 
@@ -580,7 +583,10 @@ adds/reorients:
 
 Deployment: **local-first, single-user desktop app** for v1; data in a local
 workspace; optional BYO cloud/local models; future team/company server mode
-(later).
+(later). Harness implementation: do **not** build a custom harness now — use an
+existing harness (OpenCode is the first candidate) if it can be extended to the
+product goals; the agent work method/rules/skills/memory/tool layer are the
+portable core (D17).
 
 ---
 
@@ -603,6 +609,11 @@ workspace; optional BYO cloud/local models; future team/company server mode
   RBAC, admin/agent registry, audit/compliance, federation of harnesses.
 - **More roles, domains and tools**: skills/connector marketplace, learned
   connectors, templates, additional wizards.
+- **New-employee adaptation accelerator (D18):** a new hire uses the assistant
+  to get oriented in company context fast — people, roles, projects, rules,
+  documents, meetings/rituals, tools — compressing immersion from ~3–6 months
+  to ~2–4 weeks; future scenario to design (knowledge sources, mentor
+  involvement, stale/incorrect knowledge safeguards).
 - **Agent-first planning and calendar surfaces** expand as needed; Outlook/
   Planograph/messengers remain external tools.
 

@@ -17,8 +17,9 @@ previous one proves value.
   Harness Context Manifest v0 incl. environment assessment/capability gaps;
   agent rulebook/skills + capability catalog v0; onboarding interview script;
   tool-binding/control-channel model (API/MCP/browser/GUI computer use,
-  incident-driven re-learning); Slice A scope and go/no-go criteria; one-page
-  roadmap.
+  incident-driven re-learning); evaluate existing harnesses (OpenCode first)
+  and gaps before any own-harness work; Slice A scope and go/no-go criteria;
+  one-page roadmap.
 - **Exit gate:** author confirms the concept and Slice A scope.
 
 ## Stage 1 — Personal assistant alpha (Slice A)

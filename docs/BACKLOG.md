@@ -13,6 +13,7 @@
   - [x] Continuous work-context awareness as first-class permanent agent responsibility (D11; concept, ADR-0005, AGENT.MD).
   - [x] Agent self-identity + harness-environment assessment + universal tool control (D12; concept §3.6, ADR-0003/0005, AGENT.MD).
   - [x] Users/business model first (D13: employees, free open-source local; enterprise later), dialogue/risk classes/responsibility (D14: "tractor principle").
+  - [x] Not-a-clicker collaborative task-solving (D16), use existing harness first / OpenCode candidate (D17), new-employee adaptation accelerator future idea (D18).
   - [ ] Resolve contested question: merged employee-profile analytics for management vs privacy/consent boundaries.
   - [ ] Define action risk register v0 (safe / risky / extremely dangerous) and confirmation UX/safeguards per action/skill (D14).
   - [ ] Stage 0 artifacts: work-profile/goal model, Harness Context Manifest v0, agent rulebook/skills + capability catalog v0 (functions, schemas, approval classes), onboarding interview script, tool-binding map (Outlook desktop, Planograph).

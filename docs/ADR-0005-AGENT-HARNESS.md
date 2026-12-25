@@ -60,6 +60,14 @@ The product is delivered as agent + harness together: installing ProjAgent
 brings a fresh "green" harness and the ready-made agent, which bootstraps the
 context through onboarding.
 
+**Harness implementation note (D17, 2026-12-25):** build no custom harness now.
+Take an existing agent harness (OpenCode is the first candidate) and extend it
+if it can support the product goals (work profile/goals, memory, tool bindings,
+approvals, onboarding, work surfaces). Postpone developing our own harness
+until the gaps/hard limitations of existing harnesses are understood. The
+portable core is the agent pack + work method + rules/skills + memory/tool
+abstractions, not the harness internals.
+
 ### 2.2. Harness context manifest (agent-readable)
 
 When the agent starts/lands in a harness, it receives a standard manifest
