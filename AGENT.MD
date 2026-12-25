@@ -144,6 +144,9 @@ evaluation results. Do not recreate platform architecture around them.
 
 ## 6. Contributor conventions
 
+- When asking the Author a direct question, first analyze it, restate the question
+  in plain words, offer several options with the consequences of each, and
+  recommend the option you consider most likely/preferred. The Author decides.
 - Read `CONCEPT.MD`, this file and the current roadmap/backlog before changes.
 - Do not add features outside Slice A without explicit author agreement.
 - Do not turn a host capability into a Workmeld component.

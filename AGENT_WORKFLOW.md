@@ -56,6 +56,8 @@ the Author in plain language.
 - Brief, to the point, plain language; explain technical jargon.
 - Questions to the Author — only about product logic, priorities and product
   trade-offs. Purely technical choices are made by the Agent.
+- Direct questions to the Author follow the question format in `AGENT.MD`:
+  analyze, restate, give options with consequences, recommend one.
 - **"Let's think" = discuss first, do not write yet.** Offer 2–3 options with a
   recommendation and questions. A frequent outcome is to defer to
   `docs/BACKLOG.md` with a reason.
