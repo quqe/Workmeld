@@ -1,0 +1,128 @@
+# Review — Agent Pack Alpha (2026-12-25)
+
+> **Date:** 2026-12-25
+> **Reviewer:** one read-only subagent on Kimi K3.1 Pro, variant `max`
+> **Prompt:** `docs/REVIEW_PROMPT.md`
+> **Scope:** commit `10e0559`
+> **Status:** `open`
+
+## Verdict
+
+The documents are usable for a limited alpha run, but do not yet support a
+reproducible Stage 1 and full pilot. Core product boundaries — role-agnostic,
+existing harness, human decides, read/draft first — are broadly consistent.
+
+## Findings
+
+### R1 — major — open
+
+- **Where:** `agent-pack/operating-loop.md`, `agent-pack/work-memory.md`,
+  `agent-pack/templates/nest/README.md`, `agent-pack/OPENCODE_WINDOWS.md`.
+- **Issue:** It is not specified where the nest is created. The workspace root
+  already has a `README.md`, and the nest template also has one. The relationship
+  between `templates/work-memory.md` and the nest files is undefined, despite the
+  "one fact lives in one file" rule.
+- **Fix direction:** define one file map, the exact nest path, and the purpose of
+  each memory template.
+
+### R2 — major — open
+
+- **Where:** `AGENT.MD`, `agent-pack/AGENTS.md`,
+  `agent-pack/templates/nest/profile.md`, `agent-pack/templates/nest/work.md`.
+- **Issue:** Every fact must carry source and status, but name, context, people,
+  boundaries, task stories and current work lack such fields. A file-level status
+  does not replace per-fact provenance.
+- **Fix direction:** define a consistent way to store source, status and
+  confirmation for every fact or semantic block.
+
+### R3 — major — open
+
+- **Where:** `agent-pack/goals.md` (G8),
+  `agent-pack/operating-loop.md`, `CONCEPT.MD` (proactivity).
+- **Issue:** An empty backlog makes G8 unmet, so a task to refill the backlog is
+  created — and the backlog is formally non-empty again. With no gaps, confirmed
+  work or employee tasks, the agent cannot simultaneously keep the backlog
+  non-empty, avoid invention and avoid useless questions.
+- **Fix direction:** allow an empty backlog as a rest state; create new tasks
+  only from a real source.
+
+### R4 — major — open
+
+- **Where:** `agent-pack/adaptive-interview.md`, `agent-pack/AGENTS.md`,
+  `CONCEPT.MD` (memory behavior).
+- **Issue:** The interview simultaneously requires mandatory coverage that "does
+  not" adapt and allows stopping at a sufficient minimum. It also asks to start
+  with a recent task in one place and with broad questions first in another.
+- **Fix direction:** define one first-contact minimum, question order and stop
+  criteria; separate full coverage from the first interview.
+
+### R5 — major — open
+
+- **Where:** `docs/ROADMAP.md`, `CONCEPT.MD` (memory environment discovery),
+  `agent-pack/work-memory.md`, `agent-pack/OPENCODE_WINDOWS.md`.
+- **Issue:** Stage 1 requires a memory-environment discovery and comparison plan.
+  The concept describes it in detail, but the autonomous Agent Pack only says
+  "discover and evaluate"; no common test sample, operations, criteria or
+  evidence recording order.
+- **Fix direction:** make the required plan available inside the autonomous pack;
+  do not consider this part of Stage 1 complete before that.
+
+### R6 — major — open
+
+- **Where:** `CONCEPT.MD` (acquisition and activation, trust and safety),
+  `agent-pack/resources.md`.
+- **Issue:** The activation section requires recording metadata but omits
+  mandatory concept gates: employee approval policy, stronger review for
+  executable resources, isolation, and refusal to run without sufficient control.
+- **Fix direction:** make all activation gates available in the autonomous pack
+  and test them with a dedicated scenario.
+
+### R7 — major — open
+
+- **Where:** `agent-pack/resources.md`, `CONCEPT.MD` (catalog-first discovery),
+  `agent-pack/OPENCODE_WINDOWS.md`, `docs/BACKLOG.md`.
+- **Issue:** Catalog-first discovery is mandatory, but alpha setup defines neither
+  the catalog location/access nor behavior when it is unavailable. The chain
+  "missing skill → catalog → public discovery" breaks; an unavailable catalog
+  cannot be treated as "no suitable entries".
+- **Fix direction:** distinguish "catalog unavailable", "catalog empty" and "no
+  suitable entry" and define safe behavior for each before the pilot.
+
+## Development notes (non-blocking)
+
+- Give first useful help earlier: in `agent-backlog.md`, help is last (T7) after
+  style, tools, capabilities and blockers. Start from the recent task and connect
+  only the checks it needs.
+- Add cross-cutting IDs: explicit chain `function → task → workflow →
+  resource/blocker → change`.
+- Do not make full memory-provider comparison a gate for the first useful
+  workflow; test the fallback on a real task and compare providers after value
+  is demonstrated.
+- Distinguish employee refusal from deferred access: stop repeating access
+  requests after a refusal unless the employee reconsiders.
+- Develop `evaluations.md` through concrete dry-run scenarios: empty nest,
+  contradictory answers, empty backlog, unavailable catalog, action without
+  technical control.
+
+## Open questions for Author
+
+1. What minimum information is required before the first help, and what can be
+   filled later?
+2. May the agent rest with an empty backlog when the nest is current and the
+   employee has not selected new work?
+3. If the curated Catalog is unavailable, is public search allowed after
+   recording a blocker, or should the agent stay with existing capabilities and
+   manual fallback?
+
+## Fix plan
+
+- [ ] R1 — define nest path and memory file map
+- [ ] R2 — per-fact provenance/status in nest templates
+- [ ] R3 — define rest state for empty backlog (needs Author decision)
+- [ ] R4 — align interview minimum, order and stop criteria
+- [ ] R5 — add memory-environment plan to Agent Pack
+- [ ] R6 — add mandatory resource activation gates
+- [ ] R7 — define unavailable-catalog behavior (needs Author decision)
+
+When all findings are closed, move this file to `docs/archive/reviews/` and
+update the status to `closed`.

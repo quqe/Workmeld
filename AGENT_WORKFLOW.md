@@ -21,9 +21,10 @@
   Author decision.
 - **Review exception:** the Author has allowed one read-only review subagent on a
   different model (Kimi K3.1 Pro, max mode) to check project decisions for
-  contradictions and compliance with `CONCEPT.MD`. Prompt:
-  `docs/REVIEW_PROMPT.md`. The reviewer never edits files; the main Agent
-  verifies every finding and decides what to accept.
+  contradictions, compliance with `CONCEPT.MD`, logical links and independent
+  development suggestions. Prompt: `docs/REVIEW_PROMPT.md`. The reviewer never
+  edits files; the main Agent verifies every finding and the Author decides
+  product trade-offs.
 
 ## 1. Roles: Author and Agent
 
@@ -106,7 +107,7 @@ when the pool is exhausted, selects a new one and agrees it.
    archive.
 3. Record durable findings and agreements in the proper owning document; do not
    carry chronology there.
-4. Sync git: commits and push per §7.
+4. Sync git: commits and push per §9.
 5. Briefly summarize to the Author in plain Russian: what was done, what was
    checked, what remains in backlog and which questions await decisions.
 
@@ -142,9 +143,9 @@ when the pool is exhausted, selects a new one and agrees it.
 - **Keep hot documents short.** Overflow moves to topical documents under `docs/`
   with a link from the hot document.
 - **Documentation is updated in the same work block**, as part of Definition of
-  Done (§8).
+  Done (§10).
 - **Archive is not a source of truth.** Outdated material is moved to
-  `docs/archive/`, not silently deleted.
+  `docs/archive/` (local history, gitignored), not silently deleted.
 
 ### Canonical documents
 
@@ -157,18 +158,20 @@ when the pool is exhausted, selects a new one and agrees it.
 | `docs/ROADMAP.md` | Stages and exit gates. |
 | `docs/BACKLOG.md` | Current open and future tasks with context and priority. |
 | `docs/REVIEW_PROMPT.md` | Prompt for the single read-only review subagent. |
+| `docs/reviews/` | Active review results with open findings (dated files, committed). |
 
 If a new document type appears, assign its owner in `AGENT.MD`; other documents
 link to it.
 
 ### Archiving
 
-- Outdated, replaced or closed material is moved to `docs/archive/` and
-  committed, not deleted.
+- Outdated, replaced or closed material is moved to `docs/archive/`, not
+  deleted. `docs/archive/` is local history only: it is gitignored and never
+  committed.
 - An archived document carries a header "Archive, not a source of truth" with a
-  link to the current document; current documents link to the archive as history.
-- When archiving, update links from `README.md`, `AGENT.MD` and navigation so no
-  broken references remain.
+  link to the current document when applicable.
+- When archiving, update links from `README.md`, `AGENT.MD` and navigation so
+  active documents do not point to archived files.
 - Active documents contain current state only.
 
 ## 6. Subagents
@@ -184,20 +187,48 @@ link to it.
 - Subagents do not change Author documents, make product decisions, commit or
   push unless explicitly allowed.
 
-## 7. Git and history
+## 7. Review ritual
+
+A review is run by one read-only subagent on a different model (Kimi K3.1 Pro,
+variant `max`) using `docs/REVIEW_PROMPT.md`. It checks the whole project for
+contradictions, `CONCEPT.MD`/`AGENT.MD` compliance, logical connections and gives
+an independent view with development suggestions. The main Agent verifies every
+finding; product trade-offs are decided by the Author one at a time.
+
+### Result file
+
+- Every review result is saved as a dated file in
+  `docs/reviews/YYYY-MM-DD-<topic>.md` and committed while active.
+- The file records: date, commit scope, reviewer model and prompt, verdict,
+  findings with ID and severity, location, issue, concept reference, status,
+  development notes, open Author questions and the fix plan.
+- Finding statuses: `open`, `in-progress`, `fixed`, `accepted`, `deferred`,
+  `rejected`. `deferred` goes to `docs/BACKLOG.md` with context.
+
+### Working with the review
+
+- Fix or accept findings; update the finding status in the review file as
+  decisions and fixes happen.
+- When no open findings remain, the review is closed: the Author confirms closure
+  and the file is moved to `docs/archive/reviews/` with status `closed`.
+- Archived reviews are history only, are not used as a current source of truth
+  and never enter git (`docs/archive/` is gitignored).
+
+## 8. Git and history
 
 - **Commit after a meaningful step**, in small clear commits.
 - **Push after a work block** (remote checks see only pushed changes; do not
   accumulate local commits).
 - **Author documents** (concept, author plans) are committed only by explicit
   Author command; other files follow the normal rule.
-- **Archive is committed.** Outdated material moves to archive, not deletion.
+- **Archive is local only.** `docs/archive/` is gitignored; outdated material
+  moves there, never deletion and never commit.
 - **Never commit secrets, `.env`, runtime or personal data.** Check
   `.gitignore`; never print secrets in chat, logs, commands or commits.
 - Do not delete the Author's data without confirmation.
 - Commit messages are brief and meaningful.
 
-## 8. Definition of Done
+## 10. Definition of Done
 
 - Logic is agreed with the Author; the Author accepted the result.
 - Owning documents are updated: statuses, `docs/BACKLOG.md`, `CONCEPT.MD` if
@@ -205,9 +236,11 @@ link to it.
 - For behavior changes in the Agent Pack, evaluation cases are added or updated
   where applicable.
 - New durable pitfalls and agreements are recorded in the proper owning document.
-- Changes are committed and pushed per §7; the Author's data is untouched.
+- Changes are committed and pushed per §8; the Author's data is untouched.
+- If a review is active, finding statuses in `docs/reviews/` are current; closed
+  reviews are archived locally.
 
-## 9. Checklists
+## 11. Checklists
 
 **Start of session:** `AGENT.MD` read → needed documents opened by map →
 `git status` checked → pool of 3–5 tasks formed and agreed.
@@ -215,6 +248,10 @@ link to it.
 **Task:** logic plan (what/why/scope/questions) → trade-offs agreed →
 implementation and self-check → outcome in plain words → accepted by Author →
 recorded in owning document → next task.
+
+**Review:** launch one read-only reviewer → save dated result in `docs/reviews/`
+→ verify findings → Author decides product trade-offs → fix and update statuses →
+when no open findings remain, close and move to `docs/archive/reviews/`.
 
 **End of session:** owning documents updated → outdated material archived if any
 → durable findings recorded → checks done → git commit/push → brief Russian

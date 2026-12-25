@@ -112,6 +112,7 @@ are demonstrated:
 | Product meaning, scope, pilot | `CONCEPT.MD` | `CONCEPT.MD` |
 | Invariants, contribution rules | `AGENT.MD` | `AGENT.MD` |
 | Author–agent working process | `AGENT_WORKFLOW.md` | `AGENT_WORKFLOW.md` |
+| Review prompt and active reviews | `docs/REVIEW_PROMPT.md`, `docs/reviews/` | active review file |
 | Stages and exit gates | `docs/ROADMAP.md` | `docs/ROADMAP.md` |
 | Current and future tasks | `docs/BACKLOG.md` | `docs/BACKLOG.md` |
 | Agent Pack behavior | `agent-pack/` | each Agent Pack file |
