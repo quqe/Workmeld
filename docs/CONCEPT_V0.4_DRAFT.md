@@ -649,6 +649,22 @@ ready-made employee methodology + adaptive individual work profile/goals
 employee-owned local-first/open-source memory and BYO models. The question
 "why not Copilot Cowork/Claude Cowork?" must have a concrete answer.
 
+**What incumbents cover vs what ProjAgent proposes (short answer):**
+
+- Copilot Cowork / Claude Cowork / ChatGPT agents cover pieces: work context
+  inside their ecosystem (Microsoft Graph/connectors), task planning/execution,
+  confirmations, computer use, memory/projects, role/plugin customization.
+- They do **not** ship the full ProjAgent concept as one turnkey product:
+  a standalone local-first open-source assistant that starts by interviewing
+  the employee in plain language, builds an individual position/work profile
+  and goals, continuously assesses scope/goal changes, learns arbitrary
+  internal/proprietary tools (desktop Outlook, Planograph) without a
+  prebuilt connector catalog, works like a specific-position colleague with
+  risk-classified dialogue, and keeps employee-owned portable memory across
+  any company stack. Incumbents require ecosystem choice/admin setup and
+  cover mainly their own suites; "role assistant" is their direction, so the
+  concept must be demonstrated concretely, not assumed as a permanent gap.
+
 **Whitespace / differentiation for ProjAgent:**
 
 - installable **local-first open-source personal work assistant** with
