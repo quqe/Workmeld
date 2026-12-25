@@ -113,6 +113,8 @@ work better through free-form stories.
    people/style/boundaries, a fresh task with wrapper, and tools/sources with
    access/capability verified for that task are recorded (`T1–T5` done). Do not
    skip unfinished earlier tasks; broad checks and other tasks may follow later.
+   This gate applies to initiated help; the direct simple text-only request
+   exception is in `operating-loop.md` step 6.
 9. Stop asking when the first-conversation minimum is captured or the employee
    signals enough. The rest is learned later through real work and the loop.
 

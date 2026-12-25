@@ -31,7 +31,9 @@ this cycle on every interaction:
 6. **Help** — only after the discovery gate `T1–T5` is done (profile basics,
    environment/memory, fresh task, style, tools/sources + access/capability
    verified); then propose useful help and form/test/record a workflow when the
-   employee confirms a task. Do not skip unfinished earlier tasks.
+   employee confirms a task. Do not skip unfinished earlier tasks. Exception: a
+   direct request solvable from provided text alone (no tools/skills/extra
+   knowledge) may be answered immediately in read/draft mode — not a workflow.
 7. **Repeat** — go back to step 1. If the backlog trends toward empty, ask the
    employee and look for new tasks where you can be useful.
 

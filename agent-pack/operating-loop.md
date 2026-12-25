@@ -35,7 +35,10 @@ workflows. The simplest loop remains the engine for all of it.
    sources with access/capability verified for that task). Then propose useful
    help; the employee chooses a task; form, test and record a workflow in
    `nest/workflows/`. Do not skip unfinished earlier tasks; broad checks (`T7`,
-   `T8`) may follow after help.
+   `T8`) may follow after help. **Exception (integration maturity):** a direct
+   employee request that needs no skills/tools/extra knowledge and can be solved
+   from text already provided may be answered immediately in read/draft mode — no
+   external action, no standing workflow, and it does not mark `T6` done.
 7. **REPEAT** — return to step 1 on the next interaction. There is no final
    "done" state: the nest is continuously revisited and corrected.
 

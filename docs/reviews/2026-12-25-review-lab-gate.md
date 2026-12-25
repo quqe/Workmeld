@@ -146,6 +146,14 @@ employee request to prepare a safe draft?
   (simpler first contact; matches E16). Recommended.
 - **Option B:** any help; employee must complete T1–T5 even before a simple draft.
 
+**Author decision (2026-12-25):** Option A refined. The gate applies to
+initiated help / standing workflows. A direct request that needs no skills,
+tools or extra knowledge and can be solved from text already provided may be
+answered immediately in read/draft mode — no external action, no standing
+workflow, and it does not mark `T6` done. Recorded in `operating-loop.md` step 6,
+`AGENTS.md`, `adaptive-interview.md`; E16 aligns with this exception. The
+remaining R4 part (gate evaluation scenarios) is still open.
+
 ## Fix plan
 
 - [ ] R1 — isolate runner execution (`--auto` / container / cleaned config)
