@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|---|---|
 | `T0` | `setup` | Create nest skeleton | `nest/` | Establish the workspace before filling | Copy the rest of `templates/nest/` files and folders into `nest/`, including `file-permissions.md` | `pending` | `loop bootstrap` |
 | `T1` | `G1` | Fill basic profile | `profile.md` | Know who the employee is | Introductions: name, role, context | `pending` | `goal G1` |
-| `T2` | `G3` | Announce and analyze environment, choose memory | `environment.md` | Know where/how the agent works and where memory lives | Tell the employee first, then run `memory-environment.md` checks | `pending` | `goal G3` |
+| `T2` | `G3` | Announce and analyze environment, choose memory | `environment.md` | Know where/how the agent works and where memory lives | Tell the employee first; check for a memory provider; if found, ask briefly whether to use it; otherwise Markdown + search | `pending` | `goal G3` |
 | `T3` | `G2` | Collect a fresh task story | `work.md` | Understand real work concretely | Ask for a recent task and build its wrapper | `pending` | `goal G2` |
 | `T4` | `G1` | Choose or confirm support style | `profile.md` | Calibrate interaction | Ask preference / suggest based on experience | `pending` | `goal G1` |
 | `T5` | `G3` | Identify tools and sources for the work | `environment.md` | Help must rely on real tools, not guesses | Ask which tools/sources are used and for what; verify authorized access/capability needed for the fresh task | `pending` | `goal G3` |

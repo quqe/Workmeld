@@ -108,9 +108,10 @@ demonstrated personal value.
       environment check; connect only the checks that task needs.
 - [x] Add cross-cutting IDs linking `function → task → workflow → resource/blocker
       → change` in the nest templates.
-- [ ] Verify staged memory-provider comparison: validate Markdown + CLI fallback
-      on a real task first; run full provider comparison only after demonstrated
-      value (`memory-environment.md` already describes the staged approach).
+- [x] Simplify memory-provider choice: use an existing provider if the employee
+      approves (one short question), otherwise Markdown + CLI search; no
+      comparison or experiments; minimal availability check with blocker +
+      Markdown fallback if the provider is unavailable (`memory-environment.md`).
 - [ ] Verify declined vs deferred handling: `declined` is not re-asked until the
       employee reconsiders; `deferred` has a follow-up date or condition
       (`settings.md`, `templates/nest/blockers.md`).

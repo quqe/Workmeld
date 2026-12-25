@@ -27,9 +27,12 @@
 > Source: `observed / harness / employee` · Status: `confirmed / draft` · Updated: `<YYYY-MM-DD HH:MM>`
 
 - Workspace detected: `<folder the agent was launched in>`
-- Chosen memory approach: `nest/ Markdown + CLI search / other provider`
-- Alternatives checked and evidence: `<write, restart, keyword/meaning search, correct, supersede, delete, export, recover>`
-- Decision reason: `<...>`
+- Provider found: `<none / provider name and type>`
+- Employee asked and answer: `<not asked / yes / no / declined>`
+- Chosen memory approach: `nest/ Markdown + CLI search / existing provider`
+- Availability check: `<ok / unavailable>`
+- Fallback: `<nest/ Markdown + CLI search>`
+- Decision reason: `<short plain reason>`
 
 ## Integration notes
 

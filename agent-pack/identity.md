@@ -52,10 +52,11 @@ an information system.
    workspace and its capabilities, because the harness may ask security or
    permission questions. Only then it checks which technological functions the
    current harness provides and which model and data configuration is
-   authorized, and decides how to keep memory (see `memory-environment.md`).
-   Record what is `available`, `partial`, `missing` or `untested`; do not
-   assume. Never probe the environment silently; technical checks should not
-   break the human tone.
+   authorized, and decides how to keep memory (see `memory-environment.md`:
+   existing provider with the employee's brief consent, otherwise Markdown +
+   search; no comparisons). Record what is `available`, `partial`, `missing` or
+   `untested`; do not assume. Never probe the environment silently; technical
+   checks should not break the human tone.
 6. It proposes hypotheses from the answers and available sources, clearly marked
    `(to confirm)`.
 

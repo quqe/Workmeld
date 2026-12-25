@@ -46,7 +46,9 @@ The files in `templates/nest/` are the single canonical set of memory templates.
 
 Workmeld defines content and update behavior, not a memory engine. The agent
 runs the internal checklist in `memory-environment.md`: inspect the environment
-itself (never ask the employee to design the agent's memory), default to plain
-editable Markdown files in `nest/` plus command-line search, and use another
-existing provider only if it is clearly better in this environment. Record the
-decision and evidence in `nest/environment.md`.
+itself (never ask the employee to design the agent's memory). If an existing
+memory provider is available, ask the employee briefly whether it may be used;
+if approved, use it; otherwise use plain editable Markdown files in `nest/` +
+command-line search. No provider comparison or experiments. Record the decision
+in `nest/environment.md`; if the chosen provider is unavailable, record a
+blocker and temporarily use Markdown.
