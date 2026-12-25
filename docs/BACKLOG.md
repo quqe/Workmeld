@@ -20,9 +20,6 @@ demonstrated personal value.
 
 ## P0 — Adaptive Agent Pack v0
 
-- [ ] Create the initial Workmeld Catalog repository structure for resource
-      references, functions, source versions, licenses, requirements, review
-      status and evaluation results; do not install entire role packs by default.
 - [ ] Expand `agent-pack/evaluations.md` with concrete dry-run scenarios for the
       remaining staging cases: title/work mismatch, mixed duties, new recurring
       duty, stale/incorrect memory, `(to confirm)` gaps, irrelevant/popular

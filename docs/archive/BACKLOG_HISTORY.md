@@ -56,6 +56,9 @@
 - **Agent Pack change/version conventions** — done: `agent-pack/VERSION` (`0.1.0`),
   `agent-pack/CHANGELOG.md`, versioning rules in `agent-pack/README.md`;
   `AGENT_WORKFLOW.md` Definition of Done updated.
+- **Initial Workmeld Catalog repository structure** — done: `workmeld-catalog/`
+  skeleton (`README.md`, `schema.md`, `templates/entry.md`, `index.md`,
+  `entries/`, `evidence/`); entries intentionally not populated yet.
 
 ### Alpha review follow-ups (2026-12-25)
 
