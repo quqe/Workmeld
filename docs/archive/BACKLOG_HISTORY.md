@@ -53,6 +53,9 @@
 - **User-specific workflow template and quality checklist** — done:
   `workflows.md`, `templates/workflow.md`, `templates/nest/workflows/`.
 - **Continuous-adaptation loop** — done: `adaptation.md`.
+- **Agent Pack change/version conventions** — done: `agent-pack/VERSION` (`0.1.0`),
+  `agent-pack/CHANGELOG.md`, versioning rules in `agent-pack/README.md`;
+  `AGENT_WORKFLOW.md` Definition of Done updated.
 
 ### Alpha review follow-ups (2026-12-25)
 

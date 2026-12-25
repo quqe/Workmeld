@@ -1,7 +1,17 @@
-# Workmeld Agent Pack v0 (Alpha)
+# Workmeld Agent Pack v0 (Alpha) — 0.1.0
 
-> **Status:** alpha skeleton, 2026-12-25.
+> **Status:** alpha skeleton, 2026-12-25. **Version:** `0.1.0` (`VERSION`).
 > **Canonical product definition:** [`CONCEPT.MD`](../CONCEPT.MD).
+
+## Versioning
+
+- `VERSION` holds the current version (`0.x.y` during alpha; `1.0.0` after a
+  successful pilot).
+- Every meaningful behavior change bumps the version and gets a dated entry in
+  `CHANGELOG.md`: new behavior/loop/goals → minor bump; wording-only fix → patch
+  bump.
+- To relate feedback from a test run to the docs, record the version used in the
+  test notes.
 
 Workmeld Agent Pack is the product: instructions that help a general agent in an
 existing harness become a colleague-helper for a specific employee's real work.

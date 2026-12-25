@@ -241,7 +241,8 @@ finding; product trade-offs are decided by the Author one at a time.
 - Owning documents are updated: statuses, `docs/BACKLOG.md`, `CONCEPT.MD` if
   needed.
 - For behavior changes in the Agent Pack, evaluation cases are added or updated
-  where applicable.
+  where applicable; `agent-pack/VERSION` is bumped and `agent-pack/CHANGELOG.md`
+  gets a dated entry.
 - New durable pitfalls and agreements are recorded in the proper owning document.
 - Changes are committed and pushed per §8; the Author's data is untouched.
 - If a review is active, finding statuses in `docs/reviews/` are current; closed
