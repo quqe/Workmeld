@@ -25,7 +25,7 @@
 | Layer | Choice | Rationale | Alternatives (why not) |
 |---|---|---|---|
 | **Core / daemon** | **TypeScript + Bun** (1.x), HTTP — **Hono**, schemas — **zod**, streaming — SSE | Like OpenCode: fast startup, built-in `bun:sqlite`, single-binary compilation for macOS/Windows/Linux, good TS types | Node LTS (slower, harder single-binary builds); Python monolith (harder UI and desktop packaging); Go/Rust (slower development, poorer agent ecosystem) |
-| **Storage** | **SQLite (WAL)** + **FTS5** + `sqlite-vec` (later) + files in a workspace + git for artifacts | Single user, local, no external services; raw files and Markdown artifacts stay with the user | Separate vector DB (Chroma/Qdrant) — overengineering for a single user; PostgreSQL — extra service for desktop |
+| **Storage** | **SQLite (WAL)** + **FTS5** + `sqlite-vec` (later) + files in a workspace + git for artifacts; **graph-shaped domain model** on SQLite (ADR-0002) | Single user, local, no external services; raw files and Markdown artifacts stay with the user; graph of entities/relations with temporal facts and provenance | Separate vector DB (Chroma/Qdrant) — overengineering for a single user; PostgreSQL — extra service for desktop; separate graph DB (see ADR-0002) |
 | **Data access** | `bun:sqlite` + **Drizzle ORM** and SQL migrations | Typed schemas and migrations; simple evolution of project memory | "Raw SQL everywhere" — faster to start, more manual type work |
 | **LLM layer** | **Vercel AI SDK**; OpenAI-compatible provider presets: **OpenAI, DeepSeek, Ollama** | Unified streaming, tool calling, structured output (zod); switch models with one setting | Hand-rolled provider layer — slower; LangChain/LangGraph — extra magic and dependency on someone else's architecture |
 | **Agent / skills** | Thin custom **skill runner**: `SKILL.md` + JSON Schema/zod + deterministic scripts + `evals/` | Control over every step, citations, approvals, and audit; "ironclad" skills | Ready-made agent frameworks — do not provide the required guarantees and transparency |
@@ -56,6 +56,10 @@ evals/           # PM-Bench, reference transcripts, metrics
 docs/            # CONCEPT, STACK, ADR, specifications
 docker-compose.yml
 ```
+
+> **ADR-0002 (2026-12-25):** graph-shaped knowledge model on SQLite for the
+> local-first MVP (PostgreSQL for future team/server mode); details in
+> [`docs/ADR-0002-GRAPH-STORAGE.md`](./ADR-0002-GRAPH-STORAGE.md).
 
 **Data flow (conceptual):**
 

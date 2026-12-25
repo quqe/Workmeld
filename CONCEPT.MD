@@ -1,13 +1,23 @@
 # ProjAgent — Concept
 
-> **Status:** Draft v0.2 for author review — December 18, 2026
+> **Status:** v0.2 (December 18, 2026) — **partially superseded on December 25,
+> 2026 by author decisions.** The product has moved from chat-first to a
+> **calendar-first cockpit and project harness**, with an agent-first internal
+> planner, graph-shaped memory and skills/MCP integrations. Where this document
+> conflicts with [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md)
+> and the decisions in [`AGENT.MD`](./AGENT.MD) (especially the "chat-first",
+> "not a tracker / no Gantt/Kanban" and "calendar connector later" statements),
+> **v0.3 wins**; the affected passages below are marked as revised.
 >
-> This document is the product and system concept of ProjAgent. Implementation and
-> detailed specs follow it iteratively; whenever code and concept diverge, the
-> difference is discussed and resolved explicitly.
+> This document remains the product and system concept baseline: implementation
+> and detailed specs follow it iteratively; whenever code and concept diverge,
+> the difference is discussed and resolved explicitly.
 >
 > Related documents: [`README.md`](./README.md), [`AGENT.MD`](./AGENT.MD),
-> [`docs/STACK.md`](./docs/STACK.md) (ADR-0001), [`docs/BACKLOG.md`](./docs/BACKLOG.md).
+> [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md),
+> [`docs/STACK.md`](./docs/STACK.md) (ADR-0001),
+> [`docs/ADR-0002-GRAPH-STORAGE.md`](./docs/ADR-0002-GRAPH-STORAGE.md),
+> [`docs/BACKLOG.md`](./docs/BACKLOG.md).
 
 ---
 
@@ -15,13 +25,15 @@
 
 ### What is it?
 
-ProjAgent is an open-source, chat-first **AI assistant for project managers** —
-"OpenCode for project managers". You talk to it about a project as you would
-with a colleague; behind the chat it listens to your meetings, remembers the
-project, keeps a living **Project Vector**, tracks **decisions** and
-**commitments**, reminds you about promises, and produces **minutes, briefs and
-status reports** with links to sources. It sits on top of the tools you already
-use and does not replace your tracker.
+ProjAgent is an open-source, **calendar-first project cockpit and project
+harness for project managers** — an agent-native workspace with a calendar,
+agent-first internal plan, meeting and people memory. It connects the tools you
+already use (Microsoft Outlook first, plus other systems via API skills and MCP
+servers), remembers the project as a graph, keeps a living **Project Vector**,
+tracks **decisions** and **commitments**, prepares you for meetings, and
+produces **minutes, briefs and status reports** with links to sources. It sits
+on top of your existing tools and does not replace your enterprise tracker or
+MS Project.
 
 ### Why does it exist?
 
@@ -70,10 +82,12 @@ project memory and evidence.
 
 ### How does it work?
 
-- **Chat is the control surface; skills are the hands.** A skill is a versioned
+- **The cockpit is the control surface; the agent and skills are the engine.**
+  The primary surface is a calendar-first cockpit (calendar, projects,
+  meetings, people) with an embedded copilot/chat. A skill is a versioned
   package with a contract, deterministic scripts where possible, LLM steps where
-  needed, and tests. The assistant chooses skills, but every step is recorded and
-  validated.
+  needed, and tests. External systems connect via API skills or MCP servers.
+  Every step is recorded and validated.
 - **Memory has three layers.** Raw sources (audio, transcripts, documents) are
   kept verbatim; an append-only event log stores atomic facts (decisions,
   commitments, risks, updates); views (Project Vector, ledgers, briefs, reports)
@@ -92,8 +106,14 @@ project memory and evidence.
 - **Local-first and model-agnostic.** Data lives in a local workspace (SQLite +
   files); models are OpenAI-compatible presets (OpenAI, DeepSeek, Ollama);
   transcription runs locally via the ASR worker or optionally in the cloud.
-- **Not a tracker.** There are no boards or Gantt charts; optional connectors to
-  calendars, trackers and other tools come later.
+- **Own agent-first planner, not an enterprise PPM replacement (revised
+  2026-12-25).** The product includes an internal MS Project/Gantt-like planner
+  (activities, dependencies, milestones, resources) that the agent maintains;
+  the PM mostly views Gantt↔Kanban/resources and rarely edits manually. It has
+  an internal calendar synchronized with Outlook/Google, where publication of
+  events/invitations is confirmed by the user (calendar safety mechanism). It
+  is not a replacement for enterprise trackers or MS Project; integrations come
+  via API skills and MCP.
 
 The detailed answers are in the chapters below: product and principles
 (chapters 1 and 5), memory (chapter 3), skills (chapter 4), system mechanisms
@@ -131,22 +151,29 @@ future team and on-prem mode (chapter 10).
 
 **Tagline:** *The open-source project management agent.*
 
-**One-liner:** an open assistant you discuss projects with and make decisions with:
-it listens to meetings, remembers the project, keeps its vector, and turns
-conversations into artifacts and actions.
+**One-liner (revised 2026-12-25):** a calendar-first project cockpit and project
+harness: it remembers the project as a graph, maintains an agent-first internal
+plan and calendar, prepares you for meetings, and connects external systems via
+skills and MCP.
 
 ### 1.1. What ProjAgent is
 
-ProjAgent is an open-source, chat-first **agent harness for project managers** — in
-the spirit of OpenCode for developers: a model-agnostic runtime with "ironclad"
-skills, memory, permissions and triggers, applied to project management.
+ProjAgent is an open-source, **calendar-first project cockpit and project harness
+for project managers** — agent-native in the spirit of OpenCode for developers: a
+model-agnostic runtime with "ironclad" skills, graph memory, permissions and
+triggers, applied to project management.
 
 It is built around a simple idea: a project manager should not have to remember
-everything, assemble reports by hand, or chase their own promises. Instead, they
-talk to ProjAgent about a project, and the harness:
+everything, assemble reports by hand, or chase their own promises. The cockpit
+puts the calendar, projects, meetings and people first, with an embedded agent:
 
+- gives the PM a **calendar-first cockpit** with an internal planning calendar
+  and controlled publishing to Outlook/Google (agent proposes → user confirms);
+- maintains an **agent-first internal planner** (MS Project/Gantt-like:
+  activities, dependencies, milestones, resources) with Gantt↔Kanban views the
+  PM mostly reads and rarely edits manually;
 - captures meetings (online or in person) and turns them into structured memory;
-- keeps a **living project memory** without forcing any document format;
+- keeps a **living project memory** as a graph without forcing any document format;
 - maintains the **Project Vector** — where the project is heading, what matters now,
   and what can wait;
 - tracks **commitments** (promises made in meetings) and reminds about them;
@@ -154,12 +181,19 @@ talk to ProjAgent about a project, and the harness:
   user's templates;
 - answers questions about the project with **source citations**, never inventing
   facts;
-- asks for **human approval** before any external action.
+- asks for **human approval** before any external action;
+- connects external systems (Outlook first, plus other information systems) via
+  **API skills and MCP**.
 
 ### 1.2. What ProjAgent is not
 
-- **Not a tracker.** No built-in kanban, boards, backlogs or Gantt charts.
-  Integrations with trackers are optional connectors, never a requirement.
+- **Not an enterprise PPM or tracker replacement (revised 2026-12-25).** It has
+  its own agent-first lightweight planner (activities, dependencies, milestones,
+  resources, Gantt↔Kanban views), but does not aim to replicate full MS Project
+  scheduling/EVM or replace corporate trackers; integrations are via API skills
+  and MCP.
+- **Not chat-only (revised 2026-12-25).** Chat/copilot is embedded across the
+  calendar-first cockpit, not the sole control surface.
 - **Not just a meeting note-taker.** Meetings are one input; the product is the
   project's memory and operating layer.
 - **Not a methodology.** It does not force PMBOK, PRINCE2 or Agile rituals; it
@@ -186,12 +220,14 @@ talk to ProjAgent about a project, and the harness:
 ### 1.4. Core loop and design principles
 
 ```
-Capture → Structure → Remember → Recall → Prepare / Remind → Artifact → Follow-up
+Capture → Structure → Remember → Plan → Prepare / Publish → Follow-up
 ```
 
-1. **Chat is the control surface; proactivity is the value.** The pain of "I
-   forgot what I promised" is not solved by a chat you must remember to open.
-   Background scheduling, reminders and briefs are first-class.
+1. **Cockpit-first, proactivity is the value (revised 2026-12-25).** The PM's
+   home is the calendar-first cockpit; the agent works inside it and proactively
+   prepares briefs, plans and reminders. The pain of "I forgot what I promised"
+   is not solved by a chat you must remember to open; background scheduling,
+   reminders and briefs are first-class.
 2. **Unified project memory without imposed formats.** Raw sources → append-only
    events → derived views. The user never maintains structure; corrections happen
    through chat.
@@ -720,7 +756,8 @@ coverage. Skills are versioned; runs record the exact skill version and model.
   new snapshot.
 - **`morning-brief`** default schedule: 08:30 local time (configurable). Content:
   promises due today/overdue, decisions waiting for the user, today's meetings
-  with prep links (calendar connector later), what changed since yesterday.
+  with prep links (the calendar is core in the v0.3 direction), what changed
+  since yesterday.
 - **`pre-meeting-brief`** is available manually in MVP ("prepare me for a meeting
   with X / about Y"); automatic trigger from the calendar connector is later.
 - **`status-report`** has built-in team and leadership templates; RAG status must
@@ -994,19 +1031,27 @@ and navigation depth. Every action gives immediate feedback; long-running work
 (transcription, report generation) shows meaningful progress without blocking
 the user. Individuality stays subtle; recognizability and intuitive patterns come
 first. Visual language: clean, modern, light and dark themes, generous spacing,
-one accent color, no visual noise. The chat is the center, but artifacts and the
-Project Vector are first-class destinations.
+one accent color, no visual noise. **Revised 2026-12-25:** the calendar-first
+cockpit is the center (calendar home, projects Gantt↔Kanban, meetings, people/
+resources); the copilot/chat is embedded across views, and artifacts/Project
+Vector are first-class destinations. See `docs/CONCEPT_V0.3_DRAFT.md` §7.
 
 ### 7.2. Main shell and information architecture
 
-- **Sidebar:** projects list (with unread/review indicators), chat sessions per
-  project, Inbox, global actions (new project, capture meeting).
-- **Primary workspace:** chat for the selected project, with an artifact panel
-  that opens minutes, Project Vector, briefs, reports and source transcripts.
+> **Revised 2026-12-25:** the v0.2 chat-centric shell is superseded by the
+> calendar-first cockpit IA in `docs/CONCEPT_V0.3_DRAFT.md` §7.
+
+- **Sidebar:** projects list (with unread/review indicators), calendar,
+  meetings archive, people/resources, signals inbox, approvals; global actions
+  (new project, capture meeting).
+- **Primary workspace:** calendar home with internal planning items, external
+  events and sync states; project workspace with Gantt↔Kanban toggle and
+  resources; embedded copilot panel available from any view.
 - **Top bar:** project switcher (`@project`), quick "Meeting" capture button,
   search across project memory, notifications/reminders badge, settings.
-- **No boards, no task lists, no Gantt.** Project state is read through chat,
-  Project Vector, and artifacts.
+- **Projects and planner (revised 2026-12-25):** projects have Gantt↔Kanban
+  views on the same agent-maintained activities (dependencies, milestones,
+  resources), plus a people/resources view and meeting archive with transcripts.
 
 ### 7.3. Key screens
 
@@ -1477,8 +1522,10 @@ wedge 4/10; implementation complexity 7/10.
 ### 13.3. Resolved decisions
 
 - Name: **ProjAgent**; license: **Apache-2.0**; repo `quqe/projagent`.
-- Positioning: open-source chat-first agent harness for PMs; not a tracker or
-  note-taker; "OpenCode for PM".
+- Positioning (revised 2026-12-25): open-source **calendar-first project cockpit
+  and project harness** for PMs; agent-first internal planner, graph memory,
+  skills/MCP integrations; not an enterprise tracker replacement or just a
+  note-taker.
 - Core loop and MVP vertical slice as defined in chapter 14.
 - Stack: TypeScript + Bun + Hono + zod + Drizzle/SQLite; React + Vite + Tailwind
   + shadcn/ui; Python ASR worker; Vercel AI SDK; OpenAI/DeepSeek/Ollama presets;
@@ -1492,6 +1539,13 @@ wedge 4/10; implementation complexity 7/10.
 ---
 
 ## 14. Roadmap and MVP scope
+
+> **Status (revised 2026-12-25):** this v0.2 roadmap/MVP scope is under revision.
+> The confirmed v0.3 direction (calendar-first cockpit, agent-first planner,
+> graph memory, skills/MCP harness, thin vertical slice used to test
+> rationality) is in [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md)
+> §9.5 and §12. The scope below is retained as the v0.2 baseline until the v0.3
+> plan is agreed.
 
 ### 14.1. MVP scope (in / out)
 
@@ -1513,13 +1567,17 @@ wedge 4/10; implementation complexity 7/10.
 - approval queue + audit log; privacy scopes (project/private/inbox); backup and
   export.
 
-**Out of scope for MVP:**
+**Out of scope for MVP (v0.2 baseline; revised by v0.3 direction):**
 
-- own tracker/boards/Gantt; meeting bot joining calls; mobile app; multi-user
-  collaboration/accounts; calendar/email/tracker connectors; automatic pre-meeting
-  triggers; global portfolio chat; docx/PDF export; third-party skill
-  marketplace; remote/team server; monetization/cloud hosting. Team collaboration
-  and the on-prem container server are future features described in chapter 10.
+- ~~own tracker/boards/Gantt; calendar connectors~~ → *superseded 2026-12-25:*
+  the v0.3 slice includes an agent-first internal planner (Gantt↔Kanban views)
+  and internal calendar with controlled Outlook publishing;
+- meeting bot joining calls; mobile app; multi-user collaboration/accounts;
+  email/tracker connectors (read-only ingestion is a later slice); automatic
+  pre-meeting triggers; global portfolio chat; docx/PDF export; third-party
+  skill marketplace; remote/team server; monetization/cloud hosting. Team
+  collaboration and the on-prem container server are future features described
+  in chapter 10.
 
 ### 14.2. Roadmap
 

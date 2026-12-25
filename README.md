@@ -4,9 +4,9 @@
 
 *ProjAgent = project + agent.*
 
-ProjAgent is a chat-first assistant that listens to your meetings, remembers your project, and helps you make and keep decisions. Talk to it about a project — it keeps the context, reminds you where the project is heading, and turns conversations into minutes, briefs, status reports and reminders in whatever format you need.
+ProjAgent is an open-source, calendar-first project cockpit and project harness for project managers. It connects your projects, people, meetings, email, chats and recordings into one memory graph; keeps an agent-first internal plan and calendar; prepares you for meetings; and publishes confirmed events/invitations to Outlook/Google. Chat/copilot is embedded across the cockpit.
 
-> **Status:** concept / pre-MVP (December 2026). No working code yet.
+> **Status:** concept / pre-MVP (December 2026). Walking skeleton exists; v0.3 direction is being developed in [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md).
 
 ## The problem
 
@@ -20,35 +20,35 @@ Project managers in large companies live in meetings, but the memory of those me
 
 ## The idea
 
-ProjAgent is to project management what a coding-agent harness is to software development: a model-agnostic runtime with reliable skills, memory and permissions.
+ProjAgent is a **project harness for project managers**: a calendar-first cockpit with an embedded agent, a graph-shaped project memory, an agent-first internal planner (MS Project/Gantt-like with Gantt↔Kanban views), and pluggable integrations via API skills and MCP. It sits on top of the tools you already use (Microsoft Outlook first, plus other information systems) and does not replace your enterprise tracker or MS Project.
 
-You talk to ProjAgent like a colleague. Each chat is scoped to a project. Behind the chat:
-
-- **Capture & transcription** — records or imports meetings (online and in-person), transcribes with speaker diarization and timestamps, locally or in the cloud.
-- **Unified project memory** — ingests transcripts, notes, documents, emails and files; stores raw sources, an append-only event log and derived views. You never have to fit a format.
-- **Project Vector** — a living one-page state of the project: goal, focus (now / next / later / not now), decisions, open questions, people and responsibilities, risks, and what changed since the last meeting.
-- **Commitments ledger** — every "I will do X by Friday", with owner, due date, source and status; nudges and follow-ups so nothing said in a meeting is forgotten.
-- **PM artifacts** — meeting minutes, pre-meeting one-pagers, morning briefs, and status reports for the team and leadership, in your templates.
-- **Ironclad skills** — versioned, testable skill packages with deterministic steps, output schemas and evaluations, plus source citations and human approval for any external action.
+- **Calendar-first cockpit** — internal planning calendar with controlled publishing to Outlook/Google: the agent proposes, the user confirms, only then do events/invitations go out (calendar safety mechanism).
+- **Agent-first planner** — activities, dependencies, milestones and resources maintained by the agent; the PM mostly views Gantt↔Kanban/resources and occasionally edits manually.
+- **Graph-shaped memory** — raw sources, temporal facts, typed relations and provenance; Project Vector, decisions, commitments and risks; GrayMatter-like retrieval/checkpoints.
+- **Meeting orchestration** — pre-meeting briefs, agenda/invite drafts, meeting rationality advice, transcript capture and follow-up.
+- **Inputs** — meetings/recordings/transcripts, email, messengers, documents; everything linked to projects, people and artifacts.
+- **Ironclad skills + MCP** — versioned, testable skill packages with citations, approvals and audit; external systems connect through API skills or MCP servers.
 
 ## What ProjAgent is not
 
-- Not a tracker, board or Gantt chart.
+- Not an enterprise PPM or tracker replacement — it has its own lightweight agent-first planner and integrates with external systems.
+- Not chat-only — the calendar-first cockpit is the primary surface; chat/copilot is embedded.
 - Not just another meeting note-taker.
 - Not a rigid methodology or document format.
 - Not locked to a model, cloud or vendor.
 - Not an autonomous agent that sends or changes things without your approval.
 
-## MVP scenario
+## Draft first slice (v0.3, to be refined)
 
-Upload or record a weekly sync → get minutes with decisions, commitments and timestamps → the Project Vector updates → ask "who owns X?", "what did we decide about Y?", "what matters now?" → receive a reminder for a promise you made → get a one-pager before the next meeting.
+One PM, one real project, local-first: graph memory + transcript ingestion → agent-first internal plan with read-mostly Gantt↔Kanban → internal calendar + Outlook read (ICS/mock fallback) → pre-meeting brief → draft invitation → approve → publish to Outlook → transcript → decisions/commitments/risks in memory. See [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md) §9.5 and §12.
 
 ## Docs
 
-- [`CONCEPT.MD`](./CONCEPT.MD) — full concept: market, product, architecture, MVP, roadmap.
-- [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md) — working draft: calendar-first PM cockpit direction (for author discussion).
-- [`AGENT.MD`](./AGENT.MD) — working notes and invariants for AI agents and maintainers.
+- [`CONCEPT.MD`](./CONCEPT.MD) — concept v0.2 baseline (conflicting parts superseded by v0.3 decisions).
+- [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md) — working v0.3 concept: calendar-first cockpit, agent-first planner, memory graph, market, rationality assessment, draft slices.
+- [`AGENT.MD`](./AGENT.MD) — working notes, invariants and decisions for AI agents and maintainers.
 - [`docs/STACK.md`](./docs/STACK.md) — technical stack and architecture decisions (ADR-0001).
+- [`docs/ADR-0002-GRAPH-STORAGE.md`](./docs/ADR-0002-GRAPH-STORAGE.md) — graph-shaped model on SQLite (ADR-0002).
 - [`docs/BACKLOG.md`](./docs/BACKLOG.md) — task backlog and launch checklist.
 
 ## Roadmap (high level)

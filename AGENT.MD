@@ -8,20 +8,23 @@
 
 ## 1. Project overview
 
-- **ProjAgent** (project + agent; also reads as "pro agent") — an open-source, chat-first agent harness for project managers, "OpenCode for PM".
-- Essence: an assistant you discuss projects with and make decisions with; it listens to meetings, remembers the project, keeps its vector, and turns conversations into artifacts and actions.
-- **Status:** concept; no code yet.
-- **Documents:** `README.md` (overview), `CONCEPT.MD` (full concept v0.2: market, product, architecture, MVP, roadmap), `docs/CONCEPT_V0.3_DRAFT.md` (working draft: calendar-first PM cockpit direction, pending author decisions), `docs/STACK.md` (ADR-0001: technical stack and architecture decisions), `docs/BACKLOG.md` (task backlog).
+- **ProjAgent** (project + agent; also reads as "pro agent") — an open-source, calendar-first project cockpit and project harness for project managers, "agent harness for PM".
+- Essence: a cockpit (calendar, projects, meetings, people) with an embedded agent that remembers the project as a graph, maintains an agent-first internal plan, prepares the PM for meetings, and connects external systems via skills/API and MCP.
+- **Status:** concept; walking skeleton exists; v0.3 direction being developed (no new code yet).
+- **Documents:** `README.md` (overview), `CONCEPT.MD` (concept v0.2 — conflicting parts superseded by v0.3 decisions), `docs/CONCEPT_V0.3_DRAFT.md` (working v0.3 concept: calendar-first cockpit, planner, memory, integrations, rationality assessment, draft slices), `docs/STACK.md` (ADR-0001: stack/architecture), `docs/ADR-0002-GRAPH-STORAGE.md` (graph-shaped model on SQLite), `docs/BACKLOG.md` (task backlog).
 - **Author's goals:** a useful open tool + professional recognition; not monetization.
-- **Audience:** project managers at large companies (not necessarily IT); geography — worldwide, English-first.
+- **Audience:** project managers at large companies broadly — **not IT-only**; IT infrastructure projects are the first design scenario, not a product limitation. Geography — worldwide, English-first.
 - **Adoption model:** individual-first (a PM can start alone, without a company-wide rollout).
 
 ---
 
 ## 2. Invariants (do not change without an explicit author decision)
 
-- **Chat-first.** The main entry point is a chat with project selection (a session is bound to a project, `@project`, global mode). Not a "list of projects and tasks" and not boards.
-- **Not a tracker.** No built-in kanban/Gantt/backlogs; tracker integrations are optional connectors only.
+- **Cockpit-first, not chat-first (author decision 2026-12-25).** The primary surface is a calendar-first cockpit with an embedded copilot/chat; chat is not the only control surface. The v0.2 chat-first invariant is retired.
+- **Agent-first internal planner (author decision 2026-12-25).** The product has its own MS Project/Gantt-like planner (activities, dependencies, milestones, resources). The agent creates/maintains the plan; the PM mostly views it (Gantt↔Kanban/resources) and occasionally edits manually with minimal functionality. Not an enterprise PPM/tracker replacement; external systems connect via skills/API and MCP.
+- **Calendar safety mechanism (author decision 2026-12-25).** Internal calendar plans meetings/changes; events and invitations are published to Outlook/Google only after user confirmation. Deferred sync is a calendar mechanism to prevent agent errors, not the operating model of the whole product.
+- **Project harness: skills/API + MCP (author decision 2026-12-25).** External systems (Microsoft Outlook first, plus other IS) connect via API skills or MCP servers; new systems plug in without core changes; the product also exposes MCP tools.
+- **Graph-shaped memory on SQLite (ADR-0002, 2026-12-25).** Entities/relations/temporal facts/provenance; local-first implementation on SQLite behind a repository abstraction; PostgreSQL for future team/server mode.
 - **Unified project memory without imposed formats.** Internally — whatever is convenient for the harness (raw → events → views); the user is not required to follow a format; output in the form and template convenient for them.
 - **Ironclad skills.** Every skill is a versioned package: contract, input/output schema, deterministic steps, tests/evals.
 - **Sources and honesty.** Every fact links to a source (timestamp/file/quote). Gaps are marked `(to confirm)`, never invented.
@@ -55,7 +58,13 @@
 | 2026-12-18 | Walking Skeleton v1 implemented per `docs/SCAFFOLD_PLAN.md`: core services, SQLite schema/migrations, meet-scribe import adapter, mock provider, chat SSE, skills `meeting-minutes`/`project-vector`, scheduler + notifications, React UI shell, seed, tests, Docker, CI | accepted |
 | 2026-12-18 | Meet-scribe alpha (`/code/meet-scribe-mcp`) is the first external transcription backend via configurable adapter (`MEETSCRIBE_URL`/`MEETSCRIBE_TOKEN`); local ASR worker remains a stub | accepted |
 | 2026-12-18 | Web UI is fully bilingual (EN/RU) with a sidebar/settings language switcher and persisted preference; browser language auto-detected on first visit | accepted |
-| 2026-12-25 | Working concept v0.3 draft (calendar-first PM cockpit for IT PMs: internal calendar + deferred Outlook/Google sync, graph memory, org directory/colleague calendars, Gantt/Kanban/resources, wizards) recorded in `docs/CONCEPT_V0.3_DRAFT.md`; conflicts with v0.2 invariants are open; no invariant changed yet | draft / open |
+| 2026-12-25 | v0.3 direction: **cockpit-first** (calendar-first) instead of chat-first; old wording in v0.2 corrected | accepted |
+| 2026-12-25 | Audience is **not IT-only** — project managers broadly; IT infrastructure PM is the first design scenario | accepted |
+| 2026-12-25 | **Agent-first internal planner** (MS Project/Gantt-like): agent maintains the plan; PM views Gantt↔Kanban/resources and rarely edits manually | accepted |
+| 2026-12-25 | Deferred calendar sync = **calendar safety mechanism** (agent proposes → user confirms → publish to Outlook/Google), not the system-wide operating model | accepted |
+| 2026-12-25 | Storage: **graph-shaped model on SQLite** for local-first MVP + repository abstraction; PostgreSQL/server mode later — `docs/ADR-0002-GRAPH-STORAGE.md` | accepted (architect decision delegated) |
+| 2026-12-25 | Integration backbone: **API skills + MCP**; local-first app; Microsoft Outlook first; project harness for plugging new systems | accepted |
+| 2026-12-25 | Start with a **thin vertical slice** and test whether building the product is rational; concept evolves iteratively (rationality assessment in `docs/CONCEPT_V0.3_DRAFT.md` §9.5) | accepted |
 | — | Transcription in MVP: local-first or cloud by default | open |
 
 ---
@@ -68,7 +77,8 @@
 - [x] MVP stack and repository structure fixed in `docs/STACK.md`.
 - [x] Storage schema and workspace layout implemented (`apps/server/migrations/0001_init.sql`; raw/events/views/artifacts conventions in code and concept ch. 3).
 - [x] Skill framework + docs (`skills/*/SKILL.md`), runner, and two built-in skills: `meeting-minutes`, `project-vector`.
-- [ ] Decide the v0.3 direction and resolve the forks in `docs/CONCEPT_V0.3_DRAFT.md` §11 (calendar-first pivot, ICP, planning scope, graph-on-SQLite, deployment/connectors, MVP wedge).
+- [ ] Resolve remaining v0.3 open questions in `docs/CONCEPT_V0.3_DRAFT.md` §11.1 (Slice A scope, meeting rationality factors, wizard templates, planner depth, org-data access, memory scope, language/connectors, success criteria/go-no-go gates).
+- [ ] Run the thin vertical slice (Slice A draft) on a real project to test rationality/value before building Slice B.
 - [ ] Decide the data source for PM-Bench (synthetic / anonymized real transcripts).
 - [ ] Reserve the name: domain (`projagent.dev/.ai/.pm/.io/.app/.org` free; `.com` taken), GitHub org; npm/PyPI free.
 - [ ] Spike: portable ASR sidecar for macOS/Windows (self-contained Python vs ONNX/sherpa-onnx/whisper.cpp).
@@ -88,23 +98,26 @@
 - ASR: Python 3.12 + uv + FastAPI (faster-whisper, GigaAM, diarization, FFmpeg); Docker service; for desktop — a separate spike for a portable sidecar.
 - Reminders: scheduler in the core + Telegram bot (grammY, long polling); later desktop/email.
 - Skills: thin custom runner (`SKILL.md` + schema + scripts + evals); MCP TS SDK.
+- Storage: graph-shaped domain model on SQLite (entities/relations/temporal facts/provenance + FTS5, `sqlite-vec` later), repository abstraction; PostgreSQL for future team mode (ADR-0002).
 
-**Components (draft):**
-- UI (web/desktop) / CLI / Telegram / MCP clients
+**Components (v0.3 draft):**
+- UI (web/desktop): calendar-first cockpit (calendar, projects Gantt↔Kanban, meetings, people/resources, signals inbox, approvals) + embedded copilot
 - Daemon / API
-- Chat loop (LLM, provider abstraction)
-- Skills runner
+- Calendar service: internal planning calendar + calendar safety/publish workflow + external sync (Microsoft Graph first, Google later)
+- Agent-first planning service: MS Project/Gantt-like activities/dependencies/milestones/resources; read-mostly views, minimal manual edits
+- Knowledge/graph service + memory engine (GrayMatter-like; temporal facts, provenance, retrieval, checkpoints)
+- Skills runner + MCP client/server (project harness integration backbone: API skills + MCP)
 - Scheduler & triggers (after a meeting, cron, before a meeting, manual)
 - ASR worker (faster-whisper / GigaAM + diarization; cloud optional)
-- Connectors (calendar, transcripts, email, Telegram/Slack, trackers — optional)
+- Connectors: Outlook/Graph calendar/mail, transcripts/recordings, messengers, trackers, org directory (permissions/fallbacks)
 - Approval queue + Audit log
-- MCP server (project memory exposed to the outside)
 
-**Storage (draft):**
-- `raw/` — audio, transcripts, documents, emails
+**Storage (v0.3 draft):**
+- `raw/` — audio, transcripts, documents, emails, recordings
+- SQLite graph: entities/relations/temporal facts/evidence links (ADR-0002) + existing domain projections
 - `events/` — append-only log: decisions, commitments, risks, updates
-- `views/` — `project-vector.md`, `actions.md`, reports
-- `index` — SQLite FTS5 + vector index
+- `views/` — `project-vector.md`, `actions.md`, reports, plans
+- `index` — SQLite FTS5 + vector index (later)
 - `artifacts/` — md/docx/email + git history
 
 **Verified technical references:**
@@ -117,7 +130,7 @@
 
 ## 6. Agent conventions
 
-- Before making changes, read `README.md`, `CONCEPT.MD`, `docs/STACK.md`, and `docs/BACKLOG.md`; check the invariants in section 2.
+- Before making changes, read `README.md`, `CONCEPT.MD`, `docs/CONCEPT_V0.3_DRAFT.md`, `docs/STACK.md`, `docs/ADR-0002-GRAPH-STORAGE.md`, and `docs/BACKLOG.md`; check the invariants in section 2. Where `CONCEPT.MD` v0.2 conflicts with the confirmed v0.3 decisions, v0.3 wins.
 - Do not add features outside the MVP without explicit agreement; depth of one loop first, breadth later.
 - Every new skill comes with a contract, tests/evals, and source references.
 - Every fact in artifacts carries a source; mark gaps as `(to confirm)` and never invent them.
