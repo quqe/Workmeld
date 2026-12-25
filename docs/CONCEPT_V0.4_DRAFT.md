@@ -146,6 +146,7 @@ decisions (§6).
 | D22 | **Rules as composable blocks ("puzzle pieces") by role; assistant drafts rules from the employee's work description.** No single universal rule set: core blocks (safety/honesty/dialogue/memory/privacy), role packs (PM, accountant, HR...), tool blocks, personal blocks, later project/context blocks; roles can combine. The employee should not have to invent rules: describe how they work and what help they expect; the assistant drafts the rules (see `docs/WORK_RULES.md` §8–§9), the employee reviews/corrects. Precedence: hard safety > company policy (future) > role/tool > personal; conflicts shown, never resolved silently. |
 | D23 | **External catalog scope for now = meeting transcription only; sandboxed external-tool class.** Transcription is the main, hardest, most compute/infrastructure-heavy external tool (recordings, ASR, storage). Other needs (translation, web search, checking technical claims/standards) are done natively by the agent; email/messenger are employer-provided integrations/connectors, not catalog plugins. All external tools/plugins must run isolated in a safe sandbox (author's idea: built-in Docker-like sandbox isolated with the harness) with strong data-protection/security guarantees, data stays local/controlled; allow on-prem solutions. Catalog is a class of external tools with permissions/sandbox guarantees, not an open marketplace now. Critique note: Docker Desktop needs admin/virtualization and conflicts with v1 "Windows without admin rights / portable app"; use a sandbox abstraction — native isolated ASR sidecar (whisper.cpp/ONNX) for personal v1, container/on-prem sandbox as optional/enterprise; egress off by default, only audio/files access, consent/retention. |
 | D24 | **Company regulations as a first-class knowledge source (author insight: "golden vein").** Large companies run on regulations/documents; it is hard for a human to know and understand all of them, while an agent can ingest them, extract what matters and use it to help the employee follow their job duties. At start, the agent asks the employee for company regulations/documents or searches corporate directories (files/SharePoint/Confluence/HR portal); if it has no access, it requests them. In the future corporate/standalone solution, the source may be an MCP/company system. This directly feeds the new-employee adaptation accelerator (D18: 3–6 months → 2–4 weeks): knowing regulations makes helping the employee follow their job instructions much easier. |
+| D25 | **Trusted-model paradigm and explicit responsibility notice.** The user connects an LLM they trust; the author's company already has its own approved model and employees are allowed to use it with any work documents. The product does not treat the chosen model as untrusted by default: the employee trusts the model they connected or bears responsibility for that choice. External untrusted tools/plugins remain a separate sandboxed class (D23). Nevertheless, the product must show a clear, prominent ("red letters") notice at first launch and when changing the model: which model/provider receives data, what may leave the computer, that the user is responsible for trusting the chosen model, and require explicit consent; record the consent/audit. No hidden sending to other models/services. |
 
 ### 1.4. What ProjAgent is not
 
@@ -560,6 +561,29 @@ help the employee follow their duties.
   liability stays with the company/employee (agent is not legal advice); access
   discovery may be hard; start with a narrow set (e.g. PM role regulations) and
   a simple ingestion/citation format, not the whole corporate library.
+
+### 3.9. Model trust, data flows and user responsibility (D25)
+
+- The author's paradigm: the employee connects an LLM they trust (e.g. a
+  company-approved internal model that is allowed to process any work
+  documents) — or bears responsibility for choosing that model. The product is
+  built for the trusted-model case; untrusted external tools/plugins remain a
+  separate sandboxed class (D23).
+- **Red-letter notice & explicit consent:** at first launch and whenever the
+  model/provider changes, show a prominent plain-language warning: which
+  model/provider will receive data, what data may leave the computer (mail,
+  calendar, regulations, transcripts, memory), that the employee is
+  responsible for trusting this model/account, and what is not sent anywhere.
+  User must explicitly confirm; consent is recorded in audit/profile.
+- **No hidden routing:** all model calls go only to the configured/trusted
+  model; switching models/providers re-confirms; optional local-only mode is
+  clearly labelled.
+- **Company context:** a company may preconfigure an approved model as the
+  default and mark it as permitted for internal documents; standalone users
+  choose their own model and take responsibility.
+- **Still true regardless of trust:** the agent does not invent legal
+  conclusions, cites regulation clauses/sources, keeps an audit trail, and
+  external actions still follow risk classes/approvals/responsibility (D14).
 
 ---
 

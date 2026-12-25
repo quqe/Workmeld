@@ -18,7 +18,8 @@ previous one proves value.
   agent rulebook/skills + capability catalog v0; onboarding interview script;
   employee work rules ("how I work with you") + rule-cited action gate (D19,
   ADR-0006), composable rule blocks + draft PM starter pack (D22); company
-  regulations ingestion/citation/company-rule blocks (D24); sandboxed
+  regulations ingestion/citation/company-rule blocks (D24); trusted-model
+  notice/consent flow + red-letter data-flow wording (D25); sandboxed
   external-tool class, transcription only for now (D23); tool-binding/
   control-channel model (API/MCP/browser/GUI computer use, incident-driven
   re-learning); evaluate existing harnesses (OpenCode first) and gaps before

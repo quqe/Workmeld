@@ -24,6 +24,8 @@
   - [ ] Turn draft PM starter blocks into plain-language employee rules sample (Russian) for author review/correction.
   - [x] Company regulations as first-class knowledge source recorded (D24; concept §3.8, WORK_RULES §10, ADR-0006).
   - [ ] Define regulation ingestion concept v0: source/version/effective date/owner, clause citations, company rule blocks, stale/conflict handling, access/privacy (start with PM regulations set).
+  - [x] Trusted-model paradigm + red-letter data-flow notice/consent recorded (D25; `docs/TRUST_AND_RESPONSIBILITY.md`).
+  - [ ] Draft "red letters" notice wording/screens (RU/EN), consent record format, model-change re-consent flow, company-approved model flag.
   - [ ] Stage 0 artifacts: work-profile/goal model, Harness Context Manifest v0, agent rulebook/skills + capability catalog v0 (functions, schemas, approval classes), onboarding interview script, tool-binding map (Outlook desktop, Planograph).
   - [ ] Define Slice A scope and go/no-go criteria (`docs/CONCEPT_V0.4_DRAFT.md` §10, `docs/ROADMAP.md` Stage 1).
   - [ ] Collect Planograph/Outlook integration details from the author at implementation time (not needed for concept).
