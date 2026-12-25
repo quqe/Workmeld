@@ -5,8 +5,8 @@
 # Local author quote book (private, never commit)
 AUTHOR_QUOTES.md
 
-# Local archive (old reviews and unused docs; history only, never commit)
-docs/archive/
+# Local-only old reviews archive (history only, never commit)
+docs/archive/reviews/
 
 # Environment / secrets
 .env

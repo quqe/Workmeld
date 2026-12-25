@@ -146,8 +146,9 @@ when the pool is exhausted, selects a new one and agrees it.
   with a link from the hot document.
 - **Documentation is updated in the same work block**, as part of Definition of
   Done (§9).
-- **Archive is not a source of truth.** Outdated material is moved to
-  `docs/archive/` (local history, gitignored), not silently deleted.
+- **Archive is not a source of truth.** Outdated material and completed tasks
+  are moved to `docs/archive/`, not silently deleted. `docs/archive/reviews/` is
+  local-only history and gitignored; backlog history is committed.
 
 ### Canonical documents
 
