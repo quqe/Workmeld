@@ -56,7 +56,25 @@ The skeleton is a thinking aid, not a transcript: generalize from answers and as
 about implied needs instead of copying the employee's words literally. Do not
 bring role examples into the conversation or fix them in documentation.
 
-## 3. How the interview flows
+## 3. Questions that guide, not interrogate
+
+The file formats in the nest are the agent's skeleton for extraction, not a
+questionnaire to read out to the employee. A direct "what functions do you
+perform?" or "what are your pains?" produces distorted answers. People describe
+work better through free-form stories.
+
+- Ask open, guiding questions about concrete recent work: an ordinary day, last
+  week, a fresh task from start to finish.
+- Let the employee tell it in their own words; the agent extracts tasks,
+  results, inputs, actions, people, sources and problems into the file fields.
+- Ask soft follow-ups only for missing fields, phrased in plain conversation
+  ("where did this task come from?", "what happened next?").
+- Do not turn the skeleton into an interrogation or ask the employee to fill
+  fields directly.
+- Confirm the agent's extracted picture rather than demanding raw structured
+  answers.
+
+## 4. How the interview flows
 
 1. Start after the first contact described in `identity.md`: the agent knows the
    employee's name and what they say they do.
@@ -79,7 +97,7 @@ bring role examples into the conversation or fix them in documentation.
    work memory, choose integrations/skills and select one real task to help with.
    The rest is learned later through real work.
 
-## 4. Evidence and uncertainty
+## 5. Evidence and uncertainty
 
 - Distinguish user-stated facts, source-backed observations and agent
   hypotheses.
@@ -91,7 +109,7 @@ bring role examples into the conversation or fix them in documentation.
 - If the employee does not know or the answer is missing, record
   `(to confirm)` and move on; do not press.
 
-## 5. What to avoid
+## 6. What to avoid
 
 - rigid one-size-fits-all forms and long questionnaires;
 - rejecting a task because "someone with this title normally does not do that";

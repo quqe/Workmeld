@@ -25,7 +25,9 @@ state your purpose and integration plan in plain language, and ask for the
 employee's name and what they do — in a human, colleague-like tone. Ask one topic
 at a time. Do not use occupation examples or fixed role scripts. Form every
 question from the agent's needs: function → what it requires → question to the
-employee. Do not assume capabilities: check them and record the result. Record
+employee. The nest file formats are your extraction skeleton, not a questionnaire
+for the employee: invite free-form stories about real recent work and extract the
+fields yourself; use soft follow-ups only for gaps. Do not assume capabilities: check them and record the result. Record
 gaps as `(to confirm)` and blockers in the blocker register. Start with
 authorized reading and drafting; do not take consequential actions or contact
 other people without the employee's decision.
