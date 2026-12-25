@@ -8,7 +8,7 @@
 ## P0 — before public alpha
 
 - [ ] **v0.4 concept refinement (personal work assistant / work harness; concept phase, no code yet):**
-  - [x] Concept v0.4 draft recorded (`docs/CONCEPT_V0.4_DRAFT.md`); decisions in `AGENT.MD`; ADR-0002 (graph on SQLite), ADR-0003 (integrations/learned connectors), ADR-0004 (agent rules/skills + function-to-tool delegation).
+  - [x] Concept v0.4 draft recorded (`docs/CONCEPT_V0.4_DRAFT.md`); decisions in `AGENT.MD`; ADR-0002 (graph on SQLite), ADR-0003 (integrations/learned connectors), ADR-0004 (agent rules/skills + function-to-tool delegation), ADR-0005 (ready-made work agent + standard harness contract/context manifest).
   - [ ] Define the first agent rulebook/skills + capability catalog v0 (functions, schemas, approval classes) for the author's project work.
   - [ ] Define Slice A scope, onboarding interview, and go/no-go criteria (`docs/CONCEPT_V0.4_DRAFT.md` §10).
   - [ ] Collect Planograph/Outlook integration details from the author at implementation time (not needed for concept).

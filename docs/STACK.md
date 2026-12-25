@@ -65,6 +65,14 @@ docker-compose.yml
 > API skills, MCP, local desktop adapters (Outlook desktop), learned connectors
 > for unknown/self-built systems; details in
 > [`docs/ADR-0003-INTEGRATIONS.md`](./ADR-0003-INTEGRATIONS.md).
+>
+> **ADR-0004 (2026-12-25):** agent core — rules/skills + function-to-tool
+> delegation; details in
+> [`docs/ADR-0004-AGENT-CORE.md`](./ADR-0004-AGENT-CORE.md).
+>
+> **ADR-0005 (2026-12-25):** ready-made work agent + standard harness contract
+> and context manifest; details in
+> [`docs/ADR-0005-AGENT-HARNESS.md`](./ADR-0005-AGENT-HARNESS.md).
 
 **Data flow (conceptual):**
 

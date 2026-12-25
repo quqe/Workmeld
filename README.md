@@ -4,7 +4,7 @@
 
 *ProjAgent = project + agent.*
 
-ProjAgent is an open-source, installable personal work assistant (work harness) for employees. Install it on your computer: it starts empty, interviews you in plain language about your role, responsibilities, projects and tools, connects to your working systems (Microsoft Outlook desktop, Planograph, messengers, mail, project systems) via API skills, MCP, local desktop adapters and learned connectors, builds a graph-shaped memory of your work, and helps you organize your job — with human approval for external actions. First pilot: the author, project management as the first domain.
+ProjAgent is an open-source, installable personal work assistant (work harness) for employees: a **ready-made work agent** that already knows how to help an employee organize work and achieve work goals, landing in a **standardized personal harness** on your computer. It starts empty, interviews you in plain language about your role, responsibilities, projects and tools, understands which harness context it is in, connects to your working systems (Microsoft Outlook desktop, Planograph, messengers, mail, project systems) via API skills, MCP, local desktop adapters and learned connectors, builds a graph-shaped memory of your work, and helps you organize your job — with human approval for external actions. First pilot: the author, project management as the first domain.
 
 > **Status:** concept / pre-MVP (December 2026). Walking skeleton exists; v0.4 direction is being developed in [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md). No new code is being written during the concept phase.
 
@@ -46,6 +46,7 @@ Start from the agent core (rules/skills + capability-to-tool bindings), then val
 - [`docs/ADR-0002-GRAPH-STORAGE.md`](./docs/ADR-0002-GRAPH-STORAGE.md) — graph-shaped model on SQLite (ADR-0002).
 - [`docs/ADR-0003-INTEGRATIONS.md`](./docs/ADR-0003-INTEGRATIONS.md) — tool integrations, plain-language onboarding, learned connectors (ADR-0003).
 - [`docs/ADR-0004-AGENT-CORE.md`](./docs/ADR-0004-AGENT-CORE.md) — agent rules/skills and function-to-tool delegation (ADR-0004).
+- [`docs/ADR-0005-AGENT-HARNESS.md`](./docs/ADR-0005-AGENT-HARNESS.md) — ready-made work agent + standard harness contract/context manifest (ADR-0005).
 - [`docs/BACKLOG.md`](./docs/BACKLOG.md) — task backlog and launch checklist.
 
 ## Roadmap (high level, under revision)

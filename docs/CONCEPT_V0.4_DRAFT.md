@@ -15,7 +15,10 @@
 > [`docs/ADR-0002-GRAPH-STORAGE.md`](./ADR-0002-GRAPH-STORAGE.md) (storage),
 > [`docs/ADR-0003-INTEGRATIONS.md`](./ADR-0003-INTEGRATIONS.md) (tools and
 > onboarding), [`docs/ADR-0004-AGENT-CORE.md`](./ADR-0004-AGENT-CORE.md) (agent
-> rules/skills and function-to-tool delegation), [`docs/BACKLOG.md`](./BACKLOG.md).
+> rules/skills and function-to-tool delegation),
+> [`docs/ADR-0005-AGENT-HARNESS.md`](./ADR-0005-AGENT-HARNESS.md) (ready-made
+> agent + standard harness contract/context manifest),
+> [`docs/BACKLOG.md`](./BACKLOG.md).
 
 ---
 
@@ -48,6 +51,12 @@ core capability, not an add-on.
   message, find document...) and delegates them through the application the
   user uses for that function. Application names are bindings, not hardcoded
   product knowledge.
+- **Ready-made agent + standard harness (ADR-0005)**: the product is a
+  ready-made work agent that already knows how to help an employee (rules,
+  skills, playbooks, values), landing in a standardized ProjAgent harness on
+  the employee's computer. The agent reads the harness context (who the user
+  is, role, projects, tools, permissions) and adapts; its goal is to help the
+  worker achieve their work goals — while the human decides.
 - **Unknown systems are learnable — and the long tail is the norm**: the
   assistant can learn to work with a system it knows nothing about from the
   user's simple description, the system address/docs/API and credentials the
@@ -119,6 +128,7 @@ decisions (§6).
 | D6 | **Prior decisions retained:** broad audience (not IT-only); graph-shaped memory on SQLite (ADR-0002); agent-first internal planner as agent state with read-mostly Gantt/Kanban/resource views; calendar safety (agent proposes → user confirms → publish to Outlook/Google); skills + MCP project harness; open-source Apache-2.0, local-first, BYO model. |
 | D7 | **Living documentation:** decisions are recorded and the concept is iteratively revised. |
 | D8 | **Agent core is function-first:** the agent understands the essence of a work task → decomposes it into functions (capabilities) → delegates each function through the application the user uses for it. Tools are interchangeable bindings; there is no hardcoded knowledge like "MS Project = these screens". The product can start from agent rules/skills/explanations + a thin runtime rather than a heavy harness app (ADR-0004). |
+| D9 | **Product unit = ready-made work agent + standard ProjAgent harness (ADR-0005).** The agent carries built-in knowledge/rules/skills of how to help an employee work and achieve work goals; the harness is the standardized personal environment it lands in (profile/org/projects, memory graph, tool bindings, approvals, surfaces). The agent "recognizes" the harness context and adapts; it comes to the employee's computer via the installed harness; human decides, agent organizes. |
 
 ### 1.4. What ProjAgent is not
 
@@ -328,7 +338,56 @@ Starting from rules/skills + function→tool bindings keeps the core thin and
 portable: the UI (assistant, calendar/meeting/project surfaces) grows around
 this core; a new internal tool is a new binding, not a core rewrite.
 
-### 3.5. First tools
+### 3.5. Agent and harness model: a ready-made work agent in a standard harness
+
+The author's framing (2026-12-25): the product is a **ready-made agent that
+already has the knowledge of how to help an employee at work**. It comes to a
+person's computer, lands in a **ProjAgent harness** (the harness is part of our
+product), understands roughly which harness it is in, and its goal is to help
+the worker achieve their work goals.
+
+- **Agent** — the ready-made work assistant: versioned rules, skills,
+  playbooks and knowledge of how to help an employee organize work (clarify
+  goals, plan, prepare meetings, track commitments, report status, delegate
+  through tools), plus values/policies (honesty, citations, no decisions for
+  the human, approval before external actions). It is not an empty generic
+  chat: the "how to help a worker" methodology is part of the product.
+- **Harness** — the standardized personal runtime/workspace on the employee's
+  computer: profile/org context, employee/project memory graph, tool
+  bindings/connectors, approvals/audit, scheduler, work surfaces (assistant,
+  calendar, meetings, projects, people). Harness instances share a standard
+  contract so any ProjAgent agent can operate in any of them.
+- **Harness context manifest** — the stable context the agent reads when it
+  "lands": harness id/mode/version, company/org, user profile/role/
+  responsibilities, projects, language, connected tools and function
+  bindings, permissions/approval policy, memory scopes, current work
+  goals/tasks. In a fresh "green" harness many fields are empty; the agent
+  runs plain-language onboarding to fill them in and updates them over time.
+- **Agent–harness contract** — the harness provides services (memory read/
+  write, capability catalog, tool execution bindings, approvals, audit,
+  scheduler, surfaces); the agent provides goal understanding, task→function
+  decomposition, rules/skills, explanations and proposed actions. They evolve
+  independently: agent rules/skills can update without rewriting the harness,
+  and the harness can host updated/other agents later.
+- **Goal orientation** — the agent maintains the worker's work goals (role,
+  projects, tasks, commitments) and helps achieve them: clarify, break down,
+  prepare, remind, track, report, suggest next steps. It suggests and
+  prepares; the human decides.
+- **"Comes to the computer"** — v1: the employee installs the app; the agent
+  starts in a fresh harness and bootstraps through onboarding. Future:
+  company/IT may provision a harness/agent onto an employee's computer with
+  transparency, consent and policies. An agent never acts on another person's
+  computer/harness without explicit authorization (future connected harnesses
+  transmit requests; the other person decides).
+- **Continuity and ownership** — agent profile, skills/rulebook version and
+  memory belong to the employee: export/import/migration between computers or
+  harness instances is a design requirement; versioned agent/rulebook updates
+  are auditable.
+- **Trust and privacy** — transparent local presence, least privilege,
+  user-controlled connections and data, approvals for external actions, no
+  surveillance.
+
+### 3.6. First tools
 
 | Tool | First target (draft) | Integration approach (concept) |
 |---|---|---|
@@ -367,12 +426,16 @@ Existing skeleton (Bun + Hono + zod + Drizzle/SQLite, React + Vite, Python ASR
 worker, Tauri target, OpenAI/DeepSeek/Ollama provider layer) remains; v0.4
 adds/reorients:
 
-- **Harness core**: agent loop/copilot driven by versioned rules/skills, agent
-  task→function→tool planner (ADR-0004), capability catalog + tool-binding
-  registry, skills runner, MCP client (and later server), connector registry,
-  approval queue, audit log, scheduler/triggers, model provider abstraction.
-  Start concept from the agent rulebook/skills + thin runtime; work surfaces
-  grow around it.
+- **Agent core**: ready-made work agent — versioned rulebook/skills/playbooks,
+  values/policies, goal and task→function→tool planner (ADR-0004), onboarding
+  behavior; portable across harness instances via the harness context manifest
+  and agent–harness contract (ADR-0005).
+- **Harness core**: standardized personal runtime — harness context manifest,
+  capability catalog + tool-binding registry, memory service, skills runner,
+  MCP client (and later server), connector registry, approval queue, audit
+  log, scheduler/triggers, model provider abstraction, work surfaces. Start
+  concept from the agent rulebook/skills + thin runtime; UI surfaces grow
+  around it.
 - **Onboarding & profile service**: plain-language interview, employee profile,
   org links, tool discovery/connection guidance, onboarding state/checkpoints.
 - **Connector framework**: API skills, MCP connections, local desktop adapters
