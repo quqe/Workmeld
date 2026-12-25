@@ -103,3 +103,83 @@ them; changes are audited.
 - What belongs to hard rules vs editable preferences (exact list) — to define.
 - How rules interact with future company/admin policies and templates.
 - How to keep rule citations concise in dialog while keeping a full audit trace.
+
+## 8. Composable rule blocks ("puzzle pieces") — author idea 2026-12-25
+
+The author notes that work differs by position; there may be no single
+universal rule set. Rules should be composed from **blocks/puzzle pieces**
+depending on the role and the person. The author finds it hard to invent rules
+from scratch; it is easier to describe **how he works now and what help he
+expects**, and the assistant drafts rules from that description; the author then
+reviews/corrects them.
+
+Block model (draft):
+
+- **Core blocks (all employees):** assistant identity and honesty/sources;
+  human-in-the-loop dialogue; action risk classes / confirmations; memory &
+  privacy; "why did you do that?" / rule citations; communication preferences;
+  responsibility on the employee; no surveillance. Core hard safety blocks are
+  not removable; preferences are editable.
+- **Role packs (suggested, editable):** e.g. Project Manager pack, Accountant
+  pack, HR pack. Suggested during onboarding from role description; only
+  hypotheses until the employee confirms; roles can be combined (multiple packs).
+- **Tool blocks:** per connected tool/function (Outlook desktop, Planograph,
+  transcription, etc.): what to use it for, allowed/forbidden actions, risk
+  class, confirmations, fallbacks, local data rules.
+- **Personal blocks:** tone/language, working hours, proactivity level,
+  reminder timing, preferred formats/templates, private scopes, opt-outs.
+- **Project/context blocks (later):** specific project rules (e.g. "for project
+  X reports go to Y template").
+- **Precedence (draft):** hard safety/consent rules > company/admin policy
+  (future) > role/tool rules > personal preferences. Conflicts are shown to the
+  employee, never resolved silently. Blocks are versioned/audited and can be
+  enabled/disabled; agent proposes block updates from observed work, employee
+  confirms.
+
+## 9. Draft PM starter rule blocks (from the author's early workflow description)
+
+These are **draft blocks to review**, based on what the author described at the
+start of the session (PM in IT infrastructure projects; calendar is the main
+tool; meetings, email, messengers, MS Project-like Planograph; Outlook desktop
+first; meeting recordings/transcription; meeting prep; invitations; rational
+meeting timing; deferred calendar sync; reports/commitments). The employee does
+not have to author them from scratch — the assistant proposes and edits them
+together with the employee.
+
+- **Role block — Project Manager (PM):** regular work = meetings (prep, agenda,
+  minutes, follow-ups), project plan/milestones/tasks (Planograph),
+  commitments/reminders, status reports, stakeholder communication, resource
+  requests/suggestions.
+- **Meetings block:** before a meeting give a short brief (what to discuss,
+  open items, previous decisions/commitments, who is involved, suggested
+  agenda); after a meeting capture transcript/decisions/commitments/risks and
+  follow up; keep past meetings archive with transcripts.
+- **Calendar block:** internal planning calendar is the planning surface;
+  external Outlook publication only after confirmation (calendar safety:
+  agent proposes change/draft → user confirms → publish/invite); do not send
+  invitations without approval; evaluate whether/when a meeting is rational
+  (not just find a free slot) and suggest alternatives when useful.
+- **Project plan block:** read projects/tasks/milestones from Planograph; use
+  an internal agent-readable plan/views where useful; do not edit the plan
+  without confirmation; show changes as draft/diff before writing.
+- **Commitments/reminders block:** capture promises ("I will do X by Y"), track
+  owners/dates, remind the employee before due dates, include them in briefs;
+  mark overdue/`(to confirm)` where missing.
+- **Reports/artifacts block:** minutes, meeting briefs, status reports, recaps
+  in the user's templates, with source citations; drafts first, final after
+  confirmation.
+- **People/org block:** use org/employee context to identify participants,
+  managers, roles; suggest resource requests ("here we need to request
+  resources for X") without contacting anyone automatically; no performance
+  scoring/manager reporting.
+- **Tool blocks:** Outlook desktop — read calendar/mail, draft messages/
+  invitations, publish/send only after confirmation; Planograph — learn its
+  API, read first, write via approval; transcription — local/isolated external
+  tool (see D23), recordings/transcripts stored locally, consent confirmed.
+- **Communication style block:** concise, Russian language, structured briefs,
+  ask when uncertain, cite sources, explain "why did you do that?" using rules.
+- **Privacy/memory block:** local-first storage; personal/private notes
+  isolated; no telemetry; retention controls.
+
+These blocks are a starting draft, not a final universal rule set. Each role
+pack is assembled like puzzle pieces and adapted to the specific employee.

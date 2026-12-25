@@ -47,6 +47,15 @@
 6. **Plain-language UX:** the rules page looks like a short "как я работаю"
    list with examples/toggles, one-click rule access from explanations, no raw
    JSON/jargon; rules stay small and meaningful.
+7. **Composable rule blocks (D22):** no single universal rule set. Rules are
+   assembled from blocks — core safety/honesty/dialogue/memory/privacy blocks,
+   role packs (PM, accountant, HR...), tool blocks, personal blocks, later
+   project/context blocks; roles can be combined. Precedence (draft): hard
+   safety > company/admin policy (future) > role/tool > personal; conflicts are
+   surfaced. The employee does not invent rules from scratch: they describe how
+   they work and what help they expect; the assistant drafts the rules; the
+   employee reviews/corrects. Draft PM starter blocks are in
+   `docs/WORK_RULES.md` §8–§9.
 
 ## 3. Consequences
 

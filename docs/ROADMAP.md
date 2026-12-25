@@ -17,10 +17,11 @@ previous one proves value.
   Harness Context Manifest v0 incl. environment assessment/capability gaps;
   agent rulebook/skills + capability catalog v0; onboarding interview script;
   employee work rules ("how I work with you") + rule-cited action gate (D19,
-  ADR-0006); tool-binding/control-channel model (API/MCP/browser/GUI computer
-  use, incident-driven re-learning); evaluate existing harnesses (OpenCode
-  first) and gaps before any own-harness work; external plugins catalog idea
-  (D21) critique; Slice A scope and go/no-go criteria; one-page roadmap.
+  ADR-0006), composable rule blocks + draft PM starter pack (D22); sandboxed
+  external-tool class, transcription only for now (D23); tool-binding/
+  control-channel model (API/MCP/browser/GUI computer use, incident-driven
+  re-learning); evaluate existing harnesses (OpenCode first) and gaps before
+  any own-harness work; Slice A scope and go/no-go criteria; one-page roadmap.
 - **Exit gate:** author confirms the concept and Slice A scope.
 
 ## Stage 1 — Personal assistant alpha (Slice A)

@@ -143,6 +143,8 @@ decisions (§6).
 | D19 | **Transparent employee work rules + rule-cited safety fuse (ADR-0006).** The product has a visible, plain-language, editable "how I work with you" settings document: the employee can read it to understand why the agent behaved a certain way, or edit it when behavior does not match expectations; the agent can also be asked "why did you do that?" and answers based on the rules. Rules = product settings, not technical config. Before executing a decision/action the agent checks the applicable rule(s) and cites them in plain language; conflicts/uncertainty → ask; risky actions still require confirmation; rule changes are versioned/audited. Hard safety/consent rules are separate from editable preferences. |
 | D20 | **OpenCode as the experimental base harness; own harness later.** Use OpenCode now (it already works and is extensible via plugins/open-source libraries) to start testing/analyzing/running experiments, while recording what does not fit (it is dev-centric). The agent detects which harness it lives in and honestly warns the employee about limitations/functions that will be hard or require extra setup (e.g. Docker). Plans/learnings later migrate into our own harness certified for the product; not every harness fits, and the agent must know and adapt to the current one. |
 | D21 | **External solutions/plugins catalog (future idea, for critique).** A catalog of external tools/plugins (e.g. meeting recording/transcription — essential for PMs) where anyone can contribute plugins; agents can browse the shared catalog/read plugin descriptions; the employee chooses what and how to use, with the possibility to sell/develop/customize solutions. Security, trust, quality, permissions and discovery risks are explicitly open. |
+| D22 | **Rules as composable blocks ("puzzle pieces") by role; assistant drafts rules from the employee's work description.** No single universal rule set: core blocks (safety/honesty/dialogue/memory/privacy), role packs (PM, accountant, HR...), tool blocks, personal blocks, later project/context blocks; roles can combine. The employee should not have to invent rules: describe how they work and what help they expect; the assistant drafts the rules (see `docs/WORK_RULES.md` §8–§9), the employee reviews/corrects. Precedence: hard safety > company policy (future) > role/tool > personal; conflicts shown, never resolved silently. |
+| D23 | **External catalog scope for now = meeting transcription only; sandboxed external-tool class.** Transcription is the main, hardest, most compute/infrastructure-heavy external tool (recordings, ASR, storage). Other needs (translation, web search, checking technical claims/standards) are done natively by the agent; email/messenger are employer-provided integrations/connectors, not catalog plugins. All external tools/plugins must run isolated in a safe sandbox (author's idea: built-in Docker-like sandbox isolated with the harness) with strong data-protection/security guarantees, data stays local/controlled; allow on-prem solutions. Catalog is a class of external tools with permissions/sandbox guarantees, not an open marketplace now. Critique note: Docker Desktop needs admin/virtualization and conflicts with v1 "Windows without admin rights / portable app"; use a sandbox abstraction — native isolated ASR sidecar (whisper.cpp/ONNX) for personal v1, container/on-prem sandbox as optional/enterprise; egress off by default, only audio/files access, consent/retention. |
 
 ### 1.4. What ProjAgent is not
 
@@ -633,15 +635,20 @@ portable core (D17).
   documents, meetings/rituals, tools — compressing immersion from ~3–6 months
   to ~2–4 weeks; future scenario to design (knowledge sources, mentor
   involvement, stale/incorrect knowledge safeguards).
-- **External solutions/plugins catalog (D21):** shared catalog of external
-  tools/plugins (meeting recording, transcription, document tools, etc.) where
-  anyone can contribute; agents can browse/review plugin descriptions; the
-  employee chooses what/how to use; possible develop/sell/customize model.
-  Risks to resolve before building: supply-chain/code security, sandboxing and
-  permissions, plugin trust/quality/tests, prompt-injection through plugin
-  descriptions, discovery overload, support/licensing/billing, marketplace
-  governance; start with a small curated set of essential tools (e.g.
-  transcription) + a simple capability manifest, not an open marketplace.
+- **External tools catalog (D21/D23):** for now the scope is **meeting
+  transcription only** — the main, most compute/infrastructure-heavy tool for
+  PMs. Translation, web search and checking technical claims/standards are
+  agent-native (model/web capabilities), not catalog plugins; email/messenger
+  are employer integrations/connectors. External tools form a governed class
+  that runs isolated in a **safe sandbox** (Docker-like sandbox integrated with
+  the harness; strong information-security/data-protection guarantees; on-prem
+  options; egress off by default; only required inputs). Future possibility:
+  plugin ecosystem/marketplace (anyone can contribute, agent reviews shared
+  catalog, employee chooses, possible develop/sell), but with security/trust/
+  quality/licensing/discovery risks unresolved — start curated, not an open
+  marketplace. Critique: Docker Desktop needs admin/virtualization on Windows,
+  conflicting with portable no-admin v1; use a sandbox abstraction (native
+  isolated ASR sidecar for v1, container/on-prem sandbox optionally).
 - **Agent-first planning and calendar surfaces** expand as needed; Outlook/
   Planograph/messengers remain external tools.
 
