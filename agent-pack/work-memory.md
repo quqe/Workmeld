@@ -29,6 +29,9 @@ The files in `templates/nest/` are the single canonical set of memory templates.
 
 - Start with the minimum information needed for useful work; expand from real
   tasks.
+- Provenance on every fact: each section or task record carries
+  `Source · Status · Updated`; structured tables have Source and Status columns;
+  individual uncertain facts carry `(to confirm)` inline.
 - Distinguish user-stated facts, source-backed observations and agent
   hypotheses.
 - Never silently turn a hypothesis or one-off request into a durable

@@ -1,31 +1,35 @@
 # Environment
 
-> Last updated: `<date>` · Harness: `<name and version>`
+> Last updated: `<YYYY-MM-DD HH:MM>` · Harness: `<name and version>`
+> Provenance format: tables include Source and Status columns; uncertain facts
+> carry `(to confirm)`.
 
 ## Harness capabilities
 
-See `capability-checklist.md` template fields or keep the summary here:
-
-| Function | Status | Evidence |
-|---|---|---|
-| `<...>` | `available / partial / missing / untested` | `<...>` |
+| Function | Status | Evidence | Source | Updated |
+|---|---|---|---|---|
+| `<...>` | `available / partial / missing / untested` | `<...>` | `observed / employee` | `<YYYY-MM-DD HH:MM>` |
 
 ## Tools and systems
 
-| Function / task | Tool or system | Used for | Access status | Verified working method |
-|---|---|---|---|---|
-| `<...>` | `<...>` | `<...>` | `available / partial / missing / untested` | `<...>` |
+| Function / task | Tool or system | Used for | Access status | Verified working method | Source | Updated |
+|---|---|---|---|---|---|---|
+| `<...>` | `<...>` | `<...>` | `available / partial / missing / untested` | `<...>` | `employee / observed / hypothesis` | `<YYYY-MM-DD HH:MM>` |
 
 ## Information sources and flows
 
-| Source | What comes from it | How often checked | Authorized? | How the agent reads it |
-|---|---|---|---|---|
-| `<...>` | `<...>` | `<...>` | `<yes / no / to confirm>` | `<verified method or missing>` |
+| Source | What comes from it | How often checked | Authorized? | How the agent reads it | Source of fact | Status |
+|---|---|---|---|---|---|---|
+| `<...>` | `<...>` | `<...>` | `<yes / no / to confirm>` | `<verified method or missing>` | `employee / observed / hypothesis` | `confirmed / to confirm` |
 
 ## Integration notes
+
+> Source: `...` · Status: `...` · Updated: `<...>`
 
 - `<preinstalled skill / MCP / API / manual fallback>` — `<what was verified>`
 
 ## Uncertainty
+
+> Updated: `<YYYY-MM-DD HH:MM>`
 
 - `<...>` — `(to confirm)`

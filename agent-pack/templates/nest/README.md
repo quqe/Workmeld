@@ -21,7 +21,10 @@ the nest are relative to the nest root.
 ## Rules
 
 - One fact lives in one file; others link to it.
-- Mark sources and gaps `(to confirm)`.
+- Provenance format: each section or task record has a
+  `Source · Status · Updated` line; structured tables have Source and Status
+  columns; uncertain facts carry `(to confirm)` inline.
+- Status values: `confirmed`, `draft`, `to confirm`, `hypothesis` as applicable.
 - The agent works from `agent-backlog.md` in a continuous loop.
 - The agent updates memory with confirmation for durable changes.
 - `workspace/` holds employee materials, not agent memory.

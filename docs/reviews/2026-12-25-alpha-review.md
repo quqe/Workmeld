@@ -30,7 +30,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
   `templates/blocker-register.md` were removed; remaining templates are field
   formats used inside the nest. Paths updated across the pack.
 
-### R2 — major — open
+### R2 — major — fixed
 
 - **Where:** `AGENT.MD`, `agent-pack/AGENTS.md`,
   `agent-pack/templates/nest/profile.md`, `agent-pack/templates/nest/work.md`.
@@ -39,6 +39,11 @@ existing harness, human decides, read/draft first — are broadly consistent.
   does not replace per-fact provenance.
 - **Fix direction:** define a consistent way to store source, status and
   confirmation for every fact or semantic block.
+- **Resolution (2026-12-25):** Author chose option 4 (hybrid). Sections/task
+  records carry `Source · Status · Updated`; structured tables have Source and
+  Status columns; individual uncertain facts carry `(to confirm)` inline.
+  Updated all `templates/nest/` files, `agent-pack/work-memory.md` and nest
+  README.
 
 ### R3 — major — fixed
 
@@ -127,7 +132,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
 ## Fix plan
 
 - [x] R1 — define nest path and memory file map
-- [ ] R2 — per-fact provenance/status in nest templates
+- [x] R2 — per-fact provenance/status in nest templates
 - [x] R3 — define rest state for empty backlog (Author chose dated waiting pause)
 - [ ] R4 — align interview minimum, order and stop criteria
 - [ ] R5 — add memory-environment plan to Agent Pack

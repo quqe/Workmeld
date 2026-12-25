@@ -1,12 +1,12 @@
 # Resources
 
-> Last updated: `<date>`
+> Last updated: `<YYYY-MM-DD HH:MM>`
+> Registry of skills, tools, knowledge and other resources considered or used.
+> Each row has its source of fact and status.
 
-Registry of skills, tools, knowledge and other resources considered or used.
-
-| Resource | Purpose / function | Source and version | License / review | Status | Location | Limitations / evaluation |
-|---|---|---|---|---|---|---|
-| `<...>` | `<...>` | `<...>` | `<...>` | `candidate / active / disabled` | `<path in skills/ or external>` | `<...>` |
+| Resource | Purpose / function | Source and version | License / review | Status | Location | Limitations / evaluation | Source of fact | Updated |
+|---|---|---|---|---|---|---|---|---|
+| `<...>` | `<...>` | `<...>` | `<...>` | `candidate / active / disabled` | `<path in skills/ or external>` | `<...>` | `employee / catalog / observed / hypothesis` | `<YYYY-MM-DD HH:MM>` |
 
 ## Notes
 

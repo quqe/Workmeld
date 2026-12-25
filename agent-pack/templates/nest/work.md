@@ -1,6 +1,8 @@
 # Work
 
-> Last updated: `<date>`
+> Last updated: `<YYYY-MM-DD HH:MM>`
+> Provenance format: each section and task record has `Source · Status · Updated`;
+> uncertain facts carry `(to confirm)` inline.
 
 ## How to fill this file
 
@@ -10,11 +12,15 @@ sections below and ask soft follow-ups only for gaps.
 
 ## Actual work
 
-- `<function or recurring work>` — outcome: `<...>` — frequency: `<...>` — source: `<...>`
+> Source: `employee / observed / hypothesis` · Status: `confirmed / draft` · Updated: `<YYYY-MM-DD HH:MM>`
+
+- `<function or recurring work>` — outcome: `<...>` — frequency: `<...>`
 
 ## Recent task stories
 
 ### `<date>` — `<short task name>`
+
+> Source: `employee / observed / hypothesis` · Status: `confirmed / draft` · Updated: `<YYYY-MM-DD HH:MM>`
 
 - How it appeared / who brought it: `<...>`
 - Trigger and deadline: `<...>`
@@ -27,16 +33,26 @@ sections below and ask soft follow-ups only for gaps.
 
 ## Current work
 
-- `<goal / commitment / deadline / open question>`
+> Source: `...` · Status: `...` · Updated: `<...>`
+
+- `<goal / commitment / deadline / open question>` `(to confirm if not confirmed)`
 
 ## People and dependencies
 
-- `<person or role>` — `<relationship / decision right>` — source: `<...>`
+> Source: `...` · Status: `...` · Updated: `<...>`
+
+| Person or role | Relationship / decision right | Source | Status |
+|---|---|---|---|
+| `<...>` | `<...>` | `employee / observed / hypothesis` | `confirmed / to confirm` |
 
 ## Local practices and rules
 
-- `<practice or constraint>` — source: `<...>`
+> Source: `...` · Status: `...` · Updated: `<...>`
+
+- `<practice or constraint>` `(to confirm if not confirmed)`
 
 ## Uncertainty
+
+> Updated: `<YYYY-MM-DD HH:MM>`
 
 - `<missing or conflicting information>` — `(to confirm)`
