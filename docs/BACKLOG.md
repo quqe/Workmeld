@@ -10,6 +10,7 @@
 - [ ] **v0.4 concept refinement (personal work assistant / work harness; concept phase, no code yet):**
   - [x] Concept v0.4 draft recorded (`docs/CONCEPT_V0.4_DRAFT.md`); decisions in `AGENT.MD`; ADR-0002 (graph on SQLite), ADR-0003 (integrations/learned connectors), ADR-0004 (agent rules/skills + function-to-tool delegation), ADR-0005 (ready-made work agent + standard harness contract/context manifest); one-page roadmap (`docs/ROADMAP.md`).
   - [x] Work goals + continuous role discovery recorded (concept §2.2; manifest fields in ADR-0005).
+  - [x] Continuous work-context awareness as first-class permanent agent responsibility (D11; concept, ADR-0005, AGENT.MD).
   - [ ] Stage 0 artifacts: work-profile/goal model, Harness Context Manifest v0, agent rulebook/skills + capability catalog v0 (functions, schemas, approval classes), onboarding interview script, tool-binding map (Outlook desktop, Planograph).
   - [ ] Define Slice A scope and go/no-go criteria (`docs/CONCEPT_V0.4_DRAFT.md` §10, `docs/ROADMAP.md` Stage 1).
   - [ ] Collect Planograph/Outlook integration details from the author at implementation time (not needed for concept).

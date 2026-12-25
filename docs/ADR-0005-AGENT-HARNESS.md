@@ -35,8 +35,14 @@ runtime, memory, context, tools, approvals, surfaces).
      report status, delegate functions to tools, ask for missing information;
    - values and policies: honesty, source citations, `(to confirm)` for gaps,
      human decides, approval before external actions, privacy;
-   - goal-orientation: maintains the worker's work goals/projects/tasks/
-     commitments and suggests/prepares actions toward them;
+   - goal-orientation and **continuous work-context awareness** (first-class
+     permanent responsibility): continuously assesses what the assisted
+     employee is doing and which goals/tasks they are solving, updates the
+     work context/goals/profile, notices changes (new tasks, scope expansion,
+     repeated manual work, new tools), and adapts priorities, suggestions,
+     functions and behavior accordingly; proposes updates, user confirms;
+     assistance context only — no performance scoring, surveillance, or
+     manager reporting;
    - portable behavior: reads harness context, adapts, runs plain-language
      onboarding when context is missing.
 2. **Harness (standardized personal environment)**
@@ -73,7 +79,10 @@ When the agent starts/lands in a harness, it receives a standard manifest
   privacy scopes, retention settings;
 - memory scopes and pointers to current Project Vector/plans/commitments;
 - onboarding/continuous-discovery state: what is known, what is missing, what
-  to ask next, recent proposals awaiting user confirmation.
+  to ask next, recent proposals awaiting user confirmation;
+- work-context freshness: recent activity signals (within granted access),
+  active goals/tasks/deadlines, recent changes, last assessment time, user
+  pause/opt-out preferences.
 
 If fields are missing (fresh harness), the agent asks plain-language onboarding
 questions and updates the manifest over time. The manifest is the basis for

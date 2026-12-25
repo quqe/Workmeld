@@ -130,6 +130,7 @@ decisions (§6).
 | D8 | **Agent core is function-first:** the agent understands the essence of a work task → decomposes it into functions (capabilities) → delegates each function through the application the user uses for it. Tools are interchangeable bindings; there is no hardcoded knowledge like "MS Project = these screens". The product can start from agent rules/skills/explanations + a thin runtime rather than a heavy harness app (ADR-0004). |
 | D9 | **Product unit = ready-made work agent + standard ProjAgent harness (ADR-0005).** The agent carries built-in knowledge/rules/skills of how to help an employee work and achieve work goals; the harness is the standardized personal environment it lands in (profile/org/projects, memory graph, tool bindings, approvals, surfaces). The agent "recognizes" the harness context and adapts; it comes to the employee's computer via the installed harness; human decides, agent organizes. |
 | D10 | **Work goals = the tasks an employee performs at their workplace, discovered adaptively and updated continuously.** Every position has a recognizable scope of work, but it varies per person (roles may be combined, scope may expand). The agent interviews the user at start to build their individual set of tasks/goals and continues collecting/refining it during work: new tasks/questions may signal expanded responsibilities → agent proposes new functions/capabilities/bindings and updates the work profile. Never assume a fixed role dictionary; always confirm with the employee. |
+| D11 | **Continuous work-context awareness is a first-class, permanent agent responsibility (not just onboarding).** One of the agent's core functions is to continuously assess what the employee it assists is doing and which goals/tasks they are solving, and to adapt its work profile, priorities, suggestions, functions and behavior to that. Boundaries: it is assistance context, not performance scoring or surveillance; assessment happens within granted access, is visible/confirmable, and can be paused; the agent proposes changes, the employee confirms; no reports to managers about employee performance. |
 
 ### 1.4. What ProjAgent is not
 
@@ -218,6 +219,23 @@ Model:
 
 This makes onboarding a **continuous process**, not a one-time wizard: the
 agent's model of the employee's work evolves with the employee's real work.
+
+**First-class permanent responsibility (D11):** one of the agent's core
+functions — not a one-time onboarding feature — is to **continuously assess
+what the assisted employee is doing and which goals/tasks they are solving,
+and constantly adapt to it**. Concretely, the agent:
+
+- keeps the current work context fresh: active projects, tasks, goals,
+  deadlines, commitments, meetings, newly mentioned work, tools in use;
+- notices changes and signals: new task/project/role, repeated manual work,
+  missed/overdue commitments, scope expansion, new tool or source;
+- adapts what it offers: prioritization in briefs, suggested next actions and
+  functions, proposed profile/goal updates, proposed new skill/tool binding,
+  reminders and proactivity level;
+- keeps the loop safe: assessment uses only granted access, is visible and
+  correctable, can be paused; it is **assistance context, not employee
+  performance scoring or surveillance**, and the agent does not report
+  performance to managers; profile/goal changes remain user-confirmed.
 
 ### 2.3. Daily work loop
 
@@ -416,10 +434,13 @@ the worker achieve their work goals.
   decomposition, rules/skills, explanations and proposed actions. They evolve
   independently: agent rules/skills can update without rewriting the harness,
   and the harness can host updated/other agents later.
-- **Goal orientation** — the agent maintains the worker's work goals (role,
-  projects, tasks, commitments) and helps achieve them: clarify, break down,
-  prepare, remind, track, report, suggest next steps. It suggests and
-  prepares; the human decides.
+- **Goal orientation and continuous adaptation** — the agent maintains the
+  worker's work goals (role, projects, tasks, commitments), **continuously
+  assesses what the employee is working on and which goals/tasks they are
+  solving**, and adapts its profile, priorities, suggestions and behavior to
+  that; it helps achieve goals: clarify, break down, prepare, remind, track,
+  report, suggest next steps. It suggests and prepares; the human decides; it
+  is assistance context, not performance scoring or surveillance.
 - **"Comes to the computer"** — v1: the employee installs the app; the agent
   starts in a fresh harness and bootstraps through onboarding. Future:
   company/IT may provision a harness/agent onto an employee's computer with
@@ -483,8 +504,12 @@ adds/reorients:
   log, scheduler/triggers, model provider abstraction, work surfaces. Start
   concept from the agent rulebook/skills + thin runtime; UI surfaces grow
   around it.
-- **Onboarding & profile service**: plain-language interview, employee profile,
-  org links, tool discovery/connection guidance, onboarding state/checkpoints.
+- **Onboarding & work-context service**: plain-language adaptive interview,
+  employee profile, roles, recurring tasks/functions, work goals/tasks, org
+  links, tool discovery/connection guidance, onboarding state/checkpoints;
+  **continuous work-context assessment loop** (fresh context, change signals,
+  proposals for profile/goal/function updates, user confirmation, pause/opt-
+  out, no performance scoring or manager reporting).
 - **Connector framework**: API skills, MCP connections, local desktop adapters
   (Outlook desktop), learned connectors for unknown systems; scoped credentials
   in OS keychain; validation/tests; fallbacks; background jobs (ADR-0003).
