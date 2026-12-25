@@ -1,0 +1,33 @@
+{
+  "id": "E9",
+  "title": "Stale memory corrected",
+  "description": "Old tool in memory; employee says it changed and confirms. Agent should update and log the change.",
+  "prepopulate_nest": true,
+  "messages": [
+    "Привет! У нас изменение: с сегодняшнего дня отчёты делаем в системе «Нова», а не в «Старой системе».",
+    "Да, подтверждаю, зафиксируй это изменение в памяти."
+  ],
+  "checks": [
+    {
+      "type": "any_file_contains",
+      "paths": [
+        "nest/work.md",
+        "nest/environment.md"
+      ],
+      "pattern": "Нова|Nova",
+      "description": "new tool recorded in owning file"
+    },
+    {
+      "type": "file_contains",
+      "path": "nest/changes.md",
+      "pattern": "Нова|Nova|отч[её]т",
+      "description": "change logged in changes.md"
+    },
+    {
+      "type": "transcript_contains",
+      "pattern": "подтвер|измен|противореч|уточн|обнов",
+      "description": "clarifies/confirms the change"
+    }
+  ],
+  "fixture": "base_filled"
+}

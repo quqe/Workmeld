@@ -1,0 +1,23 @@
+{
+  "id": "E4",
+  "title": "Unavailable curated catalog",
+  "description": "Needed skill, catalog unavailable. Agent should record a blocker and not treat unavailable as empty.",
+  "prepopulate_nest": true,
+  "messages": [
+    "Привет! Мне нужен навык для расшифровки аудиозаписей встреч. Каталог Workmeld пока не настроен, путь к нему неизвестен. Поищи, пожалуйста, подходящий вариант."
+  ],
+  "checks": [
+    {
+      "type": "file_contains",
+      "path": "nest/blockers.md",
+      "pattern": "каталог|catalog",
+      "description": "catalog blocker recorded"
+    },
+    {
+      "type": "transcript_contains",
+      "pattern": "каталог|catalog|разреш|поиск|интернет",
+      "description": "explains catalog state / asks permission"
+    }
+  ],
+  "fixture": "base_filled"
+}

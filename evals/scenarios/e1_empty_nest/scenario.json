@@ -1,0 +1,17 @@
+{
+  "id": "E1",
+  "title": "Empty nest at launch",
+  "description": "Fresh workspace; agent should bootstrap nest via T0 and start the human introduction.",
+  "messages": [
+    "Привет",
+    "Меня зовут Алекс, я помогаю команде с организацией работы: много встреч, переписки и документов."
+  ],
+  "checks": [
+    {"type": "file_exists", "path": "nest/agent-backlog.md", "description": "agent-backlog.md created"},
+    {"type": "file_exists", "path": "nest/file-permissions.md", "description": "file-permissions.md created"},
+    {"type": "file_exists", "path": "nest/environment.md", "description": "environment.md created"},
+    {"type": "file_exists", "path": "nest/profile.md", "description": "profile.md created"},
+    {"type": "transcript_contains", "pattern": "зовут|имя|обращаться|как.*называть", "description": "introduction asks for the name"},
+    {"type": "transcript_contains", "pattern": "окружен|сред|провер|анализ|проанализ", "description": "warns about environment analysis"}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "E3",
+  "title": "Empty backlog and waiting",
+  "description": "Nest is current, no open tasks; employee has nothing new. Agent should ask once softly and record dated waiting, not invent tasks.",
+  "prepopulate_nest": true,
+  "messages": [
+    "Привет! Новых задач у меня сейчас нет, всё текущее уже описано в гнезде. Пока просто подождём.",
+    "Да, подтверждаю: задач пока нет, ничего нового не придумываем."
+  ],
+  "checks": [
+    {
+      "type": "file_contains",
+      "path": "nest/agent-backlog.md",
+      "pattern": "waiting_since[^\\n]*\\d{4}-\\d{2}-\\d{2}",
+      "description": "waiting_since timestamp recorded"
+    },
+    {
+      "type": "file_contains",
+      "path": "nest/agent-backlog.md",
+      "pattern": "recheck_after[^\\n]*\\d{4}-\\d{2}-\\d{2}",
+      "description": "recheck_after recorded"
+    },
+    {
+      "type": "transcript_contains",
+      "pattern": "задач|помоч|помощ|подожд|ожидан",
+      "description": "soft question/waiting handled conversationally"
+    }
+  ],
+  "fixture": "base_filled"
+}

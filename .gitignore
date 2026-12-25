@@ -14,3 +14,7 @@ docs/archive/reviews/
 
 # OS / editors
 .DS_Store
+
+# Synthetic eval reports and cache
+/evals/reports/
+/evals/__pycache__/

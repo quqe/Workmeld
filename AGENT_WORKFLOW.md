@@ -161,6 +161,7 @@ when the pool is exhausted, selects a new one and agrees it.
 | `docs/ROADMAP.md` | Stages and exit gates. |
 | `docs/BACKLOG.md` | Current open and future tasks only; keep it small; archive done tasks immediately. |
 | `docs/archive/BACKLOG_HISTORY.md` | Archive of completed, cancelled and superseded tasks (committed). |
+| `docs/SYNTHETIC_TEST_LAB.md` | Synthetic test lab: layers, runner, safety, budget. |
 | `docs/REVIEW_PROMPT.md` | Prompt for the single read-only review subagent. |
 | `docs/reviews/` | Active review results with open findings (dated files, committed). |
 

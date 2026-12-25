@@ -116,6 +116,7 @@ are demonstrated:
 | Stages and exit gates | `docs/ROADMAP.md` | `docs/ROADMAP.md` |
 | Current and future tasks | `docs/BACKLOG.md` | `docs/BACKLOG.md` |
 | Agent Pack behavior | `agent-pack/` | each Agent Pack file |
+| Synthetic testing | `docs/SYNTHETIC_TEST_LAB.md`, `evals/` | `evals/run_eval.py` and scenarios |
 | Public overview | `README.md` | `README.md` |
 
 Agent Pack documents and evaluation files will be added only as part of the
