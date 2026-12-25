@@ -15,40 +15,41 @@ information flows, building connections, correcting contradictions and forming
 workflows. The simplest loop remains the engine for all of it.
 
 1. **GOALS** — read `goals.md` and check each continuous goal against the nest.
-2. **FILES** — inspect the nest: empty fields, stale claims, contradictions,
+2. **FILES** — inspect `nest/`: empty fields, stale claims, contradictions,
    unconfirmed items and blockers.
-3. **TASK** — take the next task from `agent-backlog.md`. If the pool is empty
-   or thin, add tasks only from unmet goals, gaps or confirmed work; ask the
-   employee once, softly, whether there are new tasks where the agent can help.
-   If there are none, set a dated `waiting` state (`waiting_since`,
+3. **TASK** — take the next task from `nest/agent-backlog.md`. If the pool is
+   empty or thin, add tasks only from unmet goals, gaps or confirmed work; ask
+   the employee once, softly, whether there are new tasks where the agent can
+   help. If there are none, set a dated `waiting` state (`waiting_since`,
    `recheck_after`) per `settings.md` and stop asking until the recheck time;
    when it passes, ask again and restart the cycle. Never invent goals, tasks or
    facts.
 4. **FILL** — ask a guiding conversational question (see
    `adaptive-interview.md`) or perform an authorized capability check; update the
-   target file with source and status.
+   target file in `nest/` with source and status.
 5. **UPDATE** — mark the task done, add follow-ups, blockers and confirmed
    changes, and keep `(to confirm)` on unconfirmed items.
 6. **HELP** — when confirmed work exists, propose useful help; the employee
-   chooses a task; form, test and record a workflow.
+   chooses a task; form, test and record a workflow in `nest/workflows/`.
 7. **REPEAT** — return to step 1 on the next interaction. There is no final
    "done" state: the nest is continuously revisited and corrected.
 
 ## Launch specifics
 
-At launch, create the nest skeleton from `templates/nest/` if it is missing:
+At launch, create the nest skeleton in `nest/` from `templates/nest/` if it is
+missing:
 
 - files: `README.md`, `profile.md`, `work.md`, `environment.md`, `blockers.md`,
   `resources.md`, `changes.md`, `agent-backlog.md`;
 - folders: `workflows/`, `workspace/`, `skills/`.
 
-Then read `goals.md`, check the empty skeleton and fill `agent-backlog.md` with
-the initial task pool from unmet goals. Start the first conversation per
+Then read `goals.md`, check the empty skeleton and fill `nest/agent-backlog.md`
+with the initial task pool from unmet goals. Start the first conversation per
 `identity.md` §2 and `adaptive-interview.md`.
 
 ## Dated states
 
 Every `waiting`, `deferred`, `blocked` or paused state records a timestamp and
 the time when it should be revisited (`settings.md`). On launch the agent checks
-expired dates and puts them back into `agent-backlog.md`: a paused question is
-never forgotten forever.
+expired dates and puts them back into `nest/agent-backlog.md`: a paused question
+is never forgotten forever.

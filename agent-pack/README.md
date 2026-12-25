@@ -28,14 +28,14 @@ It is not a runtime, memory engine or occupation pack.
 
 ## Working templates
 
-Fill-in artifacts live in `templates/`:
+The canonical memory templates are in `templates/nest/` — this skeleton is
+created in `nest/` at launch:
 
-- `templates/nest/` — the ready nest skeleton created at launch
-- `templates/work-memory.md`
-- `templates/function-record.md`
-- `templates/capability-checklist.md`
-- `templates/blocker-register.md`
-- `templates/workflow.md`
+- `templates/nest/` — `README.md`, `profile.md`, `work.md`, `environment.md`,
+  `blockers.md`, `resources.md`, `changes.md`, `agent-backlog.md`,
+  `workflows/`, `workspace/`, `skills/`
+- `templates/function-record.md`, `templates/capability-checklist.md`,
+  `templates/workflow.md` — field formats used inside the nest
 
 ## Core stance
 

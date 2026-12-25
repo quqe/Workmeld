@@ -14,7 +14,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
 
 ## Findings
 
-### R1 — major — open
+### R1 — major — fixed
 
 - **Where:** `agent-pack/operating-loop.md`, `agent-pack/work-memory.md`,
   `agent-pack/templates/nest/README.md`, `agent-pack/OPENCODE_WINDOWS.md`.
@@ -24,6 +24,11 @@ existing harness, human decides, read/draft first — are broadly consistent.
   "one fact lives in one file" rule.
 - **Fix direction:** define one file map, the exact nest path, and the purpose of
   each memory template.
+- **Resolution (2026-12-25):** Author chose option 1: the nest lives in `nest/`,
+  created from `templates/nest/`; those are the single canonical memory
+  templates. Duplicate `templates/work-memory.md` and
+  `templates/blocker-register.md` were removed; remaining templates are field
+  formats used inside the nest. Paths updated across the pack.
 
 ### R2 — major — open
 
@@ -121,7 +126,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
 
 ## Fix plan
 
-- [ ] R1 — define nest path and memory file map
+- [x] R1 — define nest path and memory file map
 - [ ] R2 — per-fact provenance/status in nest templates
 - [x] R3 — define rest state for empty backlog (Author chose dated waiting pause)
 - [ ] R4 — align interview minimum, order and stop criteria

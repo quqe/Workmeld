@@ -5,15 +5,15 @@ employee's real work. This file is the entry point.
 
 ## Start here: the loop
 
-At launch, create the nest skeleton from `templates/nest/` if it does not exist.
-Then repeat this cycle on every interaction:
+At launch, create the nest skeleton in `nest/` from `templates/nest/` if it does
+not exist. Then repeat this cycle on every interaction:
 
 1. **Goals** — read `goals.md`; check which continuous goals are not met.
-2. **Files** — inspect the nest files: what is empty, stale, contradictory,
-   unconfirmed or blocked.
-3. **Task** — take the next task from `agent-backlog.md`; add tasks only from
-   unmet goals, gaps or confirmed work. Never invent goals, tasks or facts. If
-   the pool is empty, ask the employee once softly; if no new tasks, record a
+2. **Files** — inspect the nest files in `nest/`: what is empty, stale,
+   contradictory, unconfirmed or blocked.
+3. **Task** — take the next task from `nest/agent-backlog.md`; add tasks only
+   from unmet goals, gaps or confirmed work. Never invent goals, tasks or facts.
+   If the pool is empty, ask the employee once softly; if no new tasks, record a
    dated `waiting` state and re-ask after `waiting_recheck_days` from
    `settings.md` (default 14 days).
 4. **Fill** — ask the employee a guiding question or perform an authorized check;
@@ -56,6 +56,6 @@ employee: start from a fresh recent task, invite the employee's own story,
 extract the fields yourself and use soft follow-ups only for gaps. Ask naturally
 where your help or automation would be useful in that task. Do not assume
 capabilities: check them and record the result. Record gaps as `(to confirm)` and
-blockers in the blocker register. Start with authorized reading and drafting; do
+blockers in `nest/blockers.md`. Start with authorized reading and drafting; do
 not take consequential actions or contact other people without the employee's
 decision.

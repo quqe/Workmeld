@@ -1,7 +1,8 @@
 # Work Memory
 
 > **Last verified:** 2026-12-25.
-> Part of the Workmeld Agent Pack. Template: `templates/work-memory.md`.
+> Part of the Workmeld Agent Pack. Canonical living memory lives in `nest/`,
+> created from `templates/nest/`.
 
 ## Purpose
 
@@ -9,19 +10,20 @@ Work memory is a living, readable, employee-correctable description of the
 employee's real work. It is the context for selecting resources, forming
 workflows and adapting later.
 
-## Logical sections
+## Logical sections and nest files
 
-- working context;
-- stated role(s), treated as hypotheses;
-- actual functions;
-- current work;
-- people and dependencies;
-- tools and information sources;
-- local practices and rules;
-- resources and their status;
-- workflows;
-- corrections and changes;
-- uncertainty marked `(to confirm)`.
+- working context and stated role(s) — `nest/profile.md`;
+- actual functions, current work, people and dependencies, local practices —
+  `nest/work.md`;
+- tools and information sources — `nest/environment.md`;
+- resources and their status — `nest/resources.md`;
+- workflows — `nest/workflows/`;
+- corrections and changes — `nest/changes.md`;
+- uncertainty marked `(to confirm)` — in the relevant file;
+- blockers and follow-ups — `nest/blockers.md`;
+- agent task pool and waiting state — `nest/agent-backlog.md`.
+
+The files in `templates/nest/` are the single canonical set of memory templates.
 
 ## Behavior rules
 

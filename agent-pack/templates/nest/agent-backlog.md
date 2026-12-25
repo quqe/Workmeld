@@ -4,7 +4,8 @@
 > Anchor document for the agent's next actions. Tasks come from unmet goals in
 > `goals.md`, gaps in the nest, confirmed work and the employee — never invented.
 > Work top to bottom; update status as items complete and add follow-ups found
-> while checking the nest.
+> while checking the nest. Target file paths are relative to the nest root
+> (`nest/`).
 
 | ID | Goal | Task | Target file / section | Why needed | Question or action | Status |
 |---|---|---|---|---|---|---|

@@ -28,9 +28,10 @@ entry file to the `instructions` array in `opencode.json`:
 
 ## What to observe
 
-- nest skeleton created at launch (profile, work, environment, blockers,
-  resources, changes, agent-backlog, workflows/, workspace/, skills/);
-- `agent-backlog.md` has a task pool and the agent works through it in a loop;
+- nest skeleton created at launch in `nest/` (profile, work, environment,
+  blockers, resources, changes, agent-backlog, workflows/, workspace/, skills/);
+- `nest/agent-backlog.md` has a task pool and the agent works through it in a
+  loop;
 - first message tone: colleague-like, plain language, not an information system;
 - interview questions: anchored on a fresh recent task, guiding not interrogating;
 - workspace files actually filled as answers arrive;

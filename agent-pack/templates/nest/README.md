@@ -1,7 +1,9 @@
 # Workmeld Nest
 
-This is the employee's Workmeld workspace: the interconnected files the agent
-uses to understand and support the employee's real work.
+This folder (`nest/` in the workspace) is the employee's Workmeld workspace: the
+interconnected files the agent uses to understand and support the employee's real
+work. The agent creates it from `templates/nest/` at launch; all paths inside
+the nest are relative to the nest root.
 
 ## Structure
 
