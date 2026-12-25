@@ -46,6 +46,7 @@ Upload or record a weekly sync → get minutes with decisions, commitments and t
 ## Docs
 
 - [`CONCEPT.MD`](./CONCEPT.MD) — full concept: market, product, architecture, MVP, roadmap.
+- [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md) — working draft: calendar-first PM cockpit direction (for author discussion).
 - [`AGENT.MD`](./AGENT.MD) — working notes and invariants for AI agents and maintainers.
 - [`docs/STACK.md`](./docs/STACK.md) — technical stack and architecture decisions (ADR-0001).
 - [`docs/BACKLOG.md`](./docs/BACKLOG.md) — task backlog and launch checklist.

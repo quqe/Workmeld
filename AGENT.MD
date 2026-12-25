@@ -2,7 +2,7 @@
 
 > A file to be filled in over time. It accumulates the knowledge, invariants and agreements needed by an AI agent (and contributors) helping to develop ProjAgent.
 
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-25
 
 ---
 
@@ -11,7 +11,7 @@
 - **ProjAgent** (project + agent; also reads as "pro agent") — an open-source, chat-first agent harness for project managers, "OpenCode for PM".
 - Essence: an assistant you discuss projects with and make decisions with; it listens to meetings, remembers the project, keeps its vector, and turns conversations into artifacts and actions.
 - **Status:** concept; no code yet.
-- **Documents:** `README.md` (overview), `CONCEPT.MD` (full concept: market, product, architecture, MVP, roadmap), `docs/STACK.md` (ADR-0001: technical stack and architecture decisions), `docs/BACKLOG.md` (task backlog).
+- **Documents:** `README.md` (overview), `CONCEPT.MD` (full concept v0.2: market, product, architecture, MVP, roadmap), `docs/CONCEPT_V0.3_DRAFT.md` (working draft: calendar-first PM cockpit direction, pending author decisions), `docs/STACK.md` (ADR-0001: technical stack and architecture decisions), `docs/BACKLOG.md` (task backlog).
 - **Author's goals:** a useful open tool + professional recognition; not monetization.
 - **Audience:** project managers at large companies (not necessarily IT); geography — worldwide, English-first.
 - **Adoption model:** individual-first (a PM can start alone, without a company-wide rollout).
@@ -55,6 +55,7 @@
 | 2026-12-18 | Walking Skeleton v1 implemented per `docs/SCAFFOLD_PLAN.md`: core services, SQLite schema/migrations, meet-scribe import adapter, mock provider, chat SSE, skills `meeting-minutes`/`project-vector`, scheduler + notifications, React UI shell, seed, tests, Docker, CI | accepted |
 | 2026-12-18 | Meet-scribe alpha (`/code/meet-scribe-mcp`) is the first external transcription backend via configurable adapter (`MEETSCRIBE_URL`/`MEETSCRIBE_TOKEN`); local ASR worker remains a stub | accepted |
 | 2026-12-18 | Web UI is fully bilingual (EN/RU) with a sidebar/settings language switcher and persisted preference; browser language auto-detected on first visit | accepted |
+| 2026-12-25 | Working concept v0.3 draft (calendar-first PM cockpit for IT PMs: internal calendar + deferred Outlook/Google sync, graph memory, org directory/colleague calendars, Gantt/Kanban/resources, wizards) recorded in `docs/CONCEPT_V0.3_DRAFT.md`; conflicts with v0.2 invariants are open; no invariant changed yet | draft / open |
 | — | Transcription in MVP: local-first or cloud by default | open |
 
 ---
@@ -67,6 +68,7 @@
 - [x] MVP stack and repository structure fixed in `docs/STACK.md`.
 - [x] Storage schema and workspace layout implemented (`apps/server/migrations/0001_init.sql`; raw/events/views/artifacts conventions in code and concept ch. 3).
 - [x] Skill framework + docs (`skills/*/SKILL.md`), runner, and two built-in skills: `meeting-minutes`, `project-vector`.
+- [ ] Decide the v0.3 direction and resolve the forks in `docs/CONCEPT_V0.3_DRAFT.md` §11 (calendar-first pivot, ICP, planning scope, graph-on-SQLite, deployment/connectors, MVP wedge).
 - [ ] Decide the data source for PM-Bench (synthetic / anonymized real transcripts).
 - [ ] Reserve the name: domain (`projagent.dev/.ai/.pm/.io/.app/.org` free; `.com` taken), GitHub org; npm/PyPI free.
 - [ ] Spike: portable ASR sidecar for macOS/Windows (self-contained Python vs ONNX/sherpa-onnx/whisper.cpp).
