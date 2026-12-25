@@ -758,6 +758,58 @@ ready-made employee methodology + adaptive individual work profile/goals
 employee-owned local-first/open-source memory and BYO models. The question
 "why not Copilot Cowork/Claude Cowork?" must have a concrete answer.
 
+**Regulations/onboarding market check + killer-feature verdict (2026-12-25):**
+
+- "AI assistant for company regulations + onboarding" is already a product
+  category: **Yandex 360 Alice AI for Business** (collects regulations/
+  instructions/rules into a knowledge base, answers with sources, advertises
+  new-hire onboarding; Mail/Disk/Calendar/Tracker/Wiki + plugins Bitrix24/
+  amoCRM/1C; SSO/access controls; from ~990 ₽/mo add-on); **GigaChat Business/
+  Enterprise** (private cloud/hybrid, SSO, access); Russian integrators sell
+  regulation Q&A bots from ~100k ₽ / ~2 weeks and Telegram onboarding buddies.
+  Globally: **Glean** (permission-aware enterprise search/assistant/agents,
+  citations, onboarding Q&A), **Sana (Workday)** AI Tutor/learning onboarding,
+  **Guru** (governed knowledge, cited answers), **Moveworks/Leena AI**
+  (employee-service workflows), **Workday Sana**, **Cohere North** (VPC/on-prem,
+  admin/audit), Microsoft 365 Copilot/SharePoint policy agents; RAG compliance
+  copilots (Kopik, Cassidy, CustomGPT.ai, GLIK, Accuris) with citations/
+  versioning/audit/escalation.
+- Best practice is well known: exact clause citations, version/effective date/
+  owner, permission-aware retrieval, no-answer/escalation, audit trail, test
+  questions, stale/conflict handling. Market onboarding claims ~25–40% faster
+  time-to-productivity (secondary/vendor data; treat cautiously).
+- **Killer features to emphasize (combination, not one feature):**
+  1. personal transparent **work rules + rule-cited action fuse** ("why did you
+     do that?", editable "how I work with you");
+  2. **continuous individual work profile/goals** and role adaptation (not just
+     document Q&A);
+  3. **regulations as active operating knowledge** tied to duties, approvals,
+     forms, deadlines, checks and reminders — not a passive knowledge base;
+  4. **function→tool delegation + learning internal/proprietary tools**
+     (Planograph, Outlook desktop, long-tail/self-built systems, MCP/API/GUI
+     fallback, incident re-learning);
+  5. **employee-owned local-first/open-source harness + trusted model choice**
+     (any company-approved or user-trusted LLM), portable memory/profile;
+  6. **new-hire adaptation accelerator** (3–6 months → 2–4 weeks) as a
+     measurable value story, needing pilot proof (regulations alone are not
+     sufficient; people/context/practice matter).
+- **Critique / limits:** regulation Q&A + onboarding alone is commoditizing
+  (Yandex 360/Glean/Sana/cheap bots); leading with it alone is weak. Onboarding
+  compression claim (4–6×) exceeds typical market claims (25–40%) and needs
+  real metrics; stale/contradictory regulations are worse than none; trusted
+  company model exists in the author's company but not everywhere (BYO/cloud
+  with notice); legal/compliance liability remains with company/employee.
+- **Worth doing / monetization verdict:** as a personal tool + pilot inside the
+  author's company — yes, low-cost and rational (own pain, approved internal
+  model, Outlook desktop/Planograph/regulations access; start with one role and
+  2–4-week experiment, measure value). As a startup/income source — not yet:
+  first prove weekly use, measurable pilot improvement (regulation answer time,
+  meeting-prep time, time-to-first-independent-task, fewer errors), demand from
+  5–10 PMs/colleagues, and a clear wedge vs ecosystem suites; monetization is
+  later/enterprise (team server/SSO/admin/audit/on-prem, connectors, support,
+  custom corpus/onboarding, plugin marketplace) — individual open-source app
+  itself is unlikely to be a direct revenue source.
+
 **What incumbents cover vs what ProjAgent proposes (short answer):**
 
 - Copilot Cowork / Claude Cowork / ChatGPT agents cover pieces: work context
