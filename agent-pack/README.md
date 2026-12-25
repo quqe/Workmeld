@@ -23,9 +23,10 @@ It is not a runtime, memory engine or occupation pack.
 9. `work-memory.md` — work-memory structure, provenance and update rules.
 10. `function-decomposition.md` — functions, tasks and records.
 11. `resources.md` — need analysis, catalog-first discovery and evaluation.
-12. `workflows.md` — workflow document and quality rules.
-13. `adaptation.md` — continuous learning and confirmed changes.
-14. `evaluations.md` — evaluation scenarios (alpha placeholder).
+12. `catalog-schema.md` — catalog entry schema, review statuses, activation levels.
+13. `workflows.md` — workflow document and quality rules.
+14. `adaptation.md` — continuous learning and confirmed changes.
+15. `evaluations.md` — evaluation scenarios (alpha placeholder).
 
 ## Working templates
 

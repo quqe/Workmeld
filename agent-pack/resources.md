@@ -13,6 +13,9 @@ existing capabilities and resources before searching publicly.
 Inspect the curated Workmeld Catalog maintained by the Author with the agent.
 Only then consider public discovery. Public discoveries remain candidates until
 review; automatic activation is limited to entries approved for that level.
+Entry fields, review statuses and activation levels are defined in
+`catalog-schema.md` (`reference-only`, `adapt`, `install` — separately for text
+and executable content).
 
 Distinguish three states explicitly:
 

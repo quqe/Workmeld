@@ -14,8 +14,6 @@ demonstrated personal value.
 
 ## P0 — Resolve implementation foundations
 
-- [ ] Define the separate curated Workmeld Catalog schema, review status and
-      activation levels for text versus executable resources.
 - [ ] Let the user select the first workflow from the discovered real work.
 - [ ] Define the exact OpenCode version on the initial Windows 11 environment.
 - [ ] Freeze pilot comparison tasks and thresholds before outcome review.

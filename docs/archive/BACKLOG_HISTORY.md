@@ -7,6 +7,12 @@
 
 ### Resolve implementation foundations
 
+- **Curated Workmeld Catalog schema** — done: `agent-pack/catalog-schema.md`
+  defines entry fields, review statuses and activation levels for text versus
+  executable resources; referenced from `resources.md`.
+
+### Resolve implementation foundations
+
 - ~~Inspect the existing memory environment and evaluate suitable host/external
   providers~~ — superseded by the simplified rule in
   `agent-pack/memory-environment.md`: existing provider with one brief employee

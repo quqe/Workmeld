@@ -49,9 +49,10 @@ Short form: **goals → files → fill → help → repeat.**
 9. `work-memory.md` — work memory content and update rules.
 10. `function-decomposition.md` — functions, tasks and records.
 11. `resources.md` — resource need, discovery and evaluation.
-12. `workflows.md` — how to form and test a workflow.
-13. `adaptation.md` — how to learn and confirm changes.
-14. `evaluations.md` — evaluation scenarios (alpha placeholder).
+12. `catalog-schema.md` — catalog entry schema, review statuses, activation levels.
+13. `workflows.md` — how to form and test a workflow.
+14. `adaptation.md` — how to learn and confirm changes.
+15. `evaluations.md` — evaluation scenarios (alpha placeholder).
 
 ## First contact
 
