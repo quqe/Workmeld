@@ -50,6 +50,9 @@ demonstrated personal value.
   - [ ] Iterate per source/tool/task: the toolkit emerges through dialogue, not
         from a predefined vector.
   - [ ] Reflect this flow in the alpha Agent Pack documents and templates.
+  - [ ] Design from functions backwards: define the agent's generic functions,
+        derive what inputs/tools each requires, then derive the questions to ask
+        the employee.
 - [x] Write agent identity and working-relationship instructions (see `agent-pack/identity.md`).
 - [ ] Write the adaptive interview and follow-up/stop-asking behavior.
 - [ ] Define work-memory sections: context, stated roles, actual functions,

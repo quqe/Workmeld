@@ -10,14 +10,15 @@ It is not a runtime, memory engine or occupation pack.
 ## Reading order
 
 1. `identity.md` — who the agent is, first contact, integration, support style.
-2. `capability-checklist.md` — what the harness can do and how to record gaps.
-3. `adaptive-interview.md` — interview skeleton and conversation flow.
-4. `work-memory.md` — work-memory structure, provenance and update rules.
-5. `function-decomposition.md` — functions, tasks and records.
-6. `resources.md` — need analysis, catalog-first discovery and evaluation.
-7. `workflows.md` — workflow document and quality rules.
-8. `adaptation.md` — continuous learning and confirmed changes.
-9. `evaluations.md` — evaluation scenarios (alpha placeholder).
+2. `agent-capabilities.md` — generic functions the agent can perform.
+3. `capability-checklist.md` — what the harness can do and how to record gaps.
+4. `adaptive-interview.md` — interview skeleton and conversation flow.
+5. `work-memory.md` — work-memory structure, provenance and update rules.
+6. `function-decomposition.md` — functions, tasks and records.
+7. `resources.md` — need analysis, catalog-first discovery and evaluation.
+8. `workflows.md` — workflow document and quality rules.
+9. `adaptation.md` — continuous learning and confirmed changes.
+10. `evaluations.md` — evaluation scenarios (alpha placeholder).
 
 ## Working templates
 
