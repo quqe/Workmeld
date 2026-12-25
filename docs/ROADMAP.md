@@ -1,76 +1,71 @@
-# ProjAgent — Short Roadmap (one page)
+# Workmeld — Adaptive Assistant Roadmap
 
-**Updated:** 2026-12-25 · **Status:** concept phase, no new code yet
-**Concept:** [`CONCEPT.MD`](../CONCEPT.MD) · **ADRs:** 0002–0005
+**Concept:** [`CONCEPT.MD`](../CONCEPT.MD)
 
 ## Principle
 
-Small steps, each with a clear goal and exit gate. Depth in one personal
-assistant loop first; breadth and network later. No step starts before the
-previous one proves value.
+Develop the Agent Pack, not another harness. Prove that the agent can understand
+real mixed work, build useful work memory, acquire appropriate resources and form
+a workflow. Validate one real workflow before expanding.
 
-## Stage 0 — Concept core (now)
+## Stage 1 — Adaptive Agent Pack v0
 
-- **Goal:** turn the author's vision into a testable agent core.
-- **Build (documents only):** work-profile & work-goals model; continuous
-  work-context assessment loop spec (signals, adaptation, boundaries);
-  Harness Context Manifest v0 incl. environment assessment/capability gaps;
-  agent rulebook/skills + capability catalog v0; onboarding interview script;
-  employee work rules ("how I work with you") + rule-cited action gate (D19,
-  ADR-0006), composable rule blocks + draft PM starter pack (D22); company
-  regulations ingestion/citation/company-rule blocks (D24); trusted-model
-  notice/consent flow + red-letter data-flow wording (D25); sandboxed
-  external-tool class, transcription only for now (D23); tool-binding/
-  control-channel model (API/MCP/browser/GUI computer use, incident-driven
-  re-learning); evaluate existing harnesses (OpenCode first) and gaps before
-  any own-harness work; Slice A scope and go/no-go criteria; one-page roadmap.
-- **Exit gate:** author confirms the concept and Slice A scope.
+- **Goal:** encode a universal discovery and adaptation method.
+- **Build:**
+  - agent identity and working relationship;
+  - adaptive interview;
+  - work-memory structure, provenance and correction rules;
+  - memory-environment discovery and candidate evaluation plan;
+  - function/task decomposition;
+  - curated catalog schema and resource discovery, evaluation and activation rules;
+  - user-specific workflow template;
+  - continuous-adaptation loop;
+  - OpenCode capability checklist;
+  - evaluations for mixed duties, title/work mismatch, new tasks, stale memory,
+    unsafe resources and missing host capabilities.
+- **Exit:** the author reviews the complete method and its evaluation scenarios.
 
-## Stage 1 — Personal assistant alpha (Slice A)
+## Stage 2 — Work-memory and resource reference run
 
-- **Goal:** the author uses a ready-made personal work assistant on real
-  project work, local-first, single user.
-- **Build:** prototype on existing harness (OpenCode candidate) + agent rules/
-  skills; employee work rules page + "why did you do that?" + rule-cited action
-  gate; adaptive onboarding (role, tasks, goals, tools) + continuous
-  work-context assessment and profile/goal updates; environment assessment and
-  control-channel choice (API/MCP/browser/GUI computer use where needed,
-  approvals); Microsoft Outlook
-  desktop read (calendar/mail) + meeting brief + draft invite/message →
-  approval → publish; Planograph learned connector (read projects/tasks/
-  milestones); SQLite memory graph + transcript/document ingestion → decisions/
-  commitments/risks; reminders; minimal UI (onboarding, assistant, approvals,
-  calendars/meetings views as needed).
-- **Non-goals:** network of harnesses/A2A, team/company server, manager
-  approval workflows, full Outlook/MS Project clone, mass email/messenger
-  intake.
-- **Exit gate:** used on real projects without manual tinkering; short
-  time-to-first-value; Outlook/Planograph read reliable; useful meeting prep/
-  reminders/plan awareness.
+- **Goal:** demonstrate correct understanding and resource selection on OpenCode.
+- **Run:**
+  - load the Agent Pack through existing OpenCode mechanisms on Windows 11;
+  - verify authorized model and required host capabilities;
+  - inspect the memory environment and compare the fallback with suitable existing
+    providers using the same operations;
+  - conduct the real author interview;
+  - produce and confirm work memory v0;
+  - let the user select one actual recurring or painful task;
+  - check the curated catalog first and evaluate candidate resources;
+  - form the first user-specific workflow without modifying the harness core.
+- **Exit:** the work model is confirmed, mixed duties are represented correctly,
+  and the resource/workflow choice is justified.
 
-## Stage 2 — Daily work loop
+## Stage 3 — Real-work pilot
 
-- **Goal:** the assistant becomes part of the author's weekly work routine.
-- **Build:** Planograph updates via approval; calendar safety publish/invites;
-  transcripts → decisions/commitments follow-up; work-goal tracking and
-  continuous role/goal discovery; read-mostly Gantt↔Kanban/resources views;
-  more work functions and skills; open-source alpha readiness (docs, demo,
-  evals).
-- **Exit gate:** measurable time saved / forgotten items prevented; the author
-  trusts and uses approvals; first external feedback from PMs/colleagues.
+- **Goal:** establish net value and adaptation quality.
+- **Run:**
+  - execute authorized read/draft work;
+  - compare the general agent, Workmeld and relevant resource-only approaches;
+  - measure memory correctness, time to useful workflow, output quality,
+    corrections, setup effort and net task time;
+  - test one later correction or newly discovered duty;
+  - record unauthorized installations, actions and data transmissions.
+- **Exit:** documented GO / PIVOT / STOP against thresholds fixed before the
+  outcome review.
 
-## Stage 3 — Expansion
+## Stage 4 — Repeatability after demonstrated value
 
-- **Goal:** broaden tools, roles and collaboration without changing the core.
-- **Build:** more tools via learned connectors/MCP; project wizards
-  (initiation, join-in-progress); portability/export; first team/connected
-  harness requests (human decides; A2A direction); optional team/on-prem
-  server later; more employee roles.
-- **Exit gate:** repeatable onboarding for non-author employees; demand for
-  team/company features.
+- **Goal:** separate the universal adaptation method from one user and host.
+- **Run:** test another real function from the same user's mixed work, a second
+  suitable harness or another employee.
+- **Build only if evidenced:** one additional user-specific workflow or small
+  integration adapter.
+- **Exit:** evidence about generalization rather than one demonstration.
 
-## Parked until proven later
+## Scope guard
 
-Company-wide platform/SSO/RBAC/admin console, autonomous agents acting for
-people, manager escalation workflows, full mail/messenger clients, full
-planner/calendar clones, multi-tenant cloud.
+No stage includes a proprietary harness/runtime or memory engine, a fixed
+profession boundary, uncontrolled external-code execution, replacement work
+applications, a company platform or marketplace. A custom harness requires the
+contingency process in `AGENT.MD` §3 and a new explicit author decision.

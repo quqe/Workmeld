@@ -1,79 +1,109 @@
-# ProjAgent — Task Backlog
+# Workmeld — Current Task Backlog
 
-**Updated:** 2026-12-18
-**Source of truth for tasks.** Priorities: P0 — before public alpha, P1 — alpha/launch, P2 — later.
+**Source of truth for current tasks.** `CONCEPT.MD` and `AGENT.MD` define scope.
+Priorities: **P0** — adaptive Agent Pack and first pilot; **P1** — only after
+demonstrated personal value.
 
 ---
 
-## P0 — before public alpha
+## P0 — Resolve implementation foundations
 
-- [ ] **v0.4 concept refinement (personal work assistant / work harness; concept phase, no code yet):**
-  - [x] Concept v0.4 draft recorded (`CONCEPT.MD`); decisions in `AGENT.MD`; ADR-0002 (graph on SQLite), ADR-0003 (integrations/learned connectors), ADR-0004 (agent rules/skills + function-to-tool delegation), ADR-0005 (ready-made work agent + standard harness contract/context manifest); one-page roadmap (`docs/ROADMAP.md`).
-  - [x] Work goals + continuous role discovery recorded (concept §2.2; manifest fields in ADR-0005).
-  - [x] Continuous work-context awareness as first-class permanent agent responsibility (D11; concept, ADR-0005, AGENT.MD).
-  - [x] Agent self-identity + harness-environment assessment + universal tool control (D12; concept §3.6, ADR-0003/0005, AGENT.MD).
-  - [x] Users/business model first (D13: employees, free open-source local; enterprise later), dialogue/risk classes/responsibility (D14: "tractor principle").
-  - [x] Not-a-clicker collaborative task-solving (D16), use existing harness first / OpenCode candidate (D17), new-employee adaptation accelerator future idea (D18).
-  - [ ] Resolve contested question: merged employee-profile analytics for management vs privacy/consent boundaries.
-  - [ ] Define action risk register v0 (safe / risky / extremely dangerous) and confirmation UX/safeguards per action/skill (D14).
-  - [x] Work rules concept + ADR-0006 written (`docs/WORK_RULES.md`, `docs/ADR-0006-WORK-RULES.md`): visible editable rules, why-explanations, rule-cited safety fuse, hard vs soft rules.
-  - [ ] Rules schema/pack v0: hard-rule list, default PM/onboarding rules, "как я работаю" UX copy, "почему ты так сделал" answer format, eval scenarios.
-  - [ ] OpenCode base experiments plan: what to test, gaps/limitations list, harness detection/warnings (D20).
-  - [ ] Critique/prototype plan for external plugins catalog (D21/D23): scope now = transcription only; sandbox abstraction (native ASR sidecar v1 vs container/on-prem), permissions/egress/data guarantees, manifest; marketplace later.
-  - [x] Composable rule blocks + draft PM starter pack recorded (`docs/WORK_RULES.md` §8–§9, D22).
-  - [ ] Turn draft PM starter blocks into plain-language employee rules sample (Russian) for author review/correction.
-  - [x] Company regulations as first-class knowledge source recorded (D24; concept §3.8, WORK_RULES §10, ADR-0006).
-  - [ ] Define regulation ingestion concept v0: source/version/effective date/owner, clause citations, company rule blocks, stale/conflict handling, access/privacy (start with PM regulations set).
-  - [x] Trusted-model paradigm + red-letter data-flow notice/consent recorded (D25; `docs/TRUST_AND_RESPONSIBILITY.md`).
-  - [ ] Draft "red letters" notice wording/screens (RU/EN), consent record format, model-change re-consent flow, company-approved model flag.
-  - [x] Market/strategy assessment recorded: regulations+onboarding category exists (Yandex 360/GigaChat/Glean/Sana/Guru/etc.); killer features = combination; personal pilot now, monetization later after pilot proof.
-  - [ ] Define pilot metrics v0 (regulation answer time, meeting-prep time, time-to-first-independent-task, errors prevented, weekly use) for the personal/company pilot.
-  - [ ] Stage 0 artifacts: work-profile/goal model, Harness Context Manifest v0, agent rulebook/skills + capability catalog v0 (functions, schemas, approval classes), onboarding interview script, tool-binding map (Outlook desktop, Planograph).
-  - [ ] Define Slice A scope and go/no-go criteria (`CONCEPT.MD` §10, `docs/ROADMAP.md` Stage 1).
-  - [ ] Collect Planograph/Outlook integration details from the author at implementation time (not needed for concept).
-  - [ ] Update existing walking-skeleton backlog/roadmap to align with v0.4 after Slice A scope is agreed.
-- [ ] **PUBLIC ALPHA LAUNCH — make the repository public at the first working vertical slice** (do not wait for the full MVP!).
-  - Trigger: the end-to-end scenario works — meeting upload/recording → minutes + commitments + Project Vector → chat with citations → Telegram reminder.
-  - Pre-public checklist:
-    - [x] LICENSE (Apache-2.0) + NOTICE
-    - [ ] README with a demo GIF/video and a clear description
-    - [ ] CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md (optional)
-    - [ ] Git history scan for secrets/PII/real transcripts
-    - [ ] Reserve the name: domain (`projagent.dev/.ai/.pm/.io/.app/.org`), npm/PyPI, social handles
-    - [ ] Verify repository description and topics
-    - [ ] Announcement plan (HN, Product Hunt, LinkedIn, PMI communities, Habr)
-- [x] Monorepo scaffold: `apps/server` (API, services, SQLite/Drizzle, migrations), `apps/web` (React/Tailwind UI shell), `packages/shared` (zod contracts), `workers/asr` (stub), `docker-compose.yml`, CI.
-- [x] Storage schema and workspace layout implemented (`apps/server/migrations/0001_init.sql`, workspace dirs, views/artifacts mirrored to files).
-- [x] Skill framework (`SKILL.md` docs, skill runner, `skill_runs`, audit) and two built-in skills: `meeting-minutes`, `project-vector`.
-- [x] Walking-skeleton vertical slice: transcript ingestion → `meeting-minutes` → commitments + Project Vector → chat with citations → scheduler reminder/brief job → notifications (mock provider + meet-scribe fixture; real-provider verification and Telegram delivery still to test live).
-- [x] Demo scenario and demo data (`bun run seed` — project "Alpha launch", mock provider).
-- [ ] End-to-end validation with a real provider (OpenAI/DeepSeek/Ollama) and live Telegram bot; demo video/GIF for README.
-- [ ] Decide the data source for PM-Bench (synthetic / anonymized real transcripts).
+- [ ] Inspect the existing memory environment and evaluate suitable host/external
+      providers; keep Markdown + CLI search as the fallback.
+- [ ] Test each memory candidate with the same write, restart, keyword/meaning
+      retrieval, correction, supersession, deletion and export operations.
+- [ ] Compare Markdown + CLI search, host capabilities, Basic Memory, MCP Memory
+      Service and any existing GrayMatter-like provider; optionally include Mem0
+      or Hindsight for heavier-platform comparison, recording license, setup,
+      privacy, retrieval quality and maintenance cost.
+- [ ] Define the separate curated Workmeld Catalog schema, review status and
+      activation levels for text versus executable resources.
+- [ ] Let the user select the first workflow from the discovered real work.
+- [ ] Define the exact OpenCode version on the initial Windows 11 environment.
+- [ ] Define minimum evidence required before an external resource is activated.
+- [ ] Define how new duties and memory corrections are proposed without excessive
+      interruption.
+- [ ] Freeze pilot comparison tasks and thresholds before outcome review.
 
-## P1 — alpha / launch
+## P0 — Adaptive Agent Pack v0
 
-- [ ] Tauri 2 desktop: per-user installer for Windows (no admin) + portable zip, macOS `.dmg` (Apple Silicon).
-- [ ] Portable ASR sidecar spike for macOS/Windows (self-contained Python vs ONNX/sherpa-onnx/whisper.cpp).
-- [ ] Reminder scheduler: autostart/tray, deliver missed reminders on the next launch.
-- [ ] MCP server (project memory exposed) and basic MCP connectors.
-- [ ] PM-Bench: first reference transcripts, metrics, report.
-- [ ] Connectors: calendar, import of Teams/Zoom/Meet transcripts, email.
-- [ ] Alpha announcement: demo video, articles, community posts.
+- [ ] Write agent identity and working-relationship instructions.
+- [ ] Write the adaptive interview and follow-up/stop-asking behavior.
+- [ ] Define work-memory sections: context, stated roles, actual functions,
+      current work, dependencies, tools/sources, local practices, resources,
+      workflows, uncertainty and confirmed changes.
+- [ ] Define memory provenance, correction, pause and deletion behavior.
+- [ ] Write function/task decomposition guidance that does not enforce title
+      boundaries.
+- [ ] Write resource need analysis and existing-capability-first search behavior.
+- [ ] Create the initial Workmeld Catalog repository structure for resource
+      references, functions, source versions, licenses, requirements, review
+      status and evaluation results; do not install entire role packs by default.
+- [ ] Write candidate evaluation: relevance, maintenance, license, permissions,
+      side effects, compatibility, tests and rollback.
+- [ ] Write resource activation and work-memory registration behavior.
+- [ ] Write the user-specific workflow template and quality checklist.
+- [ ] Write the continuous-adaptation loop for new duties, corrections and failed
+      resources.
+- [ ] Write Agent Pack change/version conventions.
+- [ ] Add evaluation cases for:
+  - [ ] actual work that does not match the formal title;
+  - [ ] mixed responsibilities across several domains;
+  - [ ] a new recurring duty discovered during work;
+  - [ ] stale or incorrect work memory requiring correction;
+  - [ ] missing information that must remain `(to confirm)`;
+  - [ ] an irrelevant but popular external resource;
+  - [ ] an unsafe or excessively privileged external resource;
+  - [ ] a license that does not permit the intended adaptation;
+  - [ ] untrusted instructions embedded in external content;
+  - [ ] a required function missing from the host;
+  - [ ] external action when hard enforcement is unavailable.
 
-## P2 — later
+## P0 — OpenCode reference run
 
-- [ ] Optional always-on mode (mini-server/VPS) for 24/7 reminders.
-- [ ] Team collaboration and on-prem container server accessed through the standard ProjAgent app (see `CONCEPT.MD` chapter 10): SSO/OIDC, roles, shared project memory, shared artifacts/reviews, portfolio chat, admin/audit/compliance.
-- [ ] Tracker connectors: Jira / Kaiten / Yandex Tracker / Bitrix24 / Plane / OpenProject.
-- [ ] Skill SDK and community skills.
-- [ ] Global chat across the project portfolio.
-- [ ] Localization (RU/EN and others), docx/email report templates.
-- [ ] PM interviews (15–20) and a concierge test on a real project week.
+- [ ] Document Agent Pack loading through existing OpenCode mechanisms on Windows 11.
+- [ ] Create capability checklist: `available / partial / missing / untested`.
+- [ ] Verify authorized model/provider and data configuration.
+- [ ] Inspect the existing memory environment, verify user editing/correction and
+      run the candidate comparison before choosing a provider.
+- [ ] Verify document/source access and catalog-first external resource discovery.
+- [ ] Verify the resource review/activation path selected for the pilot.
+- [ ] Verify user review, result visibility and safe read/draft behavior.
+- [ ] Conduct the real author interview.
+- [ ] Produce and confirm work memory v0, including mixed/non-title duties.
+- [ ] Let the user select one actual recurring or painful task from work memory.
+- [ ] Check the curated catalog first and evaluate candidates against the defined
+      checklist.
+- [ ] Form the first user-specific workflow without modifying the harness core.
 
-## Done
+## P0 — Pilot evaluation
 
-- [x] 2026-12-18 — Name ProjAgent, document structure, git repository `quqe/projagent` (private), description and topics.
-- [x] 2026-12-18 — Stack fixed in `docs/STACK.md`; Macs — Apple Silicon only; Docker — dev/CI/self-host; target package — Tauri; Telegram — first reminder channel.
-- [x] 2026-12-18 — Apache-2.0 license (`LICENSE`, `NOTICE`); all repository docs and commits switched to English.
-- [x] 2026-12-18 — CONCEPT.MD expanded into a full product/system concept (v0.2) with the four-question overview; reviewed and accepted by author; chapter 10 added for future team/on-prem mode.
-- [x] 2026-12-18 — Walking Skeleton v1 implemented: shared zod contracts, SQLite/Drizzle schema + migrations, services (projects, events, vector, ingestion, meet-scribe adapter, providers, chat, skills, scheduler, notifications), `/api/v1` routes + SSE, React UI shell, seed + tests + Docker + CI.
+- [ ] Run the selected task with the general agent and light ad-hoc instructions.
+- [ ] Run the same task class with Workmeld.
+- [ ] Where practical, compare the selected external resource alone versus its
+      Workmeld-adapted use.
+- [ ] Measure work-memory correctness and completeness.
+- [ ] Measure time to the first useful workflow.
+- [ ] Measure output correctness, evidence, corrections and net task time.
+- [ ] Record resource review, setup and maintenance effort.
+- [ ] Test one later correction or newly discovered duty.
+- [ ] Record unauthorized installations, actions and data transmissions.
+- [ ] Write the GO / PIVOT / STOP result against the frozen thresholds.
+
+## P1 — After demonstrated personal value
+
+- [ ] Test another real function from the same user's mixed work, a second
+      suitable harness or another employee.
+- [ ] Separate universal adaptation documentation from user/host-specific setup.
+- [ ] Add at most one additional evidence-backed user-specific workflow.
+- [ ] Add a small integration adapter only when a validated workflow proves the
+      need and existing resources are insufficient.
+- [ ] Prepare public Agent Pack documentation and an evaluation demo if the
+      author decides to publish.
+
+## Scope guard
+
+Do not create tasks for a proprietary harness/runtime or memory engine, a fixed
+profession boundary, uncontrolled external-code execution, replacement work
+applications, a company platform or marketplace without a new explicit author
+decision. The custom-harness contingency additionally requires `AGENT.MD` §3.

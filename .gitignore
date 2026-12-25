@@ -1,28 +1,10 @@
-# Local memory daemon state
+# Local agent tooling
 .graymatter/
+.tools/
 
 # Environment / secrets
 .env
 .env.*
-!.env.example
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
-.pytest_cache/
-
-# Node / Bun
-node_modules/
-dist/
-.bun/
-
-# Local data and databases
-data/
-*.db
-*.sqlite
-*.sqlite-*
 
 # OS / editors
 .DS_Store
