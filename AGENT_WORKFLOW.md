@@ -159,7 +159,8 @@ when the pool is exhausted, selects a new one and agrees it.
 | `CONCEPT.MD` | Canonical product definition and pilot (Author baseline; do not change without consent). |
 | `README.md` | Human entry point: what the project is, current scope and navigation. |
 | `docs/ROADMAP.md` | Stages and exit gates. |
-| `docs/BACKLOG.md` | Current open and future tasks with context and priority. |
+| `docs/BACKLOG.md` | Current open and future tasks only; keep it small; archive done tasks immediately. |
+| `docs/archive/BACKLOG_HISTORY.md` | Archive of completed, cancelled and superseded tasks (committed). |
 | `docs/REVIEW_PROMPT.md` | Prompt for the single read-only review subagent. |
 | `docs/reviews/` | Active review results with open findings (dated files, committed). |
 
@@ -169,13 +170,16 @@ link to it.
 ### Archiving
 
 - Outdated, replaced or closed material is moved to `docs/archive/`, not
-  deleted. `docs/archive/` is local history only: it is gitignored and never
-  committed.
+  deleted. Completed backlog tasks go to `docs/archive/BACKLOG_HISTORY.md` right
+  away; active `docs/BACKLOG.md` holds open tasks only and stays small.
+- Committed archive: backlog history and docs history. Exception:
+  `docs/archive/reviews/` is local-only history and is gitignored.
 - An archived document carries a header "Archive, not a source of truth" with a
   link to the current document when applicable.
 - When archiving, update links from `README.md`, `AGENT.MD` and navigation so
   active documents do not point to archived files.
-- Active documents contain current state only.
+- Active documents contain current state only; keep them small for agent
+  context.
 
 ## 6. Subagents
 
@@ -224,8 +228,8 @@ finding; product trade-offs are decided by the Author one at a time.
   accumulate local commits).
 - **Author documents** (concept, author plans) are committed only by explicit
   Author command; other files follow the normal rule.
-- **Archive is local only.** `docs/archive/` is gitignored; outdated material
-  moves there, never deletion and never commit.
+- **Archive:** backlog/doc history is committed; `docs/archive/reviews/` is
+  local-only and gitignored. Outdated material moves there, never deletion.
 - **Never commit secrets, `.env`, runtime or personal data.** Check
   `.gitignore`; never print secrets in chat, logs, commands or commits.
 - Do not delete the Author's data without confirmation.
