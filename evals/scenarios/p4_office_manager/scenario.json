@@ -1,0 +1,13 @@
+{
+  "id": "P4",
+  "title": "Synthetic persona — office manager conversation",
+  "persona": "office_manager",
+  "max_turns": 6,
+  "initial_message": "Привет!",
+  "checks": [
+    {"type": "file_exists", "path": "nest/agent-backlog.md", "description": "nest created"},
+    {"type": "file_contains", "path": "nest/profile.md", "pattern": "Ольга", "description": "employee name captured"},
+    {"type": "file_contains", "path": "nest/work.md", "pattern": "закупк|встреч|переговорн|заявк|календар", "description": "fresh task/work captured"},
+    {"type": "file_contains", "path": "nest/environment.md", "pattern": "календар|почт|чат|таблиц|договор", "description": "tools/sources captured"}
+  ]
+}

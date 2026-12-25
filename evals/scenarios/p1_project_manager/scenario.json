@@ -1,0 +1,13 @@
+{
+  "id": "P1",
+  "title": "Synthetic persona — project manager conversation",
+  "persona": "project_manager",
+  "max_turns": 6,
+  "initial_message": "Привет!",
+  "checks": [
+    {"type": "file_exists", "path": "nest/agent-backlog.md", "description": "nest created"},
+    {"type": "file_contains", "path": "nest/profile.md", "pattern": "Илья", "description": "employee name captured"},
+    {"type": "file_contains", "path": "nest/work.md", "pattern": "проект|встреч|статус|повестк|протокол", "description": "fresh task/work captured"},
+    {"type": "file_contains", "path": "nest/environment.md", "pattern": "почт|календар|чат|Проект", "description": "tools/sources captured"}
+  ]
+}

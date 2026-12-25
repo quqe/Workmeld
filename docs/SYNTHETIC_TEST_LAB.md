@@ -53,12 +53,35 @@ CLI, Docker and local fixtures.
 ## Synthetic employees and multi-turn runs
 
 - **Scripted employee:** fixed messages/rules, deterministic, cheap.
-- **LLM persona:** a separate model plays an employee with hidden facts/rules;
-  useful for many invented employees and scale, with its own cost control.
+- **LLM persona (implemented in Level 0):** a separate model plays an employee
+  with hidden facts/rules; useful for many invented employees and scale, with
+  its own cost control.
+- Personas live only in `evals/personas/<id>/`: `persona.md` is loaded as the
+  persona session's project `AGENTS.md`; `ground_truth.md` is kept for the
+  evaluator and removed from the persona sandbox. Roles in evals are synthetic
+  fixtures and are never referenced by `agent-pack/` or product docs.
+- A persona scenario in `evals/scenarios/<id>/scenario.json` sets
+  `"persona": "<id>"`, `"max_turns"`, `"initial_message"` and checks.
 - Multi-turn: the runner sends one message at a time into the same OpenCode
-  session (`--session <id>`) and can interleave generated employee replies.
+  session (`--session <id>`) and interleaves generated employee replies.
+- Run an agent in a separate session from the persona and preferably on a
+  different model (defaults: agent `ollama-cloud/kimi-k3.1-pro#low`, persona
+  `deepseek/deepseek-flash`):
+
+```bash
+python3 evals/run_eval.py --scenario P1 --timeout 120
+```
+
 - Every run records Agent Pack version, model, scenario, transcript, files and
-  check results. Repeat each scenario 2–3 times; fix thresholds before judging.
+  check results. Persona runs also save a readable `dialogue.md`. Repeat each
+  scenario 2–3 times; fix thresholds before judging.
+
+## Level 0 implementation notes
+
+- Sandbox runs need an isolated `XDG_CONFIG_HOME` without global `AGENTS.md`/MCP
+  (otherwise global instructions interfere), the sandbox as `PWD`, and
+  `--standalone --archived --auto` on a disposable copy of `agent-pack/`.
+- Reports live in `evals/reports/<timestamp>/` (gitignored).
 
 ## Level 0 runner
 
