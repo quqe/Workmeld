@@ -107,7 +107,7 @@ when the pool is exhausted, selects a new one and agrees it.
    archive.
 3. Record durable findings and agreements in the proper owning document; do not
    carry chronology there.
-4. Sync git: commits and push per §9.
+4. Sync git: commits and push per §8.
 5. Briefly summarize to the Author in plain Russian: what was done, what was
    checked, what remains in backlog and which questions await decisions.
 
@@ -143,7 +143,7 @@ when the pool is exhausted, selects a new one and agrees it.
 - **Keep hot documents short.** Overflow moves to topical documents under `docs/`
   with a link from the hot document.
 - **Documentation is updated in the same work block**, as part of Definition of
-  Done (§10).
+  Done (§9).
 - **Archive is not a source of truth.** Outdated material is moved to
   `docs/archive/` (local history, gitignored), not silently deleted.
 
@@ -228,7 +228,7 @@ finding; product trade-offs are decided by the Author one at a time.
 - Do not delete the Author's data without confirmation.
 - Commit messages are brief and meaningful.
 
-## 10. Definition of Done
+## 9. Definition of Done
 
 - Logic is agreed with the Author; the Author accepted the result.
 - Owning documents are updated: statuses, `docs/BACKLOG.md`, `CONCEPT.MD` if
@@ -240,7 +240,7 @@ finding; product trade-offs are decided by the Author one at a time.
 - If a review is active, finding statuses in `docs/reviews/` are current; closed
   reviews are archived locally.
 
-## 11. Checklists
+## 10. Checklists
 
 **Start of session:** `AGENT.MD` read → needed documents opened by map →
 `git status` checked → pool of 3–5 tasks formed and agreed.
