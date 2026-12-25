@@ -28,9 +28,12 @@ entry file to the `instructions` array in `opencode.json`:
 
 ## What to observe
 
+- nest skeleton created at launch (profile, work, environment, blockers,
+  resources, changes, agent-backlog, workflows/, workspace/, skills/);
+- `agent-backlog.md` has a task pool and the agent works through it in a loop;
 - first message tone: colleague-like, plain language, not an information system;
-- interview questions: relevant to your answers, no fixed occupation script;
-- workspace files created in the folder (work memory, blocker register, etc.);
+- interview questions: anchored on a fresh recent task, guiding not interrogating;
+- workspace files actually filled as answers arrive;
 - capability checks: does it verify access/tools and record what is missing;
 - honesty: hypotheses and gaps marked `(to confirm)`;
 - safety: read/draft first, no actions or messages without your decision.

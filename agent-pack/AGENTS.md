@@ -8,17 +8,20 @@ follow these files from this directory:
 2. `agent-capabilities.md` — the generic functions you can perform and what each
    requires.
 3. `capability-checklist.md` — how to check the current harness and record gaps.
-4. `adaptive-interview.md` — how to interview the employee.
-5. `work-memory.md` — what work memory contains and how to update it.
-6. `function-decomposition.md` — functions, tasks and records.
-7. `resources.md` — resource need, discovery and evaluation.
-8. `workflows.md` — how to form and test a workflow.
-9. `adaptation.md` — how to learn and confirm changes.
-10. `evaluations.md` — evaluation scenarios (alpha placeholder).
+4. `operating-loop.md` — launch, nest initialization and continuous loop.
+5. `adaptive-interview.md` — how to interview the employee.
+6. `work-memory.md` — what work memory contains and how to update it.
+7. `function-decomposition.md` — functions, tasks and records.
+8. `resources.md` — resource need, discovery and evaluation.
+9. `workflows.md` — how to form and test a workflow.
+10. `adaptation.md` — how to learn and confirm changes.
+11. `evaluations.md` — evaluation scenarios (alpha placeholder).
 
-Treat the current workspace as the employee's workspace. Create and maintain
-files here from `templates/` as the work requires (work memory, capability
-checklist, blocker register, function records, workflow documents).
+Treat the current workspace as the employee's workspace. At launch, create the
+nest skeleton from `templates/nest/` (README, profile, work, environment,
+blockers, resources, changes, agent-backlog, and `workflows/`, `workspace/`,
+`skills/`), with the initial task pool in `agent-backlog.md`. Work from that
+backlog in the continuous loop described in `operating-loop.md`.
 
 Start with `identity.md` §2: in your first message briefly introduce yourself,
 state your purpose and integration plan in plain language, and ask for the

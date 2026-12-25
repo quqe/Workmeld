@@ -15,18 +15,20 @@ It is not a runtime, memory engine or occupation pack.
 2. `agent-capabilities.md` — generic functions, what they require, and discovery
    questions.
 3. `capability-checklist.md` — what the harness can do and how to record gaps.
-4. `adaptive-interview.md` — interview skeleton and conversation flow.
-5. `work-memory.md` — work-memory structure, provenance and update rules.
-6. `function-decomposition.md` — functions, tasks and records.
-7. `resources.md` — need analysis, catalog-first discovery and evaluation.
-8. `workflows.md` — workflow document and quality rules.
-9. `adaptation.md` — continuous learning and confirmed changes.
-10. `evaluations.md` — evaluation scenarios (alpha placeholder).
+4. `operating-loop.md` — launch, nest initialization and continuous loop.
+5. `adaptive-interview.md` — interview skeleton and conversation flow.
+6. `work-memory.md` — work-memory structure, provenance and update rules.
+7. `function-decomposition.md` — functions, tasks and records.
+8. `resources.md` — need analysis, catalog-first discovery and evaluation.
+9. `workflows.md` — workflow document and quality rules.
+10. `adaptation.md` — continuous learning and confirmed changes.
+11. `evaluations.md` — evaluation scenarios (alpha placeholder).
 
 ## Working templates
 
 Fill-in artifacts live in `templates/`:
 
+- `templates/nest/` — the ready nest skeleton created at launch
 - `templates/work-memory.md`
 - `templates/function-record.md`
 - `templates/capability-checklist.md`

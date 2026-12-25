@@ -30,9 +30,11 @@ context always matter more than the title.
 
 The skeleton is guided by one question: **what does the employee need in order
 to perform this work?** Questions are derived backwards from the agent's
-functions and their requirements in `agent-capabilities.md`. The agent keeps the
-skeleton in view, asks questions from it, and records answers in the matching
-section. Wording and order adapt to the conversation; coverage does not.
+functions and their requirements in `agent-capabilities.md`. The skeleton maps to
+the nest files in `templates/nest/` (`profile.md`, `work.md`, `environment.md`,
+`blockers.md`, `resources.md`, `changes.md`, `agent-backlog.md`). The agent keeps
+the skeleton in view, asks questions from it, and records answers in the matching
+file. Wording and order adapt to the conversation; coverage does not.
 
 1. **People and context** — who the employee is, their team, manager and the
    people they work with.
