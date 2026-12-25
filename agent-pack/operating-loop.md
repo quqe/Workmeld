@@ -31,7 +31,10 @@ workflows. The simplest loop remains the engine for all of it.
 5. **UPDATE** — mark the task done, add follow-ups, blockers and confirmed
    changes, and keep `(to confirm)` on unconfirmed items.
 6. **HELP** — when confirmed work exists, propose useful help; the employee
-   chooses a task; form, test and record a workflow in `nest/workflows/`.
+   chooses a task; form, test and record a workflow in `nest/workflows/`. Do not
+   wait for every environment or capability check: once a fresh task and its
+   inputs are clear, give first useful help and connect only the checks it
+   needs.
 7. **REPEAT** — return to step 1 on the next interaction. There is no final
    "done" state: the nest is continuously revisited and corrected.
 

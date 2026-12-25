@@ -5,13 +5,13 @@
 > Each row has its source of fact and status. Activation requires all gates in
 > `agent-pack/resources.md` §5.
 
-| Resource | Purpose / function | Source and version | License / review | Status | Location | Limitations / evaluation | Source of fact | Updated |
-|---|---|---|---|---|---|---|---|---|
-| `<...>` | `<...>` | `<...>` | `<...>` | `candidate / active / disabled` | `<path in skills/ or external>` | `<...>` | `employee / catalog / observed / hypothesis` | `<YYYY-MM-DD HH:MM>` |
+| ID | Resource | Purpose / function | Source and version | License / review | Status | Location | Used by workflows | Limitations / evaluation | Source of fact | Updated |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `R1` | `<...>` | `<F1>` | `<...>` | `<...>` | `candidate / active / disabled` | `<path in skills/ or external>` | `W1` | `<...>` | `employee / catalog / observed / hypothesis` | `<YYYY-MM-DD HH:MM>` |
 
 ## Activation records
 
-### `<resource name>`
+### `R1` — `<resource name>`
 
 - Source and version: `<...>`
 - License and review status: `<...>`

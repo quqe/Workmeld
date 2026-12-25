@@ -14,14 +14,16 @@ sections below and ask soft follow-ups only for gaps.
 
 > Source: `employee / observed / hypothesis` · Status: `confirmed / draft` · Updated: `<YYYY-MM-DD HH:MM>`
 
-- `<function or recurring work>` — outcome: `<...>` — frequency: `<...>`
+- `F1` — `<function or recurring work>` — outcome: `<...>` — frequency: `<...>`
 
 ## Recent task stories
 
-### `<date>` — `<short task name>`
+### `TK1` — `<date>` — `<short task name>`
 
 > Source: `employee / observed / hypothesis` · Status: `confirmed / draft` · Updated: `<YYYY-MM-DD HH:MM>`
 
+- Function: `F1` — `<...>`
+- Related workflow: `W1` `(if created)`
 - How it appeared / who brought it: `<...>`
 - Trigger and deadline: `<...>`
 - Inputs and sources: `<...>`

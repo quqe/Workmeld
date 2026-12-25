@@ -24,6 +24,8 @@ paths inside the nest are relative to the nest root.
 ## Rules
 
 - One fact lives in one file; others link to it.
+- Cross-cutting IDs: `F1` function, `TK1` task, `W1` workflow, `R1` resource,
+  `B1` blocker, `C1` change; link them across files.
 - Provenance format: each section or task record has a
   `Source · Status · Updated` line; structured tables have Source and Status
   columns; uncertain facts carry `(to confirm)` inline.

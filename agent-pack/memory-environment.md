@@ -31,6 +31,13 @@ memory.
 Plain editable Markdown files in `nest/` plus command-line search. This is the
 guaranteed fallback and the default when nothing clearly better exists.
 
+## Staged order
+
+Do not make full provider comparison a gate for the first useful help. First
+validate the default Markdown + CLI fallback on a real task. Move to a full
+candidate comparison only after the first useful workflow is confirmed, unless
+the current harness or the employee explicitly requires an earlier choice.
+
 ## If another provider exists
 
 Test candidates with the same small authorized work-memory sample:

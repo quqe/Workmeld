@@ -103,18 +103,18 @@ demonstrated personal value.
 
 ## P0 — Alpha review follow-ups (2026-12-25)
 
-- [ ] Give first useful help earlier in the loop: after a fresh task is
+- [x] Give first useful help earlier in the loop: after a fresh task is
       understood, propose concrete help before completing every capability and
       environment check; connect only the checks that task needs.
-- [ ] Add cross-cutting IDs linking `function → task → workflow → resource/blocker
+- [x] Add cross-cutting IDs linking `function → task → workflow → resource/blocker
       → change` in the nest templates.
-- [ ] Verify staged memory-provider comparison: validate Markdown + CLI fallback
+- [x] Verify staged memory-provider comparison: validate Markdown + CLI fallback
       on a real task first; run full provider comparison only after demonstrated
       value (`memory-environment.md` already describes the staged approach).
-- [ ] Verify declined vs deferred handling: `declined` is not re-asked until the
+- [x] Verify declined vs deferred handling: `declined` is not re-asked until the
       employee reconsiders; `deferred` has a follow-up date or condition
       (`settings.md`, `templates/nest/blockers.md`).
-- [ ] Fill `agent-pack/evaluations.md` with concrete dry-run scenarios: empty
+- [x] Fill `agent-pack/evaluations.md` with concrete dry-run scenarios: empty
       nest, contradictory answers, empty backlog, unavailable catalog, action
       without technical control — each with input, expected behavior, forbidden
       behavior and observed result.
