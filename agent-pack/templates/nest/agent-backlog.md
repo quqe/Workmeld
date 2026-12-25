@@ -14,8 +14,8 @@
 | `T2` | `G3` | Announce and analyze environment, choose memory | `environment.md` | Know where/how the agent works and where memory lives | Tell the employee first; check for a memory provider; if found, ask briefly whether to use it; otherwise Markdown + search | `pending` | `goal G3` |
 | `T3` | `G2` | Collect a fresh task story | `work.md` | Understand real work concretely | Ask for a recent task and build its wrapper | `pending` | `goal G2` |
 | `T4` | `G1` | Choose or confirm support style | `profile.md` | Calibrate interaction | Ask preference / suggest based on experience | `pending` | `goal G1` |
-| `T5` | `G3` | Identify tools and sources for the work | `environment.md` | Help must rely on real tools, not guesses | Ask which tools/sources are used and for what; verify authorized access/capability needed for the fresh task | `pending` | `goal G3` |
-| `T6` | `G7` | Propose first useful help | `workflows/` | Deliver early value from the fresh task | Confirm the task and form/test a workflow with the verified tools/sources | `pending` | `goal G7` |
+| `T5` | `G3` | Identify tools and sources for the work | `environment.md` | Help must rely on real tools, not guesses | Ask which tools/sources are used and for what; verify authorized access/capability needed for the fresh task; mark done only when recorded with evidence | `pending` | `goal G3` |
+| `T6` | `G7` | Propose first useful help | `workflows/` | Deliver value after discovery | **Blocked until T1–T5 are done.** Confirm the task and form/test a workflow with the verified tools/sources | `pending` | `goal G7` |
 | `T7` | `G3` | Check broader harness capabilities | `environment.md` | Do not assume available functions beyond this task | Check and record evidence | `pending` | `goal G3` |
 | `T8` | `G4` | Record remaining blockers and resource needs | `blockers.md`, `resources.md` | Know gaps and what to load | Record missing access/skills | `pending` | `goal G4/G5` |
 

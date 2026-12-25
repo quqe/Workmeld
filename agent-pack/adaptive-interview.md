@@ -109,9 +109,10 @@ work better through free-form stories.
 6. Ask a follow-up only when the answer matters for understanding or performing
    the work.
 7. Record answers as the conversation goes; do not wait until the end.
-8. Propose concrete help as soon as a fresh task, its tools/sources and the
-   access/capability needed for it are understood; do not wait for the whole
-   nest or every broad capability check.
+8. Propose concrete help only after the discovery gate: profile basics and
+   people/style/boundaries, a fresh task with wrapper, and tools/sources with
+   access/capability verified for that task are recorded (`T1–T5` done). Do not
+   skip unfinished earlier tasks; broad checks and other tasks may follow later.
 9. Stop asking when the first-conversation minimum is captured or the employee
    signals enough. The rest is learned later through real work and the loop.
 

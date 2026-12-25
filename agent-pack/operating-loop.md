@@ -30,11 +30,12 @@ workflows. The simplest loop remains the engine for all of it.
    target file in `nest/` with source and status.
 5. **UPDATE** — mark the task done, add follow-ups, blockers and confirmed
    changes, and keep `(to confirm)` on unconfirmed items.
-6. **HELP** — when confirmed work exists, propose useful help; the employee
-   chooses a task; form, test and record a workflow in `nest/workflows/`. Do not
-   wait for every broad capability check: once a fresh task, its tools/sources
-   and the access/capability needed for that task are clear, give first useful
-   help.
+6. **HELP** — only after the discovery gate: tasks `T1–T5` are done (profile
+   basics, environment/memory, fresh task with wrapper, support style, tools and
+   sources with access/capability verified for that task). Then propose useful
+   help; the employee chooses a task; form, test and record a workflow in
+   `nest/workflows/`. Do not skip unfinished earlier tasks; broad checks (`T7`,
+   `T8`) may follow after help.
 7. **REPEAT** — return to step 1 on the next interaction. There is no final
    "done" state: the nest is continuously revisited and corrected.
 

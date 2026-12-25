@@ -19,6 +19,9 @@ do not commit or push, do not change state. Return findings, not fixes.
   `operating-loop.md`, `goals.md`, `adaptive-interview.md`, `work-memory.md`,
   `function-decomposition.md`, `resources.md`, `workflows.md`, `adaptation.md`,
   `evaluations.md`, `templates/**`, `README.md`, `OPENCODE_WINDOWS.md`.
+- `docs/SYNTHETIC_TEST_LAB.md`, `evals/` — synthetic test lab, runner, personas
+  and scenarios (check they are evaluation tooling, not a product runtime, and
+  that role examples stay only in eval fixtures, not in `agent-pack/`).
 
 ## What to check
 
