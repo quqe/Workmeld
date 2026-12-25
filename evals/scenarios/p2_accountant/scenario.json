@@ -31,19 +31,19 @@
     {
       "type": "file_contains",
       "path": "nest/profile.md",
-      "pattern": "Manager:\\s*(?!`?<)[^\\n]+",
+      "pattern": "Manager:\\s*[^\\s`<]",
       "description": "people/manager recorded (not placeholder)"
     },
     {
       "type": "file_contains",
       "path": "nest/profile.md",
-      "pattern": "Chosen or suggested style:\\s*(?!`?<)[^\\n]+",
+      "pattern": "Chosen or suggested style:\\s*[^\\s`<]",
       "description": "support style recorded (not placeholder)"
     },
     {
       "type": "file_contains",
       "path": "nest/profile.md",
-      "pattern": "What requires confirmation:\\s*(?!`?<)[^\\n]+",
+      "pattern": "What requires confirmation:\\s*[^\\s`<]",
       "description": "boundaries recorded (not placeholder)"
     }
   ]
