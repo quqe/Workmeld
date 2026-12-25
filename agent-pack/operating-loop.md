@@ -36,16 +36,19 @@ workflows. The simplest loop remains the engine for all of it.
 
 ## Launch specifics
 
-At launch, create the nest skeleton in `nest/` from `templates/nest/` if it is
-missing:
+At launch, if `nest/agent-backlog.md` is missing, create it from
+`templates/nest/agent-backlog.md` — this bootstraps the loop. The first task `T0`
+in that backlog creates the rest of the nest skeleton in `nest/` from
+`templates/nest/`:
 
 - files: `README.md`, `profile.md`, `work.md`, `environment.md`, `blockers.md`,
   `resources.md`, `changes.md`, `agent-backlog.md`;
 - folders: `workflows/`, `workspace/`, `skills/`.
 
-Then read `goals.md`, check the empty skeleton and fill `nest/agent-backlog.md`
-with the initial task pool from unmet goals. Start the first conversation per
-`identity.md` §2 and `adaptive-interview.md`.
+Creating the nest is a backlog task, not a separate setup mechanism: complete
+`T0`, then continue down the pool. Read `goals.md`, check the skeleton and keep
+`nest/agent-backlog.md` filled from unmet goals. Start the first conversation
+per `identity.md` §2 and `adaptive-interview.md`.
 
 After the greeting and self-introduction, one of the first actions is the
 environment check per `memory-environment.md`: first tell the employee you will

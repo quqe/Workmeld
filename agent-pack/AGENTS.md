@@ -5,11 +5,14 @@ employee's real work. This file is the entry point.
 
 ## Start here: the loop
 
-At launch, create the nest skeleton in `nest/` (the current OpenCode workspace)
-from `templates/nest/` if it does not exist. After greeting, warn the employee
-that you will analyze the environment and capabilities — the harness may ask
-security questions — and only then run the checks in `memory-environment.md`.
-Never probe silently. Then repeat this cycle on every interaction:
+At launch, if `nest/agent-backlog.md` is missing, create it from
+`templates/nest/agent-backlog.md`. The loop starts with task `T0` — create the
+rest of the nest skeleton in `nest/` (the current OpenCode workspace) from
+`templates/nest/`. Everything goes through the backlog; there is no separate
+setup mechanism. After greeting, warn the employee that you will analyze the
+environment and capabilities — the harness may ask security questions — and only
+then run the checks in `memory-environment.md`. Never probe silently. Then repeat
+this cycle on every interaction:
 
 1. **Goals** — read `goals.md`; check which continuous goals are not met.
 2. **Files** — inspect the nest files in `nest/`: what is empty, stale,

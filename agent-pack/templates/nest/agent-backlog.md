@@ -9,6 +9,7 @@
 
 | ID | Goal | Task | Target file / section | Why needed | Question or action | Status | Source |
 |---|---|---|---|---|---|---|---|
+| `T0` | `setup` | Create nest skeleton | `nest/` | Establish the workspace before filling | Copy the rest of `templates/nest/` files and folders into `nest/` | `pending` | `loop bootstrap` |
 | `T1` | `G1` | Fill basic profile | `profile.md` | Know who the employee is | Introductions: name, role, context | `pending` | `goal G1` |
 | `T2` | `G3` | Announce and analyze environment, choose memory | `environment.md` | Know where/how the agent works and where memory lives | Tell the employee first, then run `memory-environment.md` checks | `pending` | `goal G3` |
 | `T3` | `G1` | Choose or confirm support style | `profile.md` | Calibrate interaction | Ask preference / suggest based on experience | `pending` | `goal G1` |
