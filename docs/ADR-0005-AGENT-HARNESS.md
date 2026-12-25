@@ -119,14 +119,30 @@ employee confirms.
   explicit authorization; future connected harnesses transmit a person's
   decision as a request to another harness, where the other person decides.
 
-### 2.4. Deployment and trust
+### 2.4. Deployment, trust, risk classes and responsibility
 
 - v1: employee installs the app locally; agent starts in a fresh personal
-  harness and bootstraps via onboarding; data stays local; BYO model.
+  harness and bootstraps via onboarding; data stays local; BYO model. First
+  users are employees; product is intended as free open-source local software;
+  enterprise layer is future years.
 - Future: company/IT may provision harness+agent to an employee's computer
   with transparency, consent, policies and admin controls (team/company mode).
+- **Human-in-the-loop dialogue:** the agent works together with the human like
+  a colleague — asks, explains, answers; it never acts unbeknownst to the
+  employee. External actions require confirmation.
+- **Action risk classification:** every action skill/operation declares a risk
+  class — `safe` (read-only/local prep, no external effect), `risky` (external
+  but reversible/limited), `extremely dangerous` (sends to people, changes
+  plans/access, destructive/irreversible, spending, etc.). Risky/dangerous
+  actions require explicit confirmation with a clear explanation of what will
+  change and why; additional safeguards: preview/dry-run, scope limits,
+  double-check, safe stop, audit. Computer-use actions follow the same classes.
+- **Responsibility:** responsibility for the work and its consequences always
+  rests with the employee using the application ("tractor principle": if a
+  tractor driver hits a pole, the tractor is not guilty). The product provides
+  transparency, confirmations, safeguards and audit — not liability transfer.
 - Transparent local presence, least privilege, user-controlled connections,
-  approvals for external actions, no telemetry/surveillance by default.
+  no telemetry/surveillance by default.
 
 ## 3. Consequences
 

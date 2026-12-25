@@ -132,6 +132,8 @@ decisions (§6).
 | D10 | **Work goals = the tasks an employee performs at their workplace, discovered adaptively and updated continuously.** Every position has a recognizable scope of work, but it varies per person (roles may be combined, scope may expand). The agent interviews the user at start to build their individual set of tasks/goals and continues collecting/refining it during work: new tasks/questions may signal expanded responsibilities → agent proposes new functions/capabilities/bindings and updates the work profile. Never assume a fixed role dictionary; always confirm with the employee. |
 | D11 | **Continuous work-context awareness is a first-class, permanent agent responsibility (not just onboarding).** One of the agent's core functions is to continuously assess what the employee it assists is doing and which goals/tasks they are solving, and to adapt its work profile, priorities, suggestions, functions and behavior to that. Boundaries: it is assistance context, not performance scoring or surveillance; assessment happens within granted access, is visible/confirmable, and can be paused; the agent proposes changes, the employee confirms; no reports to managers about employee performance. |
 | D12 | **Agent self-identity, harness-environment assessment and universal tool control.** The agent is a ready-made work assistant with a clear purpose ("I help an employee at their workplace; I learn what they do and help them reach work goals"). Waking up in a harness, it assesses the harness environment: its capabilities/limitations, which tools exist, which critical tools are missing and which functions cannot be achieved (e.g. no real browser access). The agent does not assume reliable integrations: it chooses how to control each application itself — API, MCP, browser automation or GUI/computer use (clicking on screen) — and on incidents (API changed, tool broke) discovers new docs and updates its skills. External actions remain behind approvals. |
+| D13 | **Users and business model first:** the first users/buyers are **employees**, starting with the author automating his own work; most likely a **free open-source local product** for any employee who wants to use it locally. Enterprise layer is for future years (not designed now). |
+| D14 | **Human-in-the-loop dialogue, action risk classes and responsibility.** The agent always works together with the human and never acts unbeknownst to them; interaction is like talking with a colleague (asks, explains, answers). Actions are pre-classified by risk: **safe / risky / extremely dangerous**; risky and dangerous actions require explicit confirmation with a clear explanation and/or other safeguards. **Responsibility for the work always lies with the employee using the app** ("if a tractor driver hits a pole, the tractor is not guilty"). |
 
 ### 1.4. What ProjAgent is not
 
@@ -458,8 +460,14 @@ the worker achieve their work goals.
   memory belong to the employee: export/import/migration between computers or
   harness instances is a design requirement; versioned agent/rulebook updates
   are auditable.
-- **Trust and privacy** — transparent local presence, least privilege,
-  user-controlled connections and data, approvals for external actions, no
+- **Trust, dialogue and responsibility** — the agent works together with the
+  human like a colleague and never acts unbeknownst to them. Actions are
+  pre-classified as **safe / risky / extremely dangerous**; risky/dangerous
+  actions require explicit confirmation with clear explanation or other
+  safeguards (dry-run/preview, limits, safe stop). **Responsibility for work
+  always rests with the employee using the app** (the "tractor principle": if
+  a tractor driver hits a pole, the tractor is not guilty). Transparent local
+  presence, least privilege, user-controlled connections and data, no
   surveillance.
 
 ### 3.6. Agent wakes up in a harness: environment assessment and universal tool control
@@ -610,6 +618,36 @@ there are solutions, mostly cloud/ecosystem suites:
 | Enterprise assistants / employee front doors | Glean (permissions-aware assistant, independent agents with identity, role/goal personalization, MCP); ServiceNow EmployeeWorks + Moveworks; Cascade Agent Harness; AI-Harness; Sistava; Ema; Dust | Enterprise search/assistant/agents, onboarding roles, hierarchy, governed actions | Cloud SaaS, heavy enterprise rollout, not local install; not built around learning arbitrary proprietary tools like Planograph |
 | General work agents | Claude Cowork + enterprise plugins; ChatGPT Work; open-source local-first personal assistants (unswitch, Stitch, LobsterAI, Open Vetta, conduit, etc.) | General desktop/cloud agents, MCP connectors, memory, local-first options | Generic; not focused on ready-to-use corporate onboarding, org/role context, PM workflow and learning proprietary enterprise systems |
 | Russian ecosystem | Yandex 360 AI (Mail/Calendar/Disk/Tracker/Wiki), GigaChat Business/Enterprise, Bitrix24 (CoPilot/Марта AI), MWS AI Agents, Just AI, 1C | Local suites/assistants/agents | Mostly ecosystem-bound; cross-system open personal harness is a gap |
+
+**Computer-use / coworker agents (checked 2026-12-25):** the "agent with a worker
+role that clicks on screen" is already an active category, not an empty niche:
+
+- Microsoft **Copilot Cowork** (GA June 2026): acts across Microsoft 365 on the
+  user's behalf (mail, meetings, docs, Teams), approves each action, supports
+  local browser actions with the user's Edge profile/session; usage billed in
+  Copilot Credits.
+- Anthropic **Claude Cowork** (preview January 2026, commercial April 2026):
+  multi-step office work, computer use on Team/Enterprise is beta and off by
+  default until an admin enables it; role-based access/MCP permissions.
+- OpenAI **ChatGPT agent / Operator / Skydive** and **workspace agents** that
+  can be customized for specific roles; computer-use API; healthcare workflows
+  with configurable approvals.
+- Google: **Project Mariner** shut down as a standalone product (May 2026),
+  capabilities folded into Gemini Agent / Chrome auto-browse and **Gemini
+  Enterprise agent platform** computer-use sandboxes.
+- Open-source computer-use/desktop agents: Agent-S, openuse, OpenGCUA, NOCA,
+  LobsterAI, Open Cowork, unswitch, Stitch, etc. (local-first, MCP, plugins).
+- "AI employee" startups: Simular, Utalis, CellCog, SkySeat and others selling
+  computer-use agents as AI employees.
+
+Implication: generic "click on screen + chat" is commoditizing; big suites
+already offer approvals, org context and enterprise controls, and open-source
+local agents exist. ProjAgent's potential difference must be sharper: a
+ready-made employee methodology + adaptive individual work profile/goals
+(continuous work-context awareness) + learning internal/proprietary tools
+(Outlook desktop, Planograph) + human-controlled risk-classified actions +
+employee-owned local-first/open-source memory and BYO models. The question
+"why not Copilot Cowork/Claude Cowork?" must have a concrete answer.
 
 **Whitespace / differentiation for ProjAgent:**
 

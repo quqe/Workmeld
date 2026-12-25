@@ -22,7 +22,8 @@ ProjAgent is a **personal work harness** — an installable desktop app (local-f
 - **Employee/org/project memory** — graph-shaped knowledge model (ADR-0002): people, org links, projects, activities, meetings, transcripts, decisions, commitments, risks, documents, tools; temporal facts, provenance, citations, `(to confirm)`.
 - **Work surfaces** — calendar with controlled publishing (agent proposes → user confirms → Outlook/Google), meetings and transcripts with pre-meeting briefs, projects (agent-first internal plan with read-mostly Gantt↔Kanban/resources), people/org, approvals.
 - **Human decides, assistant organizes** — agents do not assign work to people, make decisions for humans or contact managers on their own; the assistant suggests actions and resource requests. A connected network of harnesses (future, A2A direction) will transmit a person's decision as a request to another person's harness.
-- **Open source, local-first, BYO model, skills + MCP** — Apache-2.0; run locally/offline with local models or any provider; approval queue + audit log.
+- **Human-in-the-loop dialogue, risk classes, responsibility** — the agent works with you like a colleague and never acts unbeknownst to you; actions are classified safe / risky / extremely dangerous, with clear confirmation/explanation and safeguards for risky actions. Responsibility always rests with the employee using the app ("the tractor is not guilty if the driver hits a pole").
+- **Open source, local-first, BYO model, skills + MCP** — Apache-2.0; intended as free open-source local software for employees; run locally/offline with local models or any provider; approval queue + audit log; enterprise layer is future years.
 
 ## What ProjAgent is not
 
