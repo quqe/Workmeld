@@ -103,7 +103,7 @@ demonstrated personal value.
 
 ## P0 — Alpha review follow-ups (2026-12-25)
 
-- [ ] Give first useful help earlier in the loop: after a fresh task is
+- [x] Give first useful help earlier in the loop: after a fresh task is
       understood, propose concrete help before completing every capability and
       environment check; connect only the checks that task needs.
 - [ ] Add cross-cutting IDs linking `function → task → workflow → resource/blocker
