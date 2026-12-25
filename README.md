@@ -1,62 +1,59 @@
 # ProjAgent
 
-**The open-source project management agent.**
+**The open-source personal work assistant — a work harness for employees.**
 
 *ProjAgent = project + agent.*
 
-ProjAgent is an open-source, calendar-first project cockpit and project harness for project managers. It connects your projects, people, meetings, email, chats and recordings into one memory graph; keeps an agent-first internal plan and calendar; prepares you for meetings; and publishes confirmed events/invitations to Outlook/Google. Chat/copilot is embedded across the cockpit.
+ProjAgent is an open-source, installable personal work assistant (work harness) for employees. Install it on your computer: it starts empty, interviews you in plain language about your role, responsibilities, projects and tools, connects to your working systems (Microsoft Outlook desktop, Planograph, messengers, mail, project systems) via API skills, MCP, local desktop adapters and learned connectors, builds a graph-shaped memory of your work, and helps you organize your job — with human approval for external actions. First pilot: the author, project management as the first domain.
 
-> **Status:** concept / pre-MVP (December 2026). Walking skeleton exists; v0.3 direction is being developed in [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md).
+> **Status:** concept / pre-MVP (December 2026). Walking skeleton exists; v0.4 direction is being developed in [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md). No new code is being written during the concept phase.
 
 ## The problem
 
-Project managers in large companies live in meetings, but the memory of those meetings lives in scattered notes, transcripts, inboxes and people's heads. As a result:
-
-- the nuances of every meeting are lost;
-- writing minutes and reports takes hours;
-- nobody remembers who is responsible for what;
-- promises made in meetings are forgotten;
-- the project's direction — what matters now and what can wait — becomes blurry.
+Agent harnesses today are bare tools: to make one useful for work you must spend hours teaching it your calendar, mail, messenger and corporate context. It does not know that you are an employee of a company, what position you hold, who your manager is, what projects you work on, or how to use your internal systems. The employee needs a ready-to-use assistant that bootstraps itself and helps organize work.
 
 ## The idea
 
-ProjAgent is a **project harness for project managers**: a calendar-first cockpit with an embedded agent, a graph-shaped project memory, an agent-first internal planner (MS Project/Gantt-like with Gantt↔Kanban views), and pluggable integrations via API skills and MCP. It sits on top of the tools you already use (Microsoft Outlook first, plus other information systems) and does not replace your enterprise tracker or MS Project.
+ProjAgent is a **personal work harness** — an installable desktop app (local-first) that sits above corporate applications instead of cloning them:
 
-- **Calendar-first cockpit** — internal planning calendar with controlled publishing to Outlook/Google: the agent proposes, the user confirms, only then do events/invitations go out (calendar safety mechanism).
-- **Agent-first planner** — activities, dependencies, milestones and resources maintained by the agent; the PM mostly views Gantt↔Kanban/resources and occasionally edits manually.
-- **Graph-shaped memory** — raw sources, temporal facts, typed relations and provenance; Project Vector, decisions, commitments and risks; GrayMatter-like retrieval/checkpoints.
-- **Meeting orchestration** — pre-meeting briefs, agenda/invite drafts, meeting rationality advice, transcript capture and follow-up.
-- **Inputs** — meetings/recordings/transcripts, email, messengers, documents; everything linked to projects, people and artifacts.
-- **Ironclad skills + MCP** — versioned, testable skill packages with citations, approvals and audit; external systems connect through API skills or MCP servers.
+- **Plain-language onboarding** — the assistant asks who you are, what you do, your responsibilities, manager/colleagues, projects and tools; it chooses integration methods and guides sign-in/confirmation itself. Employees are never asked about OAuth, MCP, API keys or scopes.
+- **Function-first delegation** — the agent understands work tasks as functions (read calendar, prepare meeting, update project plan, send message, find document) and is told which application to use for each function; application names are bindings, not hardcoded product knowledge.
+- **Learns unknown systems** — the long tail of corporate tools (internal/self-built/agent-built, often exposing only MCP or a small API) is a core case: the assistant discovers the interface, builds a governed connector skill, validates read-only first and writes only via approvals. First tools: Microsoft Outlook desktop and Planograph (internal corporate PM system with its own API).
+- **Employee/org/project memory** — graph-shaped knowledge model (ADR-0002): people, org links, projects, activities, meetings, transcripts, decisions, commitments, risks, documents, tools; temporal facts, provenance, citations, `(to confirm)`.
+- **Work surfaces** — calendar with controlled publishing (agent proposes → user confirms → Outlook/Google), meetings and transcripts with pre-meeting briefs, projects (agent-first internal plan with read-mostly Gantt↔Kanban/resources), people/org, approvals.
+- **Human decides, assistant organizes** — agents do not assign work to people, make decisions for humans or contact managers on their own; the assistant suggests actions and resource requests. A connected network of harnesses (future, A2A direction) will transmit a person's decision as a request to another person's harness.
+- **Open source, local-first, BYO model, skills + MCP** — Apache-2.0; run locally/offline with local models or any provider; approval queue + audit log.
 
 ## What ProjAgent is not
 
-- Not an enterprise PPM or tracker replacement — it has its own lightweight agent-first planner and integrates with external systems.
-- Not chat-only — the calendar-first cockpit is the primary surface; chat/copilot is embedded.
-- Not just another meeting note-taker.
-- Not a rigid methodology or document format.
+- Not a company-wide platform or global network in v1 — first version is a single-user installable desktop assistant; team/company modes are future vision.
+- Not a clone of Outlook, MS Project or Planograph — it uses them as tools and keeps lightweight internal state/views where useful.
+- Not an autonomous agent that makes decisions for people or contacts managers/colleagues on its own.
+- Not IT-only or PM-only — project management is the first pilot domain.
+- Not a construction kit requiring the employee to configure OAuth/MCP/scripts.
 - Not locked to a model, cloud or vendor.
-- Not an autonomous agent that sends or changes things without your approval.
 
-## Draft first slice (v0.3, to be refined)
+## Draft first slice (v0.4, to be refined)
 
-One PM, one real project, local-first: graph memory + transcript ingestion → agent-first internal plan with read-mostly Gantt↔Kanban → internal calendar + Outlook read (ICS/mock fallback) → pre-meeting brief → draft invitation → approve → publish to Outlook → transcript → decisions/commitments/risks in memory. See [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md) §9.5 and §12.
+Start from the agent core (rules/skills + capability-to-tool bindings), then validate in a local-first desktop assistant for the author alone: plain-language onboarding interview + employee profile/org basics → connect Microsoft Outlook desktop (calendar/mail read; pre-meeting brief; draft invite/message → approve → publish) → learn Planograph via its API (read projects/tasks/milestones; connector skill validated read-only; writes later via approval) → memory graph + transcript ingestion → decisions/commitments/risks → reminders and work-organization suggestions. See [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md) §9.
 
 ## Docs
 
-- [`CONCEPT.MD`](./CONCEPT.MD) — concept v0.2 baseline (conflicting parts superseded by v0.3 decisions).
-- [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md) — working v0.3 concept: calendar-first cockpit, agent-first planner, memory graph, market, rationality assessment, draft slices.
+- [`CONCEPT.MD`](./CONCEPT.MD) — concept v0.2 historical baseline (conflicting parts superseded by v0.4 decisions).
+- [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md) — working v0.4 concept: personal work assistant / work harness, agent core (functions → tools), onboarding, learned connectors, memory graph, market, rationality, draft slices.
 - [`AGENT.MD`](./AGENT.MD) — working notes, invariants and decisions for AI agents and maintainers.
 - [`docs/STACK.md`](./docs/STACK.md) — technical stack and architecture decisions (ADR-0001).
 - [`docs/ADR-0002-GRAPH-STORAGE.md`](./docs/ADR-0002-GRAPH-STORAGE.md) — graph-shaped model on SQLite (ADR-0002).
+- [`docs/ADR-0003-INTEGRATIONS.md`](./docs/ADR-0003-INTEGRATIONS.md) — tool integrations, plain-language onboarding, learned connectors (ADR-0003).
+- [`docs/ADR-0004-AGENT-CORE.md`](./docs/ADR-0004-AGENT-CORE.md) — agent rules/skills and function-to-tool delegation (ADR-0004).
 - [`docs/BACKLOG.md`](./docs/BACKLOG.md) — task backlog and launch checklist.
 
-## Roadmap (high level)
+## Roadmap (high level, under revision)
 
-- **v0.0** — concept, docs, decisions (now)
-- **v0.1** — MVP: local web app / desktop, local transcription, project memory + Project Vector, commitments + reminders, minutes and briefs, citations and approvals
-- **v0.2** — calendar, email and transcript connectors; status report templates; export (md / docx / email)
-- **v0.3** — open PM-Bench evaluation suite, skill SDK, MCP server, community skills
+- **v0.0** — concept, docs, decisions (now; v0.4 direction being refined)
+- **v0.1** — walking skeleton (existing): meeting capture → minutes/commitments/Project Vector → chat with citations → reminders
+- **v0.4 Slice A** — personal work assistant for the author: agent rules/skills + onboarding + profile/org + Outlook desktop + learned Planograph connector + memory graph + meeting briefs/reminders (draft, to be refined)
+- **Later** — teams/connected harnesses (A2A direction), team/company server, more tools/roles
 
 ## Development
 

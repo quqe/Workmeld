@@ -60,6 +60,11 @@ docker-compose.yml
 > **ADR-0002 (2026-12-25):** graph-shaped knowledge model on SQLite for the
 > local-first MVP (PostgreSQL for future team/server mode); details in
 > [`docs/ADR-0002-GRAPH-STORAGE.md`](./ADR-0002-GRAPH-STORAGE.md).
+>
+> **ADR-0003 (2026-12-25):** tool integration and plain-language onboarding —
+> API skills, MCP, local desktop adapters (Outlook desktop), learned connectors
+> for unknown/self-built systems; details in
+> [`docs/ADR-0003-INTEGRATIONS.md`](./ADR-0003-INTEGRATIONS.md).
 
 **Data flow (conceptual):**
 

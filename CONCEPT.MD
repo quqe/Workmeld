@@ -1,22 +1,27 @@
 # ProjAgent — Concept
 
-> **Status:** v0.2 (December 18, 2026) — **partially superseded on December 25,
-> 2026 by author decisions.** The product has moved from chat-first to a
-> **calendar-first cockpit and project harness**, with an agent-first internal
-> planner, graph-shaped memory and skills/MCP integrations. Where this document
-> conflicts with [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md)
-> and the decisions in [`AGENT.MD`](./AGENT.MD) (especially the "chat-first",
-> "not a tracker / no Gantt/Kanban" and "calendar connector later" statements),
-> **v0.3 wins**; the affected passages below are marked as revised.
+> **Status:** v0.2 (December 18, 2026) — **historical baseline, superseded on
+> December 25, 2026 by v0.4 author decisions.** The product is now an
+> **open-source personal work assistant (work harness) for employees**: an
+> installable desktop app that starts empty, interviews the user in plain
+> language, learns role/org/projects/tools, connects to corporate systems via
+> API skills, MCP, local desktop adapters and learned connectors, and helps
+> organize work. First pilot: the author, project management first; calendar/
+> projects/meetings/people remain work surfaces. Where this document conflicts
+> with [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md) and the
+> decisions in [`AGENT.MD`](./AGENT.MD) (especially chat-first, "not a tracker",
+> "calendar connector later", and project-management-only positioning),
+> **v0.4 wins**; affected passages below are marked as revised.
 >
-> This document remains the product and system concept baseline: implementation
-> and detailed specs follow it iteratively; whenever code and concept diverge,
-> the difference is discussed and resolved explicitly.
+> This document remains the historical/system baseline: implementation and
+> detailed specs follow iteratively; whenever code and concept diverge, the
+> difference is discussed and resolved explicitly.
 >
 > Related documents: [`README.md`](./README.md), [`AGENT.MD`](./AGENT.MD),
-> [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md),
+> [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md),
 > [`docs/STACK.md`](./docs/STACK.md) (ADR-0001),
 > [`docs/ADR-0002-GRAPH-STORAGE.md`](./docs/ADR-0002-GRAPH-STORAGE.md),
+> [`docs/ADR-0003-INTEGRATIONS.md`](./docs/ADR-0003-INTEGRATIONS.md),
 > [`docs/BACKLOG.md`](./docs/BACKLOG.md).
 
 ---
@@ -25,14 +30,17 @@
 
 ### What is it?
 
-ProjAgent is an open-source, **calendar-first project cockpit and project
-harness for project managers** — an agent-native workspace with a calendar,
-agent-first internal plan, meeting and people memory. It connects the tools you
-already use (Microsoft Outlook first, plus other systems via API skills and MCP
-servers), remembers the project as a graph, keeps a living **Project Vector**,
-tracks **decisions** and **commitments**, prepares you for meetings, and
-produces **minutes, briefs and status reports** with links to sources. It sits
-on top of your existing tools and does not replace your enterprise tracker or
+ProjAgent is an open-source, **installable personal work assistant (work
+harness) for employees** (v0.4 direction; originally framed as a PM assistant).
+It starts empty and "green", interviews you in plain language about your role,
+responsibilities, projects and tools, learns your corporate context and
+connects to the systems you already use — Microsoft Outlook desktop, Planograph
+(internal corporate PM system), messengers, mail, project systems, documents —
+through API skills, MCP, local desktop adapters and learned connectors. It
+remembers your work as a graph, keeps a living **Project Vector**, tracks
+**decisions** and **commitments**, prepares you for meetings, helps organize
+work, and produces **minutes, briefs and status reports** with links to
+sources. It sits above your existing tools and does not clone Outlook or
 MS Project.
 
 ### Why does it exist?
@@ -756,8 +764,8 @@ coverage. Skills are versioned; runs record the exact skill version and model.
   new snapshot.
 - **`morning-brief`** default schedule: 08:30 local time (configurable). Content:
   promises due today/overdue, decisions waiting for the user, today's meetings
-  with prep links (the calendar is core in the v0.3 direction), what changed
-  since yesterday.
+  with prep links (the calendar is a core surface in the v0.4 direction), what
+  changed since yesterday.
 - **`pre-meeting-brief`** is available manually in MVP ("prepare me for a meeting
   with X / about Y"); automatic trigger from the calendar connector is later.
 - **`status-report`** has built-in team and leadership templates; RAG status must
@@ -1034,12 +1042,12 @@ first. Visual language: clean, modern, light and dark themes, generous spacing,
 one accent color, no visual noise. **Revised 2026-12-25:** the calendar-first
 cockpit is the center (calendar home, projects Gantt↔Kanban, meetings, people/
 resources); the copilot/chat is embedded across views, and artifacts/Project
-Vector are first-class destinations. See `docs/CONCEPT_V0.3_DRAFT.md` §7.
+Vector are first-class destinations. See `docs/CONCEPT_V0.4_DRAFT.md` §7.
 
 ### 7.2. Main shell and information architecture
 
 > **Revised 2026-12-25:** the v0.2 chat-centric shell is superseded by the
-> calendar-first cockpit IA in `docs/CONCEPT_V0.3_DRAFT.md` §7.
+> calendar-first cockpit IA in `docs/CONCEPT_V0.4_DRAFT.md` §7.
 
 - **Sidebar:** projects list (with unread/review indicators), calendar,
   meetings archive, people/resources, signals inbox, approvals; global actions
@@ -1541,11 +1549,11 @@ wedge 4/10; implementation complexity 7/10.
 ## 14. Roadmap and MVP scope
 
 > **Status (revised 2026-12-25):** this v0.2 roadmap/MVP scope is under revision.
-> The confirmed v0.3 direction (calendar-first cockpit, agent-first planner,
-> graph memory, skills/MCP harness, thin vertical slice used to test
-> rationality) is in [`docs/CONCEPT_V0.3_DRAFT.md`](./docs/CONCEPT_V0.3_DRAFT.md)
-> §9.5 and §12. The scope below is retained as the v0.2 baseline until the v0.3
-> plan is agreed.
+> The confirmed v0.4 direction (personal work assistant / work harness for
+> employees, agent rules/skills + function-to-tool delegation, learned
+> connectors, graph memory) is in
+> [`docs/CONCEPT_V0.4_DRAFT.md`](./docs/CONCEPT_V0.4_DRAFT.md) §8–§9. The scope
+> below is retained as the v0.2 baseline until the v0.4 plan is agreed.
 
 ### 14.1. MVP scope (in / out)
 
@@ -1567,11 +1575,12 @@ wedge 4/10; implementation complexity 7/10.
 - approval queue + audit log; privacy scopes (project/private/inbox); backup and
   export.
 
-**Out of scope for MVP (v0.2 baseline; revised by v0.3 direction):**
+**Out of scope for MVP (v0.2 baseline; revised by v0.4 direction):**
 
 - ~~own tracker/boards/Gantt; calendar connectors~~ → *superseded 2026-12-25:*
-  the v0.3 slice includes an agent-first internal planner (Gantt↔Kanban views)
-  and internal calendar with controlled Outlook publishing;
+  the v0.4 slice includes agent rules/skills + function-to-tool bindings,
+  Outlook desktop integration, learned Planograph connector and lightweight
+  internal planner/calendar state;
 - meeting bot joining calls; mobile app; multi-user collaboration/accounts;
   email/tracker connectors (read-only ingestion is a later slice); automatic
   pre-meeting triggers; global portfolio chat; docx/PDF export; third-party

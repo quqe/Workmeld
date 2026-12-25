@@ -8,23 +8,28 @@
 
 ## 1. Project overview
 
-- **ProjAgent** (project + agent; also reads as "pro agent") — an open-source, calendar-first project cockpit and project harness for project managers, "agent harness for PM".
-- Essence: a cockpit (calendar, projects, meetings, people) with an embedded agent that remembers the project as a graph, maintains an agent-first internal plan, prepares the PM for meetings, and connects external systems via skills/API and MCP.
-- **Status:** concept; walking skeleton exists; v0.3 direction being developed (no new code yet).
-- **Documents:** `README.md` (overview), `CONCEPT.MD` (concept v0.2 — conflicting parts superseded by v0.3 decisions), `docs/CONCEPT_V0.3_DRAFT.md` (working v0.3 concept: calendar-first cockpit, planner, memory, integrations, rationality assessment, draft slices), `docs/STACK.md` (ADR-0001: stack/architecture), `docs/ADR-0002-GRAPH-STORAGE.md` (graph-shaped model on SQLite), `docs/BACKLOG.md` (task backlog).
+- **ProjAgent** — an open-source, installable **personal work assistant (work harness) for employees**. It starts empty, interviews the user in plain language, learns their role, organization, projects and tools, connects to corporate systems (API skills, MCP, local desktop adapters, learned connectors), and helps organize work within the employee's job responsibilities.
+- Essence: a work harness above existing applications (Outlook desktop, Planograph, messengers, project systems, mail) — not a clone of them; graph memory + agent-first planning views + human-controlled actions. First pilot: the author, project management as the first domain.
+- **Status:** concept; walking skeleton exists; v0.4 direction being developed (no new code yet).
+- **Documents:** `README.md` (overview), `CONCEPT.MD` (concept v0.2 — conflicting parts superseded by v0.4 decisions), `docs/CONCEPT_V0.4_DRAFT.md` (working v0.4 concept: personal work assistant / work harness, agent core (task→function→tool), onboarding, learned connectors, memory, market, draft slices), `docs/STACK.md` (ADR-0001: stack/architecture), `docs/ADR-0002-GRAPH-STORAGE.md` (graph-shaped model on SQLite), `docs/ADR-0003-INTEGRATIONS.md` (tool integrations, plain-language onboarding, learned connectors), `docs/ADR-0004-AGENT-CORE.md` (agent rules/skills and function-to-tool delegation), `docs/BACKLOG.md` (task backlog).
 - **Author's goals:** a useful open tool + professional recognition; not monetization.
-- **Audience:** project managers at large companies broadly — **not IT-only**; IT infrastructure projects are the first design scenario, not a product limitation. Geography — worldwide, English-first.
-- **Adoption model:** individual-first (a PM can start alone, without a company-wide rollout).
+- **Audience:** employees broadly — **not IT-only** and not PM-only; project managers / project work are the first design scenario and pilot. Geography — worldwide, English-first.
+- **Adoption model:** individual-first: the author installs the desktop app and starts alone; future connected team/company harnesses come later.
 
 ---
 
 ## 2. Invariants (do not change without an explicit author decision)
 
-- **Cockpit-first, not chat-first (author decision 2026-12-25).** The primary surface is a calendar-first cockpit with an embedded copilot/chat; chat is not the only control surface. The v0.2 chat-first invariant is retired.
-- **Agent-first internal planner (author decision 2026-12-25).** The product has its own MS Project/Gantt-like planner (activities, dependencies, milestones, resources). The agent creates/maintains the plan; the PM mostly views it (Gantt↔Kanban/resources) and occasionally edits manually with minimal functionality. Not an enterprise PPM/tracker replacement; external systems connect via skills/API and MCP.
-- **Calendar safety mechanism (author decision 2026-12-25).** Internal calendar plans meetings/changes; events and invitations are published to Outlook/Google only after user confirmation. Deferred sync is a calendar mechanism to prevent agent errors, not the operating model of the whole product.
-- **Project harness: skills/API + MCP (author decision 2026-12-25).** External systems (Microsoft Outlook first, plus other IS) connect via API skills or MCP servers; new systems plug in without core changes; the product also exposes MCP tools.
-- **Graph-shaped memory on SQLite (ADR-0002, 2026-12-25).** Entities/relations/temporal facts/provenance; local-first implementation on SQLite behind a repository abstraction; PostgreSQL for future team/server mode.
+- **Personal work assistant first, not a global network (author decision 2026-12-25).** v1 is an installable single-user desktop app used today on the employee's computer; it is not a company-wide platform/network layer. A connected network of harnesses and team/company server modes are future vision (conceptual only).
+- **Harness above apps, not clones (author decision 2026-12-25).** Outlook, Planograph, messengers, project systems, mail are external tools the assistant uses; it does not clone Outlook/MS Project. Internal calendar/planning state and read-mostly views are agent state/surfaces, not replacements for enterprise systems.
+- **Assistant-first, cockpit views as surfaces (author decision 2026-12-25).** The core is an employee assistant (onboarding, profile/org context, memory, skills/connectors, approvals); calendar, projects (Gantt↔Kanban), meetings, people and chat are work surfaces inside it. The v0.2 chat-first invariant and the earlier "cockpit-first" framing are refined accordingly.
+- **Plain-language onboarding (author decision 2026-12-25).** Ordinary employees are never asked about OAuth, MCP, API keys/scopes; the system asks simple leading questions, chooses integration methods and guides sign-in/confirmation. The harness is a ready-to-use tool, not a construction kit.
+- **Integrations: API skills + MCP + local desktop adapters + learned connectors (author decision 2026-12-25; ADR-0003).** First tools: Microsoft Outlook desktop and Planograph (internal corporate PM system, MS Project-like, own API). The long tail of future/self-built/agent-built corporate tools is expected; the harness must learn arbitrary unknown systems (MCP/API/skills/CLI/docs), validate read-only first, and write only via approvals.
+- **Human decides, assistant organizes (author decision 2026-12-25).** Agents do not assign work to real people, make decisions for humans, or contact managers on their own. The assistant helps the employee organize work and suggests actions ("request resources for this person"); people decide/approve. Future connected harnesses transmit human decisions as requests (A2A direction) and future internal approval workflows are conceptually reserved.
+- **Function-first, tool-agnostic agent core (ADR-0004, 2026-12-25).** The agent receives the essence of a work task, understands needed functions/capabilities (read calendar, prepare meeting, update project plan, send message, find document...), and delegates execution through the application the user uses for that function (tool binding). No hardcoded application knowledge ("MS Project = ..."); tools are interchangeable bindings. The product can start from agent rules/skills/explanations + thin runtime, with UI/work surfaces growing around this core.
+- **Agent-first internal planner (author decision 2026-12-25).** The system can maintain an MS Project/Gantt-like plan (activities, dependencies, milestones, resources) as agent-readable state; the user mostly views Gantt↔Kanban/resources and rarely edits manually. External PM systems (Planograph/MS Project) remain tools/integration targets, not cloned.
+- **Calendar safety mechanism (author decision 2026-12-25).** Internal calendar plans meetings/changes; events and invitations are published to Outlook/Google only after user confirmation — a safety mechanism against agent errors, not the operating model of the product.
+- **Graph-shaped memory on SQLite (ADR-0002, 2026-12-25).** Entities/relations/temporal facts/provenance (people, org, projects, activities, meetings, documents, transcripts, decisions, commitments, risks, tools); local-first SQLite behind a repository abstraction; PostgreSQL for future team/server mode.
 - **Unified project memory without imposed formats.** Internally — whatever is convenient for the harness (raw → events → views); the user is not required to follow a format; output in the form and template convenient for them.
 - **Ironclad skills.** Every skill is a versioned package: contract, input/output schema, deterministic steps, tests/evals.
 - **Sources and honesty.** Every fact links to a source (timestamp/file/quote). Gaps are marked `(to confirm)`, never invented.
@@ -64,7 +69,12 @@
 | 2026-12-25 | Deferred calendar sync = **calendar safety mechanism** (agent proposes → user confirms → publish to Outlook/Google), not the system-wide operating model | accepted |
 | 2026-12-25 | Storage: **graph-shaped model on SQLite** for local-first MVP + repository abstraction; PostgreSQL/server mode later — `docs/ADR-0002-GRAPH-STORAGE.md` | accepted (architect decision delegated) |
 | 2026-12-25 | Integration backbone: **API skills + MCP**; local-first app; Microsoft Outlook first; project harness for plugging new systems | accepted |
-| 2026-12-25 | Start with a **thin vertical slice** and test whether building the product is rational; concept evolves iteratively (rationality assessment in `docs/CONCEPT_V0.3_DRAFT.md` §9.5) | accepted |
+| 2026-12-25 | Start with a **thin vertical slice** and test whether building the product is rational; concept evolves iteratively (rationality assessment in `docs/CONCEPT_V0.4_DRAFT.md` §8) | accepted |
+| 2026-12-25 | **Product refocus (v0.4): first version = personal employee work assistant (work harness)**, installable desktop app today; single user (author pilot), project management first domain; not a global network layer | accepted |
+| 2026-12-25 | **Tools:** Microsoft Outlook desktop and Planograph (internal corporate PM system with own API) first; integrations via MCP + API + skills + desktop adapters + learned connectors; harness must learn unknown/self-built/agent-built systems (long tail; often only MCP/API available) | accepted |
+| 2026-12-25 | **Plain-language employee UX:** onboarding asks who you are/role/tools; system handles technical integration/auth details; employees never asked about OAuth/MCP/API keys/scopes | accepted |
+| 2026-12-25 | **Human decides, agent organizes:** no agent decisions for people or autonomous manager contact; assistant suggests resource requests/actions; future connected harnesses reflect a person's decision as requests to another harness (A2A direction, not built in v1) | accepted |
+| 2026-12-25 | **Agent core = rules/skills + function-to-tool delegation (ADR-0004):** task essence → functions/capabilities → chosen application binding; no hardcoded product knowledge; may start from rules/explanations/skills + thin runtime; unknown/long-tail tools (often only MCP/API) learned into bindings | accepted |
 | — | Transcription in MVP: local-first or cloud by default | open |
 
 ---
@@ -77,8 +87,9 @@
 - [x] MVP stack and repository structure fixed in `docs/STACK.md`.
 - [x] Storage schema and workspace layout implemented (`apps/server/migrations/0001_init.sql`; raw/events/views/artifacts conventions in code and concept ch. 3).
 - [x] Skill framework + docs (`skills/*/SKILL.md`), runner, and two built-in skills: `meeting-minutes`, `project-vector`.
-- [ ] Resolve remaining v0.3 open questions in `docs/CONCEPT_V0.3_DRAFT.md` §11.1 (Slice A scope, meeting rationality factors, wizard templates, planner depth, org-data access, memory scope, language/connectors, success criteria/go-no-go gates).
-- [ ] Run the thin vertical slice (Slice A draft) on a real project to test rationality/value before building Slice B.
+- [ ] Resolve v0.4 open product questions in `docs/CONCEPT_V0.4_DRAFT.md` §10 (what "organize my work" means concretely, Planograph/Outlook priorities, onboarding interview content, proactivity level, Slice A scope and go/no-go criteria).
+- [ ] Run the thin Slice A (personal work assistant for the author) on real projects to test rationality/value before building later slices.
+- [ ] Update `docs/BACKLOG.md` to reflect the v0.4 direction (after Slice A scope is agreed).
 - [ ] Decide the data source for PM-Bench (synthetic / anonymized real transcripts).
 - [ ] Reserve the name: domain (`projagent.dev/.ai/.pm/.io/.app/.org` free; `.com` taken), GitHub org; npm/PyPI free.
 - [ ] Spike: portable ASR sidecar for macOS/Windows (self-contained Python vs ONNX/sherpa-onnx/whisper.cpp).
@@ -100,19 +111,20 @@
 - Skills: thin custom runner (`SKILL.md` + schema + scripts + evals); MCP TS SDK.
 - Storage: graph-shaped domain model on SQLite (entities/relations/temporal facts/provenance + FTS5, `sqlite-vec` later), repository abstraction; PostgreSQL for future team mode (ADR-0002).
 
-**Components (v0.3 draft):**
-- UI (web/desktop): calendar-first cockpit (calendar, projects Gantt↔Kanban, meetings, people/resources, signals inbox, approvals) + embedded copilot
+**Components (v0.4 draft):**
+- UI (desktop/web): employee assistant/copilot + work surfaces (calendar, projects Gantt↔Kanban, meetings/transcripts, people/org, signals/inbox, approvals) + plain-language onboarding
 - Daemon / API
-- Calendar service: internal planning calendar + calendar safety/publish workflow + external sync (Microsoft Graph first, Google later)
-- Agent-first planning service: MS Project/Gantt-like activities/dependencies/milestones/resources; read-mostly views, minimal manual edits
-- Knowledge/graph service + memory engine (GrayMatter-like; temporal facts, provenance, retrieval, checkpoints)
-- Skills runner + MCP client/server (project harness integration backbone: API skills + MCP)
-- Scheduler & triggers (after a meeting, cron, before a meeting, manual)
+- Harness core: agent loop driven by versioned rules/skills, task→function→tool planner (ADR-0004), capability catalog + tool-binding registry, skills runner, MCP client/server, connector registry, scheduler/triggers, approvals, audit; start from agent rulebook/skills + thin runtime, work surfaces grow around it
+- Onboarding & profile service: plain-language interview, employee profile, org links, tool discovery/connection guidance
+- Connector framework: API skills, MCP, local desktop adapters (Outlook desktop), learned connectors for unknown/self-built systems (ADR-0003); token storage in OS keychain; tests/fallbacks
+- Calendar service: internal planning calendar + calendar safety/publish workflow + Outlook sync adapter (desktop/Graph/ICS)
+- Agent-first planning service: activities/dependencies/milestones/resources as agent state; read-mostly Gantt↔Kanban/resource views; Planograph/MS Project integration (not replacement)
+- Knowledge/graph service + memory engine (GrayMatter-like; employee/org/project graph, temporal facts, provenance, retrieval, checkpoints)
+- Meeting orchestrator: pre-meeting brief, agenda/invite drafts, transcript capture, outcomes
 - ASR worker (faster-whisper / GigaAM + diarization; cloud optional)
-- Connectors: Outlook/Graph calendar/mail, transcripts/recordings, messengers, trackers, org directory (permissions/fallbacks)
-- Approval queue + Audit log
+- Future (conceptual, not v1): A2A connected harnesses, team/company server, SSO/RBAC/admin registry
 
-**Storage (v0.3 draft):**
+**Storage (v0.4 draft):**
 - `raw/` — audio, transcripts, documents, emails, recordings
 - SQLite graph: entities/relations/temporal facts/evidence links (ADR-0002) + existing domain projections
 - `events/` — append-only log: decisions, commitments, risks, updates
@@ -130,7 +142,7 @@
 
 ## 6. Agent conventions
 
-- Before making changes, read `README.md`, `CONCEPT.MD`, `docs/CONCEPT_V0.3_DRAFT.md`, `docs/STACK.md`, `docs/ADR-0002-GRAPH-STORAGE.md`, and `docs/BACKLOG.md`; check the invariants in section 2. Where `CONCEPT.MD` v0.2 conflicts with the confirmed v0.3 decisions, v0.3 wins.
+- Before making changes, read `README.md`, `CONCEPT.MD`, `docs/CONCEPT_V0.4_DRAFT.md`, `docs/STACK.md`, `docs/ADR-0002-GRAPH-STORAGE.md`, `docs/ADR-0003-INTEGRATIONS.md`, `docs/ADR-0004-AGENT-CORE.md`, and `docs/BACKLOG.md`; check the invariants in section 2. Where `CONCEPT.MD` v0.2 conflicts with the confirmed v0.4 decisions, v0.4 wins.
 - Do not add features outside the MVP without explicit agreement; depth of one loop first, breadth later.
 - Every new skill comes with a contract, tests/evals, and source references.
 - Every fact in artifacts carries a source; mark gaps as `(to confirm)` and never invent them.
