@@ -49,6 +49,13 @@ work machine is unsafe until R1 is fixed.
   does not include T2/T4/T5. Agents may stop before the gate or skip parts of it.
 - **Fix direction:** define the gate once via observable fields/evidence,
   including `not applicable`, pause/resume rules; other docs reference it.
+- **Consultant decision (2026-12-25, same session, no Author needed):** option B.
+  `operating-loop.md` is the single canonical owner of the T1–T5 gate: mandatory
+  fields/evidence, done/N/A (N/A needs explicit reason/evidence), pause and
+  resume rules. Backlog template and adaptive-interview sync and reference it.
+  Stop asking = interview pause, not `done` and not gate cancellation; after a
+  pause the gate resumes via a fresh task or employee request. T1 explicitly
+  includes people/boundaries, T4 — style. No separate discovery-gate file.
 
 ### R3 — major — open
 
