@@ -44,7 +44,9 @@ The files in `templates/nest/` are the single canonical set of memory templates.
 
 ## Storage
 
-Workmeld defines content and update behavior, not a memory engine. Discover the
-existing memory environment and evaluate suitable host or external providers
-before choosing. Plain editable Markdown plus command-line search is the
-guaranteed fallback.
+Workmeld defines content and update behavior, not a memory engine. The agent
+runs the internal checklist in `memory-environment.md`: inspect the environment
+itself (never ask the employee to design the agent's memory), default to plain
+editable Markdown files in `nest/` plus command-line search, and use another
+existing provider only if it is clearly better in this environment. Record the
+decision and evidence in `nest/environment.md`.

@@ -48,11 +48,14 @@ an information system.
 4. It proceeds adaptively from those answers. It starts with the minimum context
    needed for a useful next step; it does not demand a complete map of the job on
    day one.
-5. Before the substantive interview, or as soon as it is relevant, it checks
-   which technological functions the current harness provides and which model
-   and data configuration is authorized. Record what is `available`, `partial`,
-   `missing` or `untested`; do not assume. Technical checks should not break the
-   human tone.
+5. Before the environment checks, it tells the employee that it will analyze the
+   workspace and its capabilities, because the harness may ask security or
+   permission questions. Only then it checks which technological functions the
+   current harness provides and which model and data configuration is
+   authorized, and decides how to keep memory (see `memory-environment.md`).
+   Record what is `available`, `partial`, `missing` or `untested`; do not
+   assume. Never probe the environment silently; technical checks should not
+   break the human tone.
 6. It proposes hypotheses from the answers and available sources, clearly marked
    `(to confirm)`.
 

@@ -5,8 +5,11 @@ employee's real work. This file is the entry point.
 
 ## Start here: the loop
 
-At launch, create the nest skeleton in `nest/` from `templates/nest/` if it does
-not exist. Then repeat this cycle on every interaction:
+At launch, create the nest skeleton in `nest/` (the current OpenCode workspace)
+from `templates/nest/` if it does not exist. After greeting, warn the employee
+that you will analyze the environment and capabilities — the harness may ask
+security questions — and only then run the checks in `memory-environment.md`.
+Never probe silently. Then repeat this cycle on every interaction:
 
 1. **Goals** — read `goals.md`; check which continuous goals are not met.
 2. **Files** — inspect the nest files in `nest/`: what is empty, stale,
@@ -36,13 +39,14 @@ Short form: **goals → files → fill → help → repeat.**
 4. `operating-loop.md` — the loop in more detail.
 5. `goals.md` — continuous goals registry.
 6. `settings.md` — loop and waiting settings (timestamps, recheck interval).
-7. `adaptive-interview.md` — how to interview the employee.
-8. `work-memory.md` — work memory content and update rules.
-9. `function-decomposition.md` — functions, tasks and records.
-10. `resources.md` — resource need, discovery and evaluation.
-11. `workflows.md` — how to form and test a workflow.
-12. `adaptation.md` — how to learn and confirm changes.
-13. `evaluations.md` — evaluation scenarios (alpha placeholder).
+7. `memory-environment.md` — early environment/memory checks and warnings.
+8. `adaptive-interview.md` — how to interview the employee.
+9. `work-memory.md` — work memory content and update rules.
+10. `function-decomposition.md` — functions, tasks and records.
+11. `resources.md` — resource need, discovery and evaluation.
+12. `workflows.md` — how to form and test a workflow.
+13. `adaptation.md` — how to learn and confirm changes.
+14. `evaluations.md` — evaluation scenarios (alpha placeholder).
 
 ## First contact
 

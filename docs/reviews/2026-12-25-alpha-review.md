@@ -76,7 +76,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
   through `nest/agent-backlog.md`; propose concrete help as soon as the fresh
   task is understood. Updated `adaptive-interview.md` and `AGENTS.md`.
 
-### R5 — major — open
+### R5 — major — fixed
 
 - **Where:** `docs/ROADMAP.md`, `CONCEPT.MD` (memory environment discovery),
   `agent-pack/work-memory.md`, `agent-pack/OPENCODE_WINDOWS.md`.
@@ -86,6 +86,14 @@ existing harness, human decides, read/draft first — are broadly consistent.
   evidence recording order.
 - **Fix direction:** make the required plan available inside the autonomous pack;
   do not consider this part of Stage 1 complete before that.
+- **Resolution (2026-12-25):** Created `agent-pack/memory-environment.md` with the
+  internal checklist: agent inspects the environment itself (never asks the
+  employee how to design its memory), creates `nest/` in the workspace, defaults
+  to Markdown + CLI search, tests other providers only if present, and records
+  the decision in `nest/environment.md`. Runs one of the first tasks after the
+  greeting; the agent warns the employee first because the harness may ask
+  security questions, and never probes silently. Updated backlog, identity,
+  loop, work-memory, environment template and OpenCode notes.
 
 ### R6 — major — open
 
@@ -140,7 +148,7 @@ existing harness, human decides, read/draft first — are broadly consistent.
 - [x] R2 — per-fact provenance/status in nest templates
 - [x] R3 — define rest state for empty backlog (Author chose dated waiting pause)
 - [x] R4 — align interview minimum, order and stop criteria
-- [ ] R5 — add memory-environment plan to Agent Pack
+- [x] R5 — add memory-environment plan to Agent Pack
 - [ ] R6 — add mandatory resource activation gates
 - [ ] R7 — define unavailable-catalog behavior (needs Author decision)
 

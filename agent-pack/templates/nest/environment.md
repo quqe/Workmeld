@@ -22,6 +22,15 @@
 |---|---|---|---|---|---|---|
 | `<...>` | `<...>` | `<...>` | `<yes / no / to confirm>` | `<verified method or missing>` | `employee / observed / hypothesis` | `confirmed / to confirm` |
 
+## Memory environment
+
+> Source: `observed / harness / employee` · Status: `confirmed / draft` · Updated: `<YYYY-MM-DD HH:MM>`
+
+- Workspace detected: `<folder the agent was launched in>`
+- Chosen memory approach: `nest/ Markdown + CLI search / other provider`
+- Alternatives checked and evidence: `<write, restart, keyword/meaning search, correct, supersede, delete, export, recover>`
+- Decision reason: `<...>`
+
 ## Integration notes
 
 > Source: `...` · Status: `...` · Updated: `<...>`

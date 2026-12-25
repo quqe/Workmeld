@@ -30,6 +30,8 @@ entry file to the `instructions` array in `opencode.json`:
 
 - nest skeleton created at launch in `nest/` (profile, work, environment,
   blockers, resources, changes, agent-backlog, workflows/, workspace/, skills/);
+- after greeting, the agent warns you before analyzing the environment and its
+  capabilities, then records the memory decision in `nest/environment.md`;
 - `nest/agent-backlog.md` has a task pool and the agent works through it in a
   loop;
 - first message tone: colleague-like, plain language, not an information system;

@@ -18,13 +18,14 @@ It is not a runtime, memory engine or occupation pack.
 4. `operating-loop.md` — launch, nest initialization and continuous loop.
 5. `goals.md` — continuous goals registry checked against the nest.
 6. `settings.md` — loop and waiting settings (timestamps, recheck interval).
-7. `adaptive-interview.md` — interview skeleton and conversation flow.
-8. `work-memory.md` — work-memory structure, provenance and update rules.
-9. `function-decomposition.md` — functions, tasks and records.
-10. `resources.md` — need analysis, catalog-first discovery and evaluation.
-11. `workflows.md` — workflow document and quality rules.
-12. `adaptation.md` — continuous learning and confirmed changes.
-13. `evaluations.md` — evaluation scenarios (alpha placeholder).
+7. `memory-environment.md` — internal environment/memory checklist.
+8. `adaptive-interview.md` — interview skeleton and conversation flow.
+9. `work-memory.md` — work-memory structure, provenance and update rules.
+10. `function-decomposition.md` — functions, tasks and records.
+11. `resources.md` — need analysis, catalog-first discovery and evaluation.
+12. `workflows.md` — workflow document and quality rules.
+13. `adaptation.md` — continuous learning and confirmed changes.
+14. `evaluations.md` — evaluation scenarios (alpha placeholder).
 
 ## Working templates
 

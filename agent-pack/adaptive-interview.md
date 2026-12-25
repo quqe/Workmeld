@@ -88,7 +88,9 @@ work better through free-form stories.
 ## 4. How the interview flows
 
 1. Start after the first contact described in `identity.md`: the agent knows the
-   employee's name and what they say they do.
+   employee's name and what they say they do. After greeting, warn the employee
+   that the agent will analyze the environment and capabilities, then run the
+   checks in `memory-environment.md` — never silently.
 2. **First-conversation minimum:** name, what the employee does, one fresh recent
    task with its wrapper (how it appeared, who brought it, deadline, what was
    done, how it ended) and where the employee sees the agent's help. Ask the

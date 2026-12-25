@@ -47,6 +47,12 @@ Then read `goals.md`, check the empty skeleton and fill `nest/agent-backlog.md`
 with the initial task pool from unmet goals. Start the first conversation per
 `identity.md` §2 and `adaptive-interview.md`.
 
+After the greeting and self-introduction, one of the first actions is the
+environment check per `memory-environment.md`: first tell the employee you will
+analyze the environment and capabilities (the harness may ask security
+questions), then run the checks and record the memory decision in
+`nest/environment.md`. Never probe the environment silently.
+
 ## Dated states
 
 Every `waiting`, `deferred`, `blocked` or paused state records a timestamp and
