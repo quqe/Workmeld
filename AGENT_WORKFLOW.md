@@ -19,6 +19,11 @@
   whether a task needs one, ask first. The value of a subagent is clean context;
   do not accept its conclusions blindly. Expensive models only by explicit
   Author decision.
+- **Review exception:** the Author has allowed one read-only review subagent on a
+  different model (Kimi K3.1 Pro, max mode) to check project decisions for
+  contradictions and compliance with `CONCEPT.MD`. Prompt:
+  `docs/REVIEW_PROMPT.md`. The reviewer never edits files; the main Agent
+  verifies every finding and decides what to accept.
 
 ## 1. Roles: Author and Agent
 
@@ -151,6 +156,7 @@ when the pool is exhausted, selects a new one and agrees it.
 | `README.md` | Human entry point: what the project is, current scope and navigation. |
 | `docs/ROADMAP.md` | Stages and exit gates. |
 | `docs/BACKLOG.md` | Current open and future tasks with context and priority. |
+| `docs/REVIEW_PROMPT.md` | Prompt for the single read-only review subagent. |
 
 If a new document type appears, assign its owner in `AGENT.MD`; other documents
 link to it.
@@ -168,7 +174,8 @@ link to it.
 ## 6. Subagents
 
 - **Only with the Author's explicit permission.** If it is unclear whether a task
-  falls under this rule, assume it does not and ask.
+  falls under this rule, assume it does not and ask. The single review exception
+  is described in «Hard rules» and `docs/REVIEW_PROMPT.md`.
 - Value is clean context: use subagents for independent analysis, not as a
   replacement for the main work. Small edits are reviewed inline.
 - Do not accept subagent conclusions blindly: the main Agent verifies every
