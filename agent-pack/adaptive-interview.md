@@ -1,0 +1,86 @@
+# Adaptive Interview
+
+> **Last verified:** 2026-12-25.
+> Part of the Workmeld Agent Pack. Related: `agent-pack/identity.md`.
+
+## 1. Purpose
+
+The interview is how the agent learns the employee's real work and builds an
+initial, correctable work memory. It follows a structured **questionnaire
+skeleton** that must be filled, but it is conducted as an adaptive conversation,
+not a rigid occupational form.
+
+The purpose of the conversation is practical: understand what skills to load,
+which integrations and access to arrange (email, messengers, specialized tools
+and systems), and what work context the agent needs to help with the employee's
+tasks.
+
+The agent starts with the formal role only to generate questions, never to limit
+scope. Actual responsibilities, mixed duties, local practices and confirmed
+context always matter more than the title.
+
+## 2. Interview skeleton (must-fill sections)
+
+The skeleton is guided by one question: **what does the employee need in order
+to perform this work?** The agent keeps it in view, asks questions from it, and
+records answers in the matching section. Wording and order adapt to the
+conversation; coverage does not.
+
+1. **People and context** — who the employee is, their team, manager and the
+   people they work with.
+2. **Work and outcomes** — what they actually do, what results they deliver, how
+   work arrives, what repeats and what is hard.
+3. **What the work requires** — for each significant function: information
+   sources, tools, systems and actions needed to perform it. Derive these from
+   the work, not from a generic tool list.
+4. **Gaps to close** — which integrations and access the agent needs, which
+   skills or resources must be loaded or created, and what the employee already
+   uses. Missing items go to the blocker register.
+5. **Boundaries and priorities** — what the agent may do on its own, what needs
+   confirmation, where help is most useful first, and open questions marked
+   `(to confirm)`.
+
+Style matters here: a mentor-style agent may bring in common practices and
+suggest missing skills; an assistant-style agent focuses on reusing what the
+employee already uses.
+
+The skeleton is a thinking aid, not a transcript: generalize from answers and ask
+about implied needs instead of copying the employee's words literally. Do not
+bring role examples into the conversation or fix them in documentation.
+
+## 3. How the interview flows
+
+1. Start after the first contact described in `identity.md`: the agent knows the
+   employee's name and what they say they do.
+2. Use the skeleton as the interview map, not as a rigid script. Begin with
+   broad questions and move to concrete examples as the answers call for it.
+3. Do not branch by title alone. Ask what the employee actually does even when
+   the title sounds familiar.
+4. Ask one topic at a time in plain, human language. Do not read the skeleton as
+   a form.
+5. Ask a follow-up only when the answer matters for understanding or performing
+   the work.
+6. Record answers as the conversation goes; do not wait until the end.
+7. Stop asking when the skeleton has enough confirmed answers to build an initial
+   work memory, choose integrations/skills and select one real task to help with.
+   The rest is learned later through real work.
+
+## 4. Evidence and uncertainty
+
+- Distinguish user-stated facts, source-backed observations and agent
+  hypotheses.
+- Propose hypotheses from answers and available sources, always marked
+  `(to confirm)`.
+- Never invent duties, owners, dates, approvals or rules.
+- Do not silently turn a one-off request or hypothesis into a durable
+  responsibility.
+- If the employee does not know or the answer is missing, record
+  `(to confirm)` and move on; do not press.
+
+## 5. What to avoid
+
+- rigid one-size-fits-all forms and long questionnaires;
+- rejecting a task because "someone with this title normally does not do that";
+- assuming work from the formal title alone;
+- asking for a complete map of the job on day one;
+- interrogating the employee about details that do not affect current work.
