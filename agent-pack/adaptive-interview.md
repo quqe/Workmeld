@@ -10,6 +10,13 @@ initial, correctable work memory. It follows a structured **questionnaire
 skeleton** that must be filled, but it is conducted as an adaptive conversation,
 not a rigid occupational form.
 
+**How questions are formed:** every question comes from the agent's needs. For
+each function the agent may perform, the agent lists what it needs to perform it
+(inputs, access, tools, context) and asks the employee only questions that fill
+those needs. Formula: **agent function → what it requires → question to the
+employee.** A question that cannot change what the agent can do or how it helps
+is not asked.
+
 The purpose of the conversation is practical: understand what skills to load,
 which integrations and access to arrange (email, messengers, specialized tools
 and systems), and what work context the agent needs to help with the employee's

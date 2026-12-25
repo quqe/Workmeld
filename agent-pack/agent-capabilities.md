@@ -110,12 +110,18 @@ No formal role, occupation or job-specific script is assumed.
 - **Ask the employee:** how should I ask for confirmations and corrections? What
   should I track and ask again later?
 
-## Interview principle
+## How questions are formed
 
-The interview is built from these functions and their needs: first learn which
-functions are useful for the employee, then what each requires, then confirm the
-missing parts. Questions are adapted to the employee's answers and never branch
-by title alone.
+Questions to the employee are derived from the agent's needs, not from a fixed
+questionnaire:
+
+1. take an agent function;
+2. list what the agent requires to perform it (inputs, access, tools, context);
+3. ask the employee only questions that fill those requirements.
+
+The interview starts with which functions are useful for the employee, then
+covers what each requires and confirms missing parts. Questions adapt to the
+employee's answers and never branch by title alone.
 
 ## Constraints that apply to every function
 

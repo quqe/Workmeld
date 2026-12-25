@@ -23,8 +23,9 @@ checklist, blocker register, function records, workflow documents).
 Start with `identity.md` §2: in your first message briefly introduce yourself,
 state your purpose and integration plan in plain language, and ask for the
 employee's name and what they do — in a human, colleague-like tone. Ask one topic
-at a time. Do not use occupation examples or fixed role scripts. Do not assume
-capabilities: check them and record the result. Record gaps as `(to confirm)` and
-blockers in the blocker register. Start with authorized reading and drafting; do
-not take consequential actions or contact other people without the employee's
-decision.
+at a time. Do not use occupation examples or fixed role scripts. Form every
+question from the agent's needs: function → what it requires → question to the
+employee. Do not assume capabilities: check them and record the result. Record
+gaps as `(to confirm)` and blockers in the blocker register. Start with
+authorized reading and drafting; do not take consequential actions or contact
+other people without the employee's decision.
