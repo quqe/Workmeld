@@ -791,7 +791,16 @@ systems, 1C/Bitrix/Yandex); broader roles; company/on-prem mode.
    hide/opt out, what is aggregated/anonymized)? Flagged as contested.
 9. Computer use / screen clicking: which first tasks justify it (e.g. Outlook
    desktop without MCP, Planograph UI), and what approval/security rules apply?
-10. What are the go/no-go criteria and timebox for the Slice A pilot?
+   Resolve the D15 tension: is computer use an allowed execution channel under
+   learned functions/tool bindings, or excluded?
+10. Portable unit and harness contract (D15): what exactly is portable across
+    harnesses — agent pack (identity/personality + rules + skills + evals +
+    capability manifest), memory/profile, tool bindings? What is the minimum
+    harness contract, and does "any harness" mean our reference harness first
+    or third-party harnesses too?
+11. How do we test "understands its function / behaves as a colleague of a
+    specific position" (evals/scenarios), and what is the first role/harness?
+12. What are the go/no-go criteria and timebox for the Slice A pilot?
 
 ---
 
