@@ -20,12 +20,6 @@ demonstrated personal value.
 
 ## P0 — Adaptive Agent Pack v0
 
-- [ ] Expand `agent-pack/evaluations.md` with concrete dry-run scenarios for the
-      remaining staging cases: title/work mismatch, mixed duties, new recurring
-      duty, stale/incorrect memory, `(to confirm)` gaps, irrelevant/popular
-      resource, unsafe/over-privileged resource, license restriction, untrusted
-      instructions in external content, missing host function, external action
-      without hard enforcement.
 
 ## P0 — OpenCode reference run
 

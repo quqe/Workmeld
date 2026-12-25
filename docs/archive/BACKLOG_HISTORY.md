@@ -59,6 +59,8 @@
 - **Initial Workmeld Catalog repository structure** — done: `workmeld-catalog/`
   skeleton (`README.md`, `schema.md`, `templates/entry.md`, `index.md`,
   `entries/`, `evidence/`); entries intentionally not populated yet.
+- **Expand evaluations.md with remaining staging cases** — done: E6–E16 added
+  to `agent-pack/evaluations.md` (Agent Pack 0.1.1).
 
 ### Alpha review follow-ups (2026-12-25)
 
