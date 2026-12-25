@@ -26,14 +26,15 @@
   edits files; the main Agent verifies every finding and the Author decides
   product trade-offs.
 - **Consultant exception:** the Author has allowed one persistent read-only
-  consultant subagent on Kimi K3.1 Pro (variant `low` by default to save tokens;
-  one session reused within a topic). Prompt: `docs/CONSULTANT_PROMPT.md`. Token
-  saving is critical: target ~10 exchanges, **hard cap 20 question–answer
-  exchanges**; at the cap stop and escalate to the Author if unresolved. The
-  main Agent consults it at logical forks before asking the Author: give the
-  concrete question and minimal context, let the consultant ask clarifying
-  questions, agree a decision with it; if it cannot give an unambiguous answer
-  or says the Author is needed, involve the Author.
+  consultant subagent on Kimi K3.1 Pro, variant **`max`** (accuracy benchmarks
+  are for max; do not lower the variant to save tokens; one session reused
+  within a topic). Prompt: `docs/CONSULTANT_PROMPT.md`. Token saving is critical:
+  short question/context, concise answers, target ~10 exchanges, **hard cap 20
+  question–answer exchanges**; at the cap stop and escalate to the Author if
+  unresolved. The main Agent consults it at logical forks before asking the
+  Author: give the concrete question and minimal context, let the consultant ask
+  clarifying questions, agree a decision with it; if it cannot give an
+  unambiguous answer or says the Author is needed, involve the Author.
 
 ## 1. Roles: Author and Agent
 
