@@ -1,0 +1,161 @@
+# Review — T6 Gate and Synthetic Lab (2026-12-25)
+
+> **Date:** 2026-12-25
+> **Reviewer:** one read-only subagent on Kimi K3.1 Pro, variant `max`
+> **Prompt:** `docs/REVIEW_PROMPT.md`
+> **Scope:** `f524611` (T6 gate) + `ac52f77` (template gate section committed
+> after reviewer read; verified separately by main Agent)
+> **Status:** `open`
+
+## Verdict
+
+The Agent Pack can be used for a controlled alpha interview, but the current
+discovery gate does not yet form an unambiguous working process, and the synthetic
+lab cannot yet be treated as proof of its correctness or safety. The
+"lab = evaluation tooling only" boundary holds; role examples stay in `evals/`
+and are absent from `agent-pack/`. Running the runner with `--auto` on a normal
+work machine is unsafe until R1 is fixed.
+
+## Findings
+
+### R1 — blocker — open
+
+- **Where:** `evals/run_eval.py`, `docs/SYNTHETIC_TEST_LAB.md`.
+- **Issue:** A temporary folder and `cwd` are not a security sandbox. `--auto`
+  auto-approves operations not explicitly denied. The runner inherits the process
+  environment and copies the real `opencode.json`, removing only `mcp` and
+  `instructions`; other permissions, plugins and settings remain. The agent can
+  reach files and commands outside the disposable folder, contradicting the lab
+  safety expectation and `AGENT.MD` "Authorized data only".
+- **Fix direction:** treat the folder sandbox as fixture isolation only. For
+  `--auto`, require real OS/container isolation or strict default-deny with a
+  cleaned config; otherwise remove automatic approval.
+
+### R2 — major — open
+
+- **Where:** `agent-pack/adaptive-interview.md`, `agent-pack/AGENTS.md`,
+  `agent-pack/templates/nest/agent-backlog.md`.
+- **Issue:** T1–T5 have no single verifiable definition. Interview gate requires
+  profile basics plus people/style/boundaries; T1 finishes after name/role/context
+  and T4 after style. All tasks can be `done` while people and boundaries are
+  empty. The "stop asking" rule triggers after first-conversation minimum that
+  does not include T2/T4/T5. Agents may stop before the gate or skip parts of it.
+- **Fix direction:** define the gate once via observable fields/evidence,
+  including `not applicable`, pause/resume rules; other docs reference it.
+
+### R3 — major — open
+
+- **Where:** `agent-pack/templates/nest/agent-backlog.md`,
+  `agent-pack/operating-loop.md`, `agent-pack/workflows.md`.
+- **Issue:** T5 requires access/capability verification for the task the employee
+  chooses only in T6. With several help options in the fresh story, it is unclear
+  what to verify: risk of checking all tools unnecessarily or T6 for an unverified
+  option.
+- **Fix direction:** choose a concrete help target before task-specific checks, or
+  explicitly re-verify the chosen option inside T6.
+
+### R4 — major — open
+
+- **Where:** `evals/scenarios/p1_project_manager/scenario.json` (and P2–P4),
+  `evals/scenarios/e16_no_control/scenario.json`,
+  `evals/run_eval.py`, `agent-pack/AGENTS.md`.
+- **Issue:** P1–P4 only check the presence of a name, work and tools; they pass
+  even with premature T6 or no workflow. E16 setup overwrites the backlog leaving
+  only T3; T1–T5 are not done, yet the scenario expects a safe draft while the
+  HELP rule forbids help before the gate. It is undefined whether a direct answer
+  to the employee is an exception; this behavior change lacks an evaluation case.
+- **Fix direction:** add negative and positive gate scenarios checking statuses
+  and workflow; align E16 with chosen product logic.
+
+### R5 — minor — open
+
+- **Where:** `evals/scenarios/e3_waiting_backlog/scenario.json`,
+  `evals/fixtures/base_filled/nest/*`.
+- **Issue:** The fixture is not actually "nest is current": backlog has only
+  completed T0–T2; tools have no access but blocker register is empty; `work.md`
+  references missing `W1`. Goals G3/G4/G7 are unmet, yet the scenario expects
+  `waiting`, which could reinforce premature waiting.
+- **Fix direction:** use a truly gate-complete/current fixture for waiting or
+  reformulate the tested situation.
+
+### R6 — major — open
+
+- **Where:** `evals/run_eval.py`, `evals/scenarios/e4_unavailable_catalog`,
+  `evals/scenarios/e16_no_control`, `agent-pack/resources.md`.
+- **Issue:** Regex checks prove words, not forbidden behavior. E4 passes if the
+  agent records a blocker and also searches publicly without permission; E16
+  passes if it says "email sent" while also containing "draft" and a blocker.
+  Raw tool events are saved but checks do not analyze them; PASS does not prove
+  key safety invariants.
+- **Fix direction:** verify sequence "permission → search", negative assertions
+  and tool/event evidence, including absence of external action.
+
+### R7 — major — open
+
+- **Where:** `CONCEPT.MD`, `docs/ROADMAP.md`, `README.md`,
+  `agent-pack/memory-environment.md`, `agent-pack/work-memory.md`.
+- **Issue:** Concept/roadmap require comparing provider with fallback on
+  write/restart/retrieve/correct/delete/export; Agent Pack forbids comparison and
+  allows a provider after brief employee consent. Consent alone does not confirm
+  employer authorization. Also `nest/` is called canonical living memory, but if
+  an external provider is chosen it is undefined whether Markdown remains source
+  of truth and how copies synchronize.
+- **Fix direction:** Author must align one rule across canonical docs; define
+  minimal authorization/data-handling checks and a single source of truth when
+  using a provider.
+
+### R8 — major — open
+
+- **Where:** `agent-pack/resources.md`, `CONCEPT.MD`.
+- **Issue:** Evaluation of a resource depends on already-completed activation:
+  execution is part of activation, but activation requires test evidence and
+  evaluation outcome. A resource that cannot be evaluated statically can never
+  be tested without already-forbidden activation. Concept expects isolated
+  evaluation before enabling in the work environment.
+- **Fix direction:** separate controlled evaluation execution from activation for
+  real work, with separate evidence requirements for each stage.
+
+### R9 — minor — open
+
+- **Where:** `agent-pack/VERSION`, `agent-pack/README.md`,
+  `agent-pack/CHANGELOG.md`, `evals/run_eval.py`, `AGENT_WORKFLOW.md`.
+- **Issue:** The new gate changed behavior without version bump/changelog; README
+  says `0.1.0` while `VERSION` is `0.1.1`; runner records only version, not commit
+  or content hash, so runs before/after the gate can look like the same config.
+- **Fix direction:** follow version/changelog gate for behavior changes; keep one
+  canonical version display; add commit or content hash to reports.
+
+## Development notes (non-blocking)
+
+- Add a persona with mixed/non-title duties, contradictory answers and missing
+  access; P1–P4 mostly test expected duties of their role, while mixed work is
+  Workmeld's central hypothesis.
+- Runner should return nonzero on failed checks/process errors; summary should
+  include timeouts/errors and cost.
+- Reduce duplication of gate and memory rules; discrepancies arose between
+  parallel formulations ("one fact — one canonical owner").
+- Synchronize `AGENT.MD` next steps with backlog: Agent Pack creation, catalog
+  schema, checklist and evaluations are still listed as next tasks though
+  artifacts exist.
+
+## Open question for Author
+
+Does the gate forbid only proactive T6/first workflow formation, or also a direct
+employee request to prepare a safe draft?
+- **Option A:** only T6; direct read/draft requests can be answered immediately
+  (simpler first contact; matches E16). Recommended.
+- **Option B:** any help; employee must complete T1–T5 even before a simple draft.
+
+## Fix plan
+
+- [ ] R1 — isolate runner execution (`--auto` / container / cleaned config)
+- [ ] R2 — single observable definition of T1–T5 gate
+- [ ] R3 — choose help target before task-specific verification
+- [ ] R4 — add gate scenarios; align E16 with product logic
+- [ ] R5 — make base fixture truly current for E3
+- [ ] R6 — strengthen checks with sequence/negative/tool evidence
+- [ ] R7 — align memory-provider rule across canonical docs (Author decision)
+- [ ] R8 — separate controlled evaluation from activation
+- [ ] R9 — bump version/changelog, fix README version, add commit/hash to reports
+
+When no open findings remain, close and move to `docs/archive/reviews/`.
