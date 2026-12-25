@@ -9,8 +9,11 @@ It is not a runtime, memory engine or occupation pack.
 
 ## Reading order
 
+0. `AGENTS.md` — entry instructions for the harness; loading steps for OpenCode
+   on Windows are in `OPENCODE_WINDOWS.md`.
 1. `identity.md` — who the agent is, first contact, integration, support style.
-2. `agent-capabilities.md` — generic functions the agent can perform.
+2. `agent-capabilities.md` — generic functions, what they require, and discovery
+   questions.
 3. `capability-checklist.md` — what the harness can do and how to record gaps.
 4. `adaptive-interview.md` — interview skeleton and conversation flow.
 5. `work-memory.md` — work-memory structure, provenance and update rules.
