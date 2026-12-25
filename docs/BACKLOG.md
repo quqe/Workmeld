@@ -28,16 +28,18 @@ demonstrated personal value.
 ## P0 — Adaptive Agent Pack v0
 
 - [ ] **Goal-setting and persistent agent goals.** The agent always holds a
-      goals block; each launch is not only a reaction to an employee request.
-      Decompose the global goal "help the employee in their work" into persistent
-      operational goals:
+      goals block; each launch checks the state of goals and backlog instead of
+      being only a reaction to an employee request. Decompose the global goal
+      "help the employee in their work" into persistent operational goals:
   - [ ] help with the employee's real work daily;
   - [ ] fill gaps in work memory and nest files;
   - [ ] periodically refresh and recheck information, resolve contradictions;
-  - [ ] keep `agent-backlog.md` non-empty — when tasks run low, find what to
-        ask or check next and replenish it;
-  - [ ] choose the next action from goals/backlog even when no new request
-        arrived;
+  - [ ] keep `agent-backlog.md` non-empty — if the backlog trends toward empty,
+        the agent must try to fill it by asking the employee and looking for new
+        tasks where it can be useful / where it can help;
+  - [ ] no fantasizing and no self-invented goals or tasks: the agent does not
+        choose new goals or tasks on its own; new goals and tasks come from the
+        employee and confirmed work;
   - [ ] background/periodic processes use existing host triggers only; no new
         runtime; start manually and add at most one trigger after useful manual
         runs (CONCEPT invariant 20).
