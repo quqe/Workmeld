@@ -19,6 +19,14 @@
 | `T7` | `G3` | Check broader harness capabilities | `environment.md` | Do not assume available functions beyond this task | Check and record evidence | `pending` | `goal G3` |
 | `T8` | `G4` | Record remaining blockers and resource needs | `blockers.md`, `resources.md` | Know gaps and what to load | Record missing access/skills | `pending` | `goal G4/G5` |
 
+## Order and gate
+
+Work top to bottom. **Do not take or mark `T6` (first useful help) done until
+`T1–T5` are done** — profile basics/people/style/boundaries, environment and
+memory, fresh task wrapper, tools/sources and verified access/capability for
+that task. If a task is not applicable, mark it done with a reason in `Source`.
+Broad checks `T7–T8` may follow after help.
+
 ## Status values
 
 `pending`, `in-progress`, `done`, `blocked`, `waiting`.
