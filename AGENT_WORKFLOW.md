@@ -27,7 +27,9 @@
   product trade-offs.
 - **Consultant exception:** the Author has allowed one persistent read-only
   consultant subagent on Kimi K3.1 Pro (variant `low` by default to save tokens;
-  one session reused within a topic). Prompt: `docs/CONSULTANT_PROMPT.md`. The
+  one session reused within a topic). Prompt: `docs/CONSULTANT_PROMPT.md`. Token
+  saving is critical: target ~10 exchanges, **hard cap 20 question–answer
+  exchanges**; at the cap stop and escalate to the Author if unresolved. The
   main Agent consults it at logical forks before asking the Author: give the
   concrete question and minimal context, let the consultant ask clarifying
   questions, agree a decision with it; if it cannot give an unambiguous answer
@@ -174,6 +176,7 @@ when the pool is exhausted, selects a new one and agrees it.
 | `docs/archive/BACKLOG_HISTORY.md` | Archive of completed, cancelled and superseded tasks (committed). |
 | `docs/SYNTHETIC_TEST_LAB.md` | Synthetic test lab: layers, runner, safety, budget. |
 | `docs/REVIEW_PROMPT.md` | Prompt for the single read-only review subagent. |
+| `docs/CONSULTANT_PROMPT.md` | Prompt for the persistent read-only consultant subagent. |
 | `docs/reviews/` | Active review results with open findings (dated files, committed). |
 
 If a new document type appears, assign its owner in `AGENT.MD`; other documents
@@ -196,8 +199,9 @@ link to it.
 ## 6. Subagents
 
 - **Only with the Author's explicit permission.** If it is unclear whether a task
-  falls under this rule, assume it does not and ask. The single review exception
-  is described in «Hard rules» and `docs/REVIEW_PROMPT.md`.
+  falls under this rule, assume it does not and ask. The two standing exceptions
+  are described in «Hard rules»: the review subagent (`docs/REVIEW_PROMPT.md`)
+  and the persistent consultant (`docs/CONSULTANT_PROMPT.md`).
 - Value is clean context: use subagents for independent analysis, not as a
   replacement for the main work. Small edits are reviewed inline.
 - Do not accept subagent conclusions blindly: the main Agent verifies every

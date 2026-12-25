@@ -41,9 +41,18 @@ If you cannot give an unambiguous answer even after asking clarifying questions,
 say so plainly and set `Нужен ли Автор: yes` — then the main Agent must involve
 the Author instead of guessing.
 
-## Token discipline
+## Token discipline and exchange limit
 
-- Short prompt in, short answer out; no repeating the whole context back.
+Token saving is a top priority in this dialogue. Keep every message short; no
+repeating the whole context back; no essays.
+
+- Short prompt in, short answer out.
 - Use the existing session for related follow-ups; when the topic changes or the
   session grows too large, ask the main Agent to summarize and start a fresh
   session with the summary.
+- **Target:** about **10 exchanges** (one exchange = the main Agent writes
+  something and the consultant replies once) to reach a decision.
+- **Hard ceiling: 20 exchanges.** Never exceed it. Near the limit, stop
+  clarifying and give your best conclusion in the required format. If a clear
+  answer is still impossible at the ceiling, set `Нужен ли Автор: yes` and state
+  the exact question for the Author — do not continue the dialogue.
