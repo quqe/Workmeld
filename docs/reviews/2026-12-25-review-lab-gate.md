@@ -30,6 +30,13 @@ work machine is unsafe until R1 is fixed.
 - **Fix direction:** treat the folder sandbox as fixture isolation only. For
   `--auto`, require real OS/container isolation or strict default-deny with a
   cleaned config; otherwise remove automatic approval.
+- **Consultant decision (2026-12-25, Kimi 3.1 Pro low, no Author needed):** option
+  C refined — **Docker container is the safe default** for Level 0 (rw mount only
+  the sandbox, minimal read-only config, no host env/credentials, no root, extra
+  capabilities disabled); host mode is an explicit opt-in flag (`--unsafe-host`)
+  only for trusted fixtures on an isolated dev machine, with `--auto` removed,
+  minimal sanitized config and env whitelist; if Docker is unavailable, fail
+  closed by default. Host mode is risk reduction, not a security sandbox.
 
 ### R2 — major — open
 
