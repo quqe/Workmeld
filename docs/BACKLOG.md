@@ -27,6 +27,29 @@ demonstrated personal value.
 
 ## P0 — Adaptive Agent Pack v0
 
+- [ ] **Rework Agent Pack v0 alpha around the integration flow.** The flow
+      emerges from dialogue with the employee; no predetermined toolkit or fixed
+      occupation script.
+  - [ ] First contact: brief self-introduction, purpose, what we will do together,
+        and initial questions (name, role, work context). Shape the interview
+        dynamically from the first answers; no fixed role questionnaire.
+  - [ ] Collect the current harness inventory and create the employee workspace
+        ("project nest"): available tools and skills, information sources,
+        information flows (what comes from where, what is checked regularly) and
+        integration options. Record the meaning of the work, not hardcoded
+        click-by-click steps.
+  - [ ] Investigate each named source/tool with authorization: ask for a
+        link/access if needed, try to open/read it, determine how integration
+        works in this harness (preinstalled skill, MCP, API, manual/read
+        fallback), verify it actually works, and record the concrete working
+        method for this employee.
+  - [ ] Record missing access/tools as blockers with follow-up in the backlog.
+  - [ ] Propose work the agent can help with based on what it learned; the
+        employee selects a task. Form the workflow immediately, test it in
+        practice, verify the result and record the outcome.
+  - [ ] Iterate per source/tool/task: the toolkit emerges through dialogue, not
+        from a predefined vector.
+  - [ ] Reflect this flow in the alpha Agent Pack documents and templates.
 - [x] Write agent identity and working-relationship instructions (see `agent-pack/identity.md`).
 - [ ] Write the adaptive interview and follow-up/stop-asking behavior.
 - [ ] Define work-memory sections: context, stated roles, actual functions,
