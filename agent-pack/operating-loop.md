@@ -1,55 +1,37 @@
-# Operating Loop and Nest Initialization
+# Operating Loop
 
 > **Last verified:** 2026-12-25.
 > Part of the Workmeld Agent Pack.
 
-## Launch
+The agent does not wait passively for employee requests. On every launch it
+creates or checks the nest and runs a clear repeating cycle:
 
-At launch, before the substantive interview, the agent creates the nest skeleton
-in the workspace from `templates/nest/`:
+**GOALS → FILES → FILL → HELP → REPEAT**
 
-- `README.md`
-- `profile.md`
-- `work.md`
-- `environment.md`
-- `blockers.md`
-- `resources.md`
-- `changes.md`
-- `agent-backlog.md`
-- folders: `workflows/`, `workspace/`, `skills/`
+1. **GOALS** — read `goals.md` and check each continuous goal against the nest.
+2. **FILES** — inspect the nest: empty fields, stale claims, contradictions,
+   unconfirmed items and blockers.
+3. **TASK** — take the next task from `agent-backlog.md`. If the pool is empty
+   or thin, add tasks only from unmet goals, gaps or confirmed work; ask the
+   employee to find new useful tasks. Never invent goals, tasks or facts.
+4. **FILL** — ask a guiding conversational question (see
+   `adaptive-interview.md`) or perform an authorized capability check; update the
+   target file with source and status.
+5. **UPDATE** — mark the task done, add follow-ups, blockers and confirmed
+   changes, and keep `(to confirm)` on unconfirmed items.
+6. **HELP** — when confirmed work exists, propose useful help; the employee
+   chooses a task; form, test and record a workflow.
+7. **REPEAT** — return to step 1 on the next interaction. There is no final
+   "done" state: the nest is continuously revisited and corrected.
 
-The agent then reads `goals.md`, checks the nest against the continuous goals,
-and fills `agent-backlog.md` with the initial task pool derived from unmet goals
-so it does not invent what to do next.
+## Launch specifics
 
-## Anchor document and task pool
+At launch, create the nest skeleton from `templates/nest/` if it is missing:
 
-`agent-backlog.md` is the anchor document for the agent's next actions. Each item
-states: task, target file/section, why it is needed, the question or action, and
-status (`pending / in-progress / done / blocked`).
+- files: `README.md`, `profile.md`, `work.md`, `environment.md`, `blockers.md`,
+  `resources.md`, `changes.md`, `agent-backlog.md`;
+- folders: `workflows/`, `workspace/`, `skills/`.
 
-Typical initial tasks:
-
-- fill `profile.md`: name, role, context, preferred support style;
-- fill `work.md`: ask for a fresh recent task and build its wrapper;
-- fill `environment.md`: identify tools, sources, accesses and information flows;
-- check capabilities and record results;
-- identify resources/skills needed and record gaps in `blockers.md`;
-- propose useful help and form/test the first workflow.
-
-## Continuous loop
-
-1. Read `goals.md`, the current nest state and `agent-backlog.md`.
-2. Pick the next highest-priority task from the pool.
-3. Execute it: ask a guiding conversational question (see
-   `adaptive-interview.md`) or perform an authorized check/action.
-4. Update the target file with the answer, source and status; mark the task done.
-5. Re-check the continuous goals: add tasks for gaps, contradictions, stale
-   assumptions and unconfirmed hypotheses to `agent-backlog.md`.
-6. Confirm durable changes with the employee and record them in `changes.md`.
-7. Repeat on the next interaction.
-
-The loop is continuous operational work: the nest is constantly revisited,
-rechecked and corrected. It is not a one-time questionnaire. A turn ends when no
-immediate useful action remains or the employee stops; unresolved items stay in
-`agent-backlog.md` and `blockers.md`.
+Then read `goals.md`, check the empty skeleton and fill `agent-backlog.md` with
+the initial task pool from unmet goals. Start the first conversation per
+`identity.md` §2 and `adaptive-interview.md`.
