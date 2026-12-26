@@ -31,9 +31,11 @@
    user's stated profession or role.
 3. **Work memory is a core function.** Build and maintain structured, readable,
    correctable knowledge of actual work.
-4. **No proprietary memory engine.** Inspect the user's existing memory
-   environment and evaluate suitable existing providers. Markdown + CLI search is
-   the guaranteed fallback, not a predetermined winner.
+4. **No proprietary memory engine.** Canonical work memory is editable Markdown
+   files in `nest/` plus CLI search. Inspect the existing memory environment; an
+   existing authorized provider may be used only as an index/search layer after
+   a brief employee consent question (never as source of truth; no provider
+   comparison experiments).
 5. **Use an existing harness.** Do not make OpenCode-specific behavior the
    definition of the agent.
 6. **No Workmeld harness or runtime.** No proprietary agent loop, scheduler,
@@ -101,8 +103,19 @@ are demonstrated:
 - `AGENT_WORKFLOW.md` — shared author–agent working process.
 - `README.md` — concise public overview.
 - `docs/ROADMAP.md` — current stages and exit gates.
-- `docs/BACKLOG.md` — current tasks.
-- `agent-pack/` — the Workmeld Agent Pack (product instructions).
+- `docs/BACKLOG.md` — current open tasks; completed/superseded history in
+  `docs/archive/BACKLOG_HISTORY.md`.
+- `agent-pack/` — Workmeld Agent Pack v0 alpha (current version in `VERSION`,
+  history in `CHANGELOG.md`); includes canonical `catalog-schema.md`, templates,
+  `evaluations.md`, `OPENCODE_WINDOWS.md` loading notes.
+- `workmeld-catalog/` — initial curated catalog skeleton (`README.md`,
+  `schema.md`, `templates/entry.md`, `index.md`, `entries/`, `evidence/`); may
+  be split into a separate repository later.
+- `docs/SYNTHETIC_TEST_LAB.md`, `evals/` — Level 0 synthetic test lab: runner,
+  scenarios, personas, fixtures (evaluation tooling only; not product runtime).
+- `docs/REVIEW_PROMPT.md`, `docs/CONSULTANT_PROMPT.md` — prompts for the
+  read-only review subagent and persistent consultant; active reviews in
+  `docs/reviews/` (closed reviews local archive in `docs/archive/reviews/`).
 - `LICENSE`, `NOTICE` — licensing.
 
 ### Task → document map and canonical owners
@@ -117,32 +130,31 @@ are demonstrated:
 | Stages and exit gates | `docs/ROADMAP.md` | `docs/ROADMAP.md` |
 | Current and future tasks | `docs/BACKLOG.md` | `docs/BACKLOG.md` |
 | Agent Pack behavior | `agent-pack/` | each Agent Pack file |
+| Catalog schema/catalog | `agent-pack/catalog-schema.md`, `workmeld-catalog/` | schema: `agent-pack/catalog-schema.md`; entries: `workmeld-catalog/` |
 | Synthetic testing | `docs/SYNTHETIC_TEST_LAB.md`, `evals/` | `evals/run_eval.py` and scenarios |
 | Public overview | `README.md` | `README.md` |
 
-Agent Pack documents and evaluation files will be added only as part of the
-current roadmap. The separate curated **Workmeld Catalog** repository will hold
-resource references, functions, licenses, requirements, review status and
-evaluation results. Do not recreate platform architecture around them.
+The Agent Pack v0 alpha exists with versioning, memory/environment rules,
+discovery gate, resources/workflows/adaptation, catalog schema and dry-run
+evaluations. The curated Catalog skeleton is maintained in `workmeld-catalog/`
+and may become a separate repository when populated. Do not recreate platform
+architecture around it.
 
 ## 5. Immediate next steps
 
-- [ ] Write Agent Pack v0: identity, adaptive interview, work-memory structure,
-      function decomposition, resource evaluation, workflow formation and
-      continuous adaptation.
-- [ ] Inspect the existing memory environment and compare Markdown + CLI search
-      with suitable existing providers using the same write/search/correct/delete/
-      export/restart tests.
-- [ ] Define the separate curated catalog schema and initial review workflow.
-- [ ] Resolve the remaining implementation choices in `CONCEPT.MD` §15.2.
-- [ ] Create the Windows 11 OpenCode capability checklist and reference-loading
-      instructions.
-- [ ] Write evaluations for mixed duties, title/work mismatch, new tasks, stale
-      memory, unsafe resources and missing host capabilities.
-- [ ] Conduct the real author interview and produce confirmed work memory v0.
-- [ ] Let the user select one actual task, then evaluate relevant catalog resources.
-- [ ] Form and compare one user-specific workflow against simpler alternatives.
-- [ ] Freeze pilot thresholds before reviewing outcomes.
+Current open tasks are owned by `docs/BACKLOG.md`; near-term pilot preparation:
+
+- [ ] Define the exact OpenCode version on the initial Windows 11 environment
+      and keep the Windows reference loading notes current.
+- [ ] Freeze pilot comparison tasks and thresholds before outcome review.
+- [ ] OpenCode reference run: verify authorized model/provider/data config,
+      memory choice, source access, catalog-first resource path, review visibility
+      and safe read/draft behavior.
+- [ ] Conduct the real author interview, produce confirmed work memory v0, let the
+      user select one actual task, evaluate catalog resources and form the first
+      user-specific workflow.
+- [ ] Run the pilot evaluation and record GO / PIVOT / STOP against frozen
+      thresholds.
 
 ## 6. Contributor conventions
 
