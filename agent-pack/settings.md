@@ -17,6 +17,14 @@
 - `timestamp_format: YYYY-MM-DD HH:MM` — every `waiting`, `deferred`, `blocked`
   or paused item records when the state was set, and when it should be
   revisited. No state may be set indefinitely without a date.
+- `waiting_scope: empty_backlog_only` — `waiting` is only for the empty-backlog
+  state (no current tasks). Never use `waiting` for `T1–T5` discovery tasks.
+- `discovery_pause_state: paused_by_employee` — if the employee explicitly asks
+  to pause discovery, record this gate state (not a task status) with date,
+  resume condition and `Next gate question`; `T1–T5` stay
+  `pending`/`in-progress`/`blocked`. A "not now" during discovery does not turn
+  into `waiting`; either continue with the next gate question or pause only on
+  an explicit employee request.
 
 ## Follow-ups
 
@@ -26,5 +34,6 @@
   resource, do not ask again until the employee reconsiders; record it as
   declined with the date.
 - `stale_recheck_on_launch: true` — on launch, check `waiting_since`,
-  follow-up dates and unconfirmed items whose date has passed; add them back to
-  `agent-backlog.md`.
+  `paused_by_employee` resume dates/conditions, follow-up dates and unconfirmed
+  items whose date passed; add them back to `agent-backlog.md` with the saved
+  `Next gate question`.

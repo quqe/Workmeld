@@ -7,6 +7,17 @@
 > while checking the nest. Target file paths are relative to the nest root
 > (`nest/`).
 
+## Gate status (update every loop)
+
+- Discovery state: `active / paused_by_employee`
+- T1: `pending / in-progress / done / blocked / N/A` — missing: `<...>`
+- T2: `pending / in-progress / done / blocked / N/A` — missing: `<...>`
+- T3: `pending / in-progress / done / blocked / N/A` — missing: `<...>`
+- T4: `pending / in-progress / done / blocked / N/A` — missing: `<...>`
+- T5: `pending / in-progress / done / blocked / N/A` — missing: `<...>`
+- Next gate question: `<one next missing-topic question, or none when gate done>`
+- If `paused_by_employee`: date: `<YYYY-MM-DD HH:MM>` · resume condition: `<...>`
+
 | ID | Goal | Task | Target file / section | Why needed | Question or action | Status | Source |
 |---|---|---|---|---|---|---|---|
 | `T0` | `setup` | Create nest skeleton | `nest/` | Establish the workspace before filling | Copy the rest of `templates/nest/` files and folders into `nest/`, including `file-permissions.md` | `pending` | `loop bootstrap` |
@@ -22,14 +33,20 @@
 ## Order and gate
 
 Work top to bottom. **Do not take or mark `T6` (first useful help) done until
-`T1–T5` are done or explicitly `N/A` with reason/evidence** — the canonical gate
-definition and pause/resume rules are in `agent-pack/operating-loop.md`
-§Discovery gate T1–T5. Stop asking pauses the interview; it does not close the
-gate. Broad checks `T7–T8` may follow after help.
+`T1–T5` are done or explicitly `N/A` with reason/evidence** — canonical rules are
+in `agent-pack/operating-loop.md` §Discovery gate T1–T5. If `T6` is blocked,
+take the first unfinished `T1–T5` and ask/check it; do not switch to `waiting`.
+Discovery does not end at the first-conversation minimum. Never use `waiting`
+for `T1–T5`; explicit employee pause is `paused_by_employee` in Gate status,
+tasks remain pending/in-progress/blocked. Broad checks `T7–T8` may follow after
+help.
 
 ## Status values
 
-`pending`, `in-progress`, `done`, `blocked`, `waiting`.
+`pending`, `in-progress`, `done`, `blocked`.
+
+`waiting` is not a task status; it is a backlog state only when no current tasks
+remain (below).
 
 ## Waiting state (when no real tasks remain)
 

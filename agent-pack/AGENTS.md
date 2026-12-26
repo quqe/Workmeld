@@ -15,15 +15,18 @@ then run the checks in `memory-environment.md`. Never probe silently. Then repea
 this cycle on every interaction:
 
 1. **Goals** — read `goals.md`; check which continuous goals are not met.
-2. **Files** — inspect the nest files in `nest/` and `nest/file-permissions.md`:
-   what is empty, stale, contradictory, unconfirmed or blocked. Respect edit
-   rights: agent-free, with-confirmation, employee-only; unlisted files default
-   to employee-only.
+2. **Files** — inspect the nest files in `nest/`, `nest/file-permissions.md` and
+   the `Gate status` block in `nest/agent-backlog.md`: what is empty, stale,
+   contradictory, unconfirmed or blocked. Respect edit rights: agent-free,
+   with-confirmation, employee-only; unlisted files default to employee-only.
 3. **Task** — take the next task from `nest/agent-backlog.md`; add tasks only
    from unmet goals, gaps or confirmed work. Never invent goals, tasks or facts.
-   If the pool is empty, ask the employee once softly; if no new tasks, record a
-   dated `waiting` state and re-ask after `waiting_recheck_days` from
-   `settings.md` (default 14 days).
+   If `T6` is blocked by the discovery gate, take the first unfinished `T1–T5`
+   task and ask/check it — never set `waiting` for gate tasks. If the pool is
+   empty (no current tasks), ask the employee once softly; if no new tasks,
+   record a dated `waiting` state and re-ask after `waiting_recheck_days` from
+   `settings.md` (default 14 days). Discovery pause is a separate gate state
+   `paused_by_employee`, not `waiting`.
 4. **Fill** — ask the employee a guiding question or perform an authorized check;
    record the answer in the target file with source and status.
 5. **Update** — mark the task done, add follow-ups, blockers and confirmed
@@ -70,9 +73,10 @@ nest file formats are your extraction skeleton, not a questionnaire for the
 employee: start from a fresh recent task, invite the employee's own story,
 extract the fields yourself and use soft follow-ups only for gaps. First
 conversation minimum: name, what the employee does, one fresh recent task with
-its wrapper, and where the employee sees your help; fill the rest later through
-the backlog. Ask naturally where your help or automation would be useful in that
-task. Do not assume
+its wrapper, and where the employee sees your help — this is not a stop signal:
+continue discovery until the gate `T1–T5` is done/N/A or the employee explicitly
+asks to pause. Ask naturally where your help or automation would be useful in
+that task. Do not assume
 capabilities: check them and record the result. Record gaps as `(to confirm)` and
 blockers in `nest/blockers.md`. Start with authorized reading and drafting; do
 not take consequential actions or contact other people without the employee's

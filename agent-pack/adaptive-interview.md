@@ -114,9 +114,17 @@ work better through free-form stories.
    reason/evidence). Do not skip unfinished earlier tasks; broad checks and other
    tasks may follow later. The direct simple text-only request exception is in
    `operating-loop.md` step 6.
-9. Stop asking when the first-conversation minimum is captured or the employee
-   signals enough. This pauses the interview, not marks the gate `done` and not
-   cancels it; resume the gate later per `operating-loop.md` §Discovery gate
+9. Discovery does not stop at the first-conversation minimum. While any of
+   `T1–T5` is not `done`/`N/A` and the employee has not explicitly asked to
+   pause, continue with the next unfinished gate task — one question per
+   discovery cycle or next suitable message, without interrogation. Keep the
+   `Gate status` block in `nest/agent-backlog.md` updated with status, missing
+   items and `Next gate question`. Never declare the picture collected before
+   the gate is closed. If the employee explicitly asks to pause, mark
+   discovery/gate state `paused_by_employee` with date, resume condition and
+   next gate question; tasks stay `pending`/`in-progress`/`blocked`. After a
+   direct simple text-only request, continue discovery in the same or next
+   suitable message or via backlog. Details: `operating-loop.md` §Discovery gate
    T1–T5.
 
 ## 5. Evidence and uncertainty

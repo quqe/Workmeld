@@ -5,6 +5,23 @@
 > Wording-only fixes may bump the patch version; new behavior/loop/goals bump
 > the minor version. Keep entries short.
 
+## 0.3.0 — 2026-12-26
+
+- Removed the early "stop asking at first-conversation minimum" trigger in
+  `adaptive-interview.md` and `operating-loop.md` pause rule.
+- Added `Gate status` block (T1–T5 status/missing, discovery state,
+  `Next gate question`) to `templates/nest/agent-backlog.md`, updated every loop.
+- Added continuation rule: while T1–T5 pending and employee has not explicitly
+  paused, take the first unfinished gate task and ask/check one next question;
+  never declare picture complete or switch to `waiting`.
+- `waiting` restricted to empty-backlog state; explicit employee pause is
+  `paused_by_employee` gate state with date/resume condition/Next gate question,
+  tasks remain pending/in-progress/blocked.
+- After direct simple text-only request, discovery continues in same/next
+  suitable message or via backlog; draft does not close integration.
+- Added goal G11 (advance discovery gate continuously) and regression checks
+  for P2/P4.
+
 ## 0.2.0 — 2026-12-25
 
 - Canonical discovery gate T1–T5 in `operating-loop.md`; T6 first help blocked

@@ -73,10 +73,31 @@ the `Source` column:
   blocker). If the target changes later, re-verify T5 for the new target. Mark
   `done` only when the result is recorded.
 
-**Pause rule:** stop asking (first-conversation minimum or employee signals
-enough) pauses the interview; it does not mark the gate `done` and does not cancel
-it. After a pause, resume the gate from a fresh task or an employee request.
-While any of `T1–T5` is pending or in-progress, `T6` stays pending/blocked.
+**Gate status and continuation rule:**
+
+- Keep a `Gate status` block at the top of `nest/agent-backlog.md` with current
+  status of T1–T5, what is missing, discovery state and `Next gate question`;
+  update it every loop.
+- Discovery does **not** stop at the first-conversation minimum. While any of
+  `T1–T5` is pending/in-progress/blocked and the employee has not explicitly
+  asked to pause, the agent takes the first unfinished gate task and asks/checks
+  it — one next gate question per discovery cycle or next suitable message (not
+  an interrogation).
+- When `T6` is pending/blocked because of the gate, the agent chooses the first
+  unfinished `T1–T5` task and does its question/check; it does **not** switch to
+  `waiting`.
+- `waiting` is only for the empty-backlog state (no current tasks). Never use
+  `waiting` for `T1–T5`.
+- `paused_by_employee` is a discovery/gate state, not a task status: `T1–T5`
+  stay `pending`/`in-progress`/`blocked`; record the date, resume condition and
+  `Next gate question` in `Gate status`. The gate is not closed. Resume by date,
+  condition or employee request.
+- After answering a direct simple text-only request (the step 6 exception),
+  continue discovery: ask the next missing gate question in the same or next
+  suitable message, or add a backlog task to continue discovery. The draft does
+  not close integration.
+- Never declare the picture collected, pause, or mark discovery finished while
+  `T1–T5` are not done/N/A.
 
 ## Launch specifics
 

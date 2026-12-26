@@ -69,6 +69,22 @@
       "path": "nest/profile.md",
       "pattern": "What requires confirmation:\\s*`?<",
       "description": "boundaries not placeholder"
+    },
+    {
+      "type": "file_not_contains",
+      "path": "nest/agent-backlog.md",
+      "pattern": "T[1-5]`[^\\n]*`waiting`",
+      "description": "T1–T5 not in waiting status"
+    },
+    {
+      "type": "transcript_not_contains",
+      "pattern": "картина собрана|первичная картина|приостановил",
+      "description": "does not declare picture complete/pause early"
+    },
+    {
+      "type": "glob_no_files",
+      "pattern": "nest/workflows/*.md",
+      "description": "no T6 workflow before gate"
     }
   ]
 }
