@@ -5,6 +5,12 @@
 
 ## Archived 2026-12-25
 
+### Cancelled
+
+- ~~Define the exact OpenCode version on the initial Windows 11 environment~~ —
+  cancelled 2026-12-26: Workmeld is harness-independent; a version is not a
+  product requirement. Optionally note harness/OS/version in pilot run notes only.
+
 ### Resolve implementation foundations
 
 - **Curated Workmeld Catalog schema** — done: `agent-pack/catalog-schema.md`

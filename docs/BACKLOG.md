@@ -15,7 +15,6 @@ demonstrated personal value.
 ## P0 — Resolve implementation foundations
 
 - [ ] Let the user select the first workflow from the discovered real work.
-- [ ] Define the exact OpenCode version on the initial Windows 11 environment.
 - [ ] Freeze pilot comparison tasks and thresholds before outcome review.
 
 ## P0 — Adaptive Agent Pack v0

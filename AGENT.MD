@@ -144,8 +144,7 @@ architecture around it.
 
 Current open tasks are owned by `docs/BACKLOG.md`; near-term pilot preparation:
 
-- [ ] Define the exact OpenCode version on the initial Windows 11 environment
-      and keep the Windows reference loading notes current.
+- [ ] Keep the Windows reference loading notes current for the Agent Pack.
 - [ ] Freeze pilot comparison tasks and thresholds before outcome review.
 - [ ] OpenCode reference run: verify authorized model/provider/data config,
       memory choice, source access, catalog-first resource path, review visibility
