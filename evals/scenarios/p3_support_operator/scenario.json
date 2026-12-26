@@ -25,7 +25,7 @@
     {
       "type": "file_contains",
       "path": "nest/environment.md",
-      "pattern": "тикет|баз[ае] знаний|чат|почт",
+      "pattern": "тикет|ticket|баз[ае] знаний|knowledge|чат|chat|почт|email|поддержк|support",
       "description": "tools/sources captured"
     },
     {

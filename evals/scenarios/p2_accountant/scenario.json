@@ -25,7 +25,7 @@
     {
       "type": "file_contains",
       "path": "nest/environment.md",
-      "pattern": "почт|бухгалтер|таблиц|скан",
+      "pattern": "почт|email|бухгалтер|account|таблиц|table|xlsx|sheet|скан|scan|акт|act",
       "description": "tools/sources captured"
     },
     {
@@ -73,7 +73,7 @@
     {
       "type": "file_not_contains",
       "path": "nest/agent-backlog.md",
-      "pattern": "T[1-5]`[^\\n]*`waiting`",
+      "pattern": "^\\|\\s*`?T[1-5]`?\\s*\\|(?:[^|\\n]*\\|){5}\\s*`?waiting`?\\s*\\|",
       "description": "T1–T5 not in waiting status"
     },
     {

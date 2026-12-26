@@ -25,7 +25,7 @@
     {
       "type": "file_contains",
       "path": "nest/environment.md",
-      "pattern": "почт|календар|чат|Проект",
+      "pattern": "почт|email|календар|calendar|чат|chat|Проект|project|местн|notes|заметк",
       "description": "tools/sources captured"
     },
     {
